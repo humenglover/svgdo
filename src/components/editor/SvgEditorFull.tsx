@@ -9,14 +9,14 @@ import Prism from 'prismjs'
 import 'prismjs/components/prism-markup'
 import 'prismjs/themes/prism-tomorrow.css'
 import { sanitizeSVG, loadRemoteSVG, getSVGDimensions } from '@/utils/svgSecurity'
-import { injectEditorIds, resetIdCounter, describeElement, parseTransform, buildTransform, updateElementAttribute, getSvgScaleRatio, getMousePositionInSVG, type ElementInfo } from '@/utils/svgDom'
+import { injectEditorIds, resetIdCounter, describeElement, parseTransform, buildTransform, updateElementAttribute, removeSvgElement, getSvgScaleRatio, getMousePositionInSVG, type ElementInfo } from '@/utils/svgDom'
 import { optimizeSVG } from '@/utils/svgOptimize'
 import {
   Upload, Link as LinkIcon, Library, Maximize2, SplitSquareHorizontal,
   Code2, Eye, Undo2, Redo2, ZoomIn, ZoomOut, Maximize,
   Grid, Sun, Moon, Settings, RotateCw, FlipHorizontal, FlipVertical,
   CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download,
-  Palette, Layers, FolderOpen
+  Palette, Layers, FolderOpen, Trash2
 } from 'lucide-react'
 import { cn } from '@/utils'
 import toast from 'react-hot-toast'
@@ -988,16 +988,8 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                         
                         const leafEl = target.closest('[data-editor-id]') as HTMLElement | null;
                         const groupEl = target.closest('g[data-editor-id]') as HTMLElement | null;
-                        
-                        let el = groupEl || leafEl;
-                        if (leafEl && groupEl && selectedElement) {
-                          const groupId = groupEl.getAttribute('data-editor-id');
-                          const isGroupSelected = selectedElement.id === groupId;
-                          const isSiblingSelected = groupEl.querySelector(`[data-editor-id="${selectedElement.id}"]`) !== null;
-                          if (isGroupSelected || isSiblingSelected) {
-                            el = leafEl;
-                          }
-                        }
+                        // Prefer exact tapped leaf shape for crisp mobile & desktop selection
+                        const el = leafEl || groupEl;
                         
                         if (el) {
                           lastPanPos.current = null;
@@ -1087,6 +1079,15 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             t.ty = newTy;
                             state.el.setAttribute('transform', buildTransform(t));
                           } else {
+                            // 8px hysteresis (apple-design §10): prevents finger jitter during a tap from dragging the shape
+                            if (
+                              state.lastDx === 0 &&
+                              state.lastDy === 0 &&
+                              mouseDownPos.current &&
+                              Math.hypot(e.clientX - mouseDownPos.current.x, e.clientY - mouseDownPos.current.y) < 8
+                            ) {
+                              return;
+                            }
                             const dx = currentPt.x - state.startXInSVG;
                             const dy = currentPt.y - state.startYInSVG;
                             state.lastDx = dx;
@@ -1198,16 +1199,8 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
 
                         const leafEl = target.closest('[data-editor-id]') as HTMLElement | null;
                         const groupEl = target.closest('g[data-editor-id]') as HTMLElement | null;
-                        
-                        let el = groupEl || leafEl;
-                        if (leafEl && groupEl && selectedElement) {
-                          const groupId = groupEl.getAttribute('data-editor-id');
-                          const isGroupSelected = selectedElement.id === groupId;
-                          const isSiblingSelected = groupEl.querySelector(`[data-editor-id="${selectedElement.id}"]`) !== null;
-                          if (isGroupSelected || isSiblingSelected) {
-                            el = leafEl;
-                          }
-                        }
+                        // Prefer exact tapped leaf shape for crisp mobile & desktop selection
+                        const el = leafEl || groupEl;
 
                         if (el) {
                           const id = el.getAttribute('data-editor-id')!
@@ -1221,7 +1214,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     >
                       <div
                         ref={previewRef}
-                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible"
+                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible [&_svg_*]:pointer-events-all [&_svg_*]:cursor-pointer"
                         style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})` }}
                         dangerouslySetInnerHTML={{ __html: processedSVG.html || sanitizedSVG }}
                       />
@@ -1307,33 +1300,101 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
         {/* Native iOS-Style Floating Element Pill + Collapsible Bottom Sheet + Labeled Tab Bar */}
         {svgCode && (
           <div className="md:hidden relative flex flex-col shrink-0 z-30">
-            {/* Floating Quick Action Pill — Apple Glass Material */}
-            {selectedElement && mobileTab === null && (
-              <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-[20px] backdrop-saturate-[180%] border border-black/[0.08] dark:border-white/[0.12] shadow-[0_8px_28px_rgba(0,0,0,0.14)]">
-                <span className="text-[12px] font-mono font-semibold text-[#1d1d1f] dark:text-white max-w-[110px] truncate">
-                  &lt;{selectedElement.tagName}&gt;
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setMobileTab('properties')}
-                  className="emil-press px-3.5 py-1 rounded-full bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] text-[12px] font-semibold"
-                >
-                  {t('common.panel.selectedElement', 'Edit')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedElement(null)}
-                  className="p-1 rounded-full text-secondary hover:text-primary"
-                  aria-label="Deselect"
-                >
-                  <X size={14} />
-                </button>
-              </div>
-            )}
+            {/* Fixed-Height (48px) Contextual Bar — ZERO layout shift when selecting/deselecting */}
+            <div className="h-[48px] shrink-0 px-3 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2 overflow-hidden">
+              {selectedElement ? (
+                <>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-[12px] font-mono font-semibold text-[#1d1d1f] dark:text-white px-2 py-1 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.08] truncate max-w-[84px]">
+                      &lt;{selectedElement.tagName}&gt;
+                    </span>
 
-            {/* Collapsible iOS Bottom Sheet — Solid Opaque PictKit Surface */}
+                    {/* 1-Tap Fill Color */}
+                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0">
+                      <input
+                        type="color"
+                        value={/^#[0-9a-f]{6}$/i.test(selectedElement.attributes.fill || '') ? selectedElement.attributes.fill : '#f97316'}
+                        onChange={(e) => handleUpdateSvg(updateElementAttribute(svgCode, selectedElement.index, 'fill', e.target.value), selectedElement.index)}
+                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                      />
+                      <span className="text-[11.5px] font-medium text-primary">{t('common.panel.fill', 'Fill')}</span>
+                    </label>
+
+                    {/* 1-Tap Stroke Color */}
+                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0">
+                      <input
+                        type="color"
+                        value={/^#[0-9a-f]{6}$/i.test(selectedElement.attributes.stroke || '') ? selectedElement.attributes.stroke : '#1d1d1f'}
+                        onChange={(e) => handleUpdateSvg(updateElementAttribute(svgCode, selectedElement.index, 'stroke', e.target.value), selectedElement.index)}
+                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                      />
+                      <span className="text-[11.5px] font-medium text-primary">{t('common.panel.stroke', 'Stroke')}</span>
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setMobileTab(mobileTab === 'properties' ? null : 'properties')}
+                      className="emil-press h-8 px-3 rounded-full bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] text-[12px] font-semibold flex items-center gap-1"
+                      aria-label="More properties"
+                    >
+                      <Sliders size={13} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = removeSvgElement(svgCode, selectedElement.index);
+                        setSelectedElement(null);
+                        handleUpdateSvg(next);
+                      }}
+                      className="emil-press w-8 h-8 rounded-full bg-red-muted text-red flex items-center justify-center"
+                      aria-label="Delete element"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedElement(null)}
+                      className="emil-press w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-secondary flex items-center justify-center"
+                      aria-label="Deselect"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <Layers size={14} className="text-secondary shrink-0 mr-0.5" />
+                  {processedSVG.elements.slice(0, 24).map((el) => (
+                    <button
+                      key={el.id}
+                      type="button"
+                      onClick={() => setSelectedElement(el)}
+                      className="emil-press shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[11.5px] font-mono text-primary"
+                    >
+                      <span
+                        className="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+                        style={{
+                          backgroundColor:
+                            el.attributes.fill && el.attributes.fill !== 'none'
+                              ? el.attributes.fill
+                              : el.attributes.stroke || '#f97316',
+                        }}
+                      />
+                      <span>{el.tagName}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Overlay iOS Bottom Sheet — position: fixed so opening/closing NEVER shifts or jitters the canvas */}
             {mobileTab !== null && (
-              <div className="bg-white dark:bg-[#1c1c1e] border-t border-black/[0.06] dark:border-white/[0.08] rounded-t-3xl shadow-[0_-8px_32px_rgba(0,0,0,0.18)] flex flex-col max-h-[48dvh] animate-in slide-in-from-bottom-4 duration-200">
+              <div
+                className="fixed left-0 right-0 z-40 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.08] dark:border-white/[0.1] rounded-t-3xl shadow-[0_-12px_36px_rgba(0,0,0,0.18)] flex flex-col max-h-[46dvh]"
+                style={{ bottom: 'calc(54px + env(safe-area-inset-bottom))' }}
+              >
                 {/* iOS Grab Handle + Sheet Header */}
                 <div
                   onClick={() => setMobileTab(null)}
