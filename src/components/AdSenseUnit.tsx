@@ -10,6 +10,7 @@ interface AdSenseUnitProps {
   fullWidthResponsive?: string;
   style?: React.CSSProperties;
   className?: string;
+  label?: string;
 }
 
 export function AdSenseUnit({
@@ -19,6 +20,7 @@ export function AdSenseUnit({
   fullWidthResponsive = "true",
   style = { display: "block" },
   className = "",
+  label = "Advertisement",
 }: AdSenseUnitProps) {
   const pathname = usePathname();
   const isLoaded = useRef(false);
@@ -42,7 +44,7 @@ export function AdSenseUnit({
       className={`adsense-container my-8 w-full flex flex-col items-center justify-center border border-border rounded-xl p-3 bg-bg-surface ${className}`}
     >
       <span className="text-[10px] uppercase font-bold tracking-wider text-secondary mb-1.5 self-start px-1">
-        Advertisement
+        {label}
       </span>
       <div className="w-full min-h-[100px] overflow-hidden flex items-center justify-center">
         <ins

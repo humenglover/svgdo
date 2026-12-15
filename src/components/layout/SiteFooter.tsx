@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Shield } from "lucide-react";
 import { localizePath, type Locale } from "@/lib/i18n";
+import { getUiStrings } from "@/lib/uiStrings";
 import { TOOL_CATALOG } from "@/config/toolCatalog";
 import { SITE_NAME } from "@/constants/site";
 
@@ -17,6 +18,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ lang, labels }: SiteFooterProps) {
   const lp = (p: string) => localizePath(lang, p);
+  const ui = getUiStrings(lang);
 
   return (
     <footer className="w-full border-t border-border bg-bg-base py-7 px-4">
@@ -26,7 +28,7 @@ export function SiteFooter({ lang, labels }: SiteFooterProps) {
           <span className="text-border-strong">·</span>
           <span className="inline-flex items-center gap-1">
             <Shield size={13} className="text-orange" />
-            {labels.localTrust}
+            {ui.localTrust}
           </span>
         </div>
 
@@ -58,7 +60,7 @@ export function SiteFooter({ lang, labels }: SiteFooterProps) {
             href="mailto:shengqiangwang666@gmail.com"
             className="hover:text-orange transition-colors"
           >
-            Contact
+            {ui.contact}
           </a>
         </nav>
       </div>

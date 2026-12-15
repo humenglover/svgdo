@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { DocumentHeadAssets, AdSenseScript } from "@/components/layout/DocumentHeadScripts";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { TOOL_CATALOG } from "@/config/toolCatalog";
+import { getUiStrings } from "@/lib/uiStrings";
 import {
   LOCALES,
   isLocale,
@@ -45,12 +46,17 @@ export default async function LangLayout({
     shortDesc: t.copy[lang].shortDesc,
   }));
 
+  const ui = getUiStrings(lang);
   const labels = {
-    tools: lang === "zh" ? "工具" : lang === "ja" ? "ツール" : lang === "ko" ? "도구" : lang === "es" ? "Herramientas" : "Tools",
+    tools: ui.tools,
     resources: dict.common.nav.resources || "Resources",
     about: dict.common.nav.about || "About",
+    privacy: dict.common.nav.privacy || "Privacy Policy",
+    terms: dict.common.nav.terms || "Terms of Service",
     language: dict.common.language || "Language",
     theme: dict.common.theme || "Theme",
+    light: dict.common.light || "Light",
+    dark: dict.common.dark || "Dark",
     darkMode: dict.common.darkMode || "Dark Mode",
     cookieMsg: dict.common.cookieConsent.msg,
     cookieAccept: dict.common.cookieConsent.accept,

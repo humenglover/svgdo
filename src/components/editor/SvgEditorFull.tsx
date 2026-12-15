@@ -25,13 +25,15 @@ import { ToolArticleBody } from '@/components/ToolArticleDialog'
 import { FullLogo } from '@/components/FullLogo'
 import PropertiesPanel from '@/components/PropertiesPanel'
 import { FALLBACK_ICONS } from '@/constants/icons'
+import { getUiStrings } from '@/lib/uiStrings'
 
 type MobileTab = 'import' | 'transform' | 'export' | 'properties' | 'recolor' | null
 type ViewMode = 'split' | 'preview' | 'code'
 export interface SvgEditorFullProps { presetMode?: 'editor' | 'export' | 'optimize' | 'viewer' }
 export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const ui = getUiStrings(i18n.language)
   const { theme, toggle: toggleTheme } = useTheme()
   // Editor state
   const [svgCode, setSvgCode] = useState<string>('')
@@ -880,7 +882,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               {svgCode && svgColors.length > 0 && (
                 <div className="px-4 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
-                    Palette ({svgColors.length})
+                    {ui.palette} ({svgColors.length})
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {svgColors.map((hex) => (
@@ -1310,25 +1312,25 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     </span>
 
                     {/* 1-Tap Fill Color */}
-                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0">
+                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0 whitespace-nowrap">
                       <input
                         type="color"
                         value={/^#[0-9a-f]{6}$/i.test(selectedElement.attributes.fill || '') ? selectedElement.attributes.fill : '#f97316'}
                         onChange={(e) => handleUpdateSvg(updateElementAttribute(svgCode, selectedElement.index, 'fill', e.target.value), selectedElement.index)}
-                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer shrink-0"
                       />
-                      <span className="text-[11.5px] font-medium text-primary">{t('common.panel.fill', 'Fill')}</span>
+                      <span className="text-[11.5px] font-medium text-primary whitespace-nowrap">{t('common.panel.fill', 'Fill')}</span>
                     </label>
 
                     {/* 1-Tap Stroke Color */}
-                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0">
+                    <label className="emil-press flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] cursor-pointer shrink-0 whitespace-nowrap">
                       <input
                         type="color"
                         value={/^#[0-9a-f]{6}$/i.test(selectedElement.attributes.stroke || '') ? selectedElement.attributes.stroke : '#1d1d1f'}
                         onChange={(e) => handleUpdateSvg(updateElementAttribute(svgCode, selectedElement.index, 'stroke', e.target.value), selectedElement.index)}
-                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                        className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer shrink-0"
                       />
-                      <span className="text-[11.5px] font-medium text-primary">{t('common.panel.stroke', 'Stroke')}</span>
+                      <span className="text-[11.5px] font-medium text-primary whitespace-nowrap">{t('common.panel.stroke', 'Stroke')}</span>
                     </label>
                   </div>
 
@@ -1404,8 +1406,8 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                   <div className="w-full flex items-center justify-between">
                     <span className="text-[13.5px] font-semibold text-primary">
                       {mobileTab === 'properties' && (selectedElement ? `<${selectedElement.tagName}>` : t('common.panel.selectedElement', 'Properties'))}
-                      {mobileTab === 'recolor' && 'Recolor & Palette'}
-                      {mobileTab === 'transform' && 'Transform & Optimize'}
+                      {mobileTab === 'recolor' && ui.recolorTitle}
+                      {mobileTab === 'transform' && ui.transformTitle}
                       {mobileTab === 'export' && t('common.export', 'Export')}
                       {mobileTab === 'import' && t('common.viewMode', 'Workspace')}
                     </span>
@@ -1464,7 +1466,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                       {/* Detected SVG Colors */}
                       <div className="space-y-2.5">
                         <div className="text-[12px] font-semibold text-secondary">
-                          SVG Colors ({svgColors.length})
+                          {ui.svgColors} ({svgColors.length})
                         </div>
                         {svgColors.length > 0 ? (
                           <div className="flex flex-wrap gap-2.5">
@@ -1485,22 +1487,22 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                           </div>
                         ) : (
                           <p className="text-[12.5px] text-secondary">
-                            No explicit hex colors detected (uses currentColor).
+                            {ui.noHexColors}
                           </p>
                         )}
                       </div>
 
                       {/* 1-Tap Apple / Pro Curated Palettes */}
                       <div className="space-y-2.5 pt-3 border-t border-border">
-                        <div className="text-[12px] font-semibold text-secondary">1-Tap Palettes</div>
+                        <div className="text-[12px] font-semibold text-secondary">{ui.quickPalettes}</div>
                         <div className="grid grid-cols-2 gap-2">
                           {[
-                            { name: 'Sunset Orange', colors: ['#f97316', '#fbbf24', '#1d1d1f', '#fff7ed'] },
-                            { name: 'Apple Blue', colors: ['#007aff', '#5ac8fa', '#1c1c1e', '#f2f2f7'] },
-                            { name: 'Emerald Pro', colors: ['#10b981', '#34d399', '#064e3b', '#ecfdf5'] },
-                            { name: 'Royal Violet', colors: ['#af52de', '#5856d6', '#1c1c1e', '#f5f3ff'] },
-                            { name: 'Midnight Mono', colors: ['#18181b', '#52525b', '#a1a1aa', '#f4f4f5'] },
-                            { name: 'Rose Coral', colors: ['#ff2d55', '#ff9500', '#1d1d1f', '#fff1f2'] },
+                            { name: ui.presets.sunset, colors: ['#f97316', '#fbbf24', '#1d1d1f', '#fff7ed'] },
+                            { name: ui.presets.appleBlue, colors: ['#007aff', '#5ac8fa', '#1c1c1e', '#f2f2f7'] },
+                            { name: ui.presets.emerald, colors: ['#10b981', '#34d399', '#064e3b', '#ecfdf5'] },
+                            { name: ui.presets.violet, colors: ['#af52de', '#5856d6', '#1c1c1e', '#f5f3ff'] },
+                            { name: ui.presets.midnight, colors: ['#18181b', '#52525b', '#a1a1aa', '#f4f4f5'] },
+                            { name: ui.presets.coral, colors: ['#ff2d55', '#ff9500', '#1d1d1f', '#fff1f2'] },
                           ].map((preset) => (
                             <button
                               key={preset.name}
@@ -1616,7 +1618,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
             >
               {[
                 { id: 'properties' as const, icon: Sliders, label: t('common.panel.appearance', 'Style') },
-                { id: 'recolor' as const, icon: Palette, label: 'Palette' },
+                { id: 'recolor' as const, icon: Palette, label: ui.palette },
                 { id: 'transform' as const, icon: RotateCw, label: t('common.panel.transform', 'Tools') },
                 { id: 'export' as const, icon: Download, label: t('common.export', 'Export') },
                 { id: 'import' as const, icon: FolderOpen, label: t('pages.svgConverter.upload', 'Open') },

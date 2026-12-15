@@ -20,6 +20,7 @@ import {
 } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AdSenseUnit } from "@/components/AdSenseUnit";
+import { getUiStrings } from "@/lib/uiStrings";
 import { SITE_NAME } from "@/constants/site";
 import { cn } from "@/utils";
 
@@ -76,6 +77,7 @@ export default async function ArticleDetailPage({
   if (!rendered) notFound();
 
   const dict = getDictionary(lang);
+  const ui = getUiStrings(lang);
   const { article, html, headings, readingMinutes, firstImage } = rendered;
   const lp = (p: string) => localizePath(lang, p);
   const articleTitle = article.title[lang] || article.title.en;
@@ -129,7 +131,7 @@ export default async function ArticleDetailPage({
               className="sticky top-20 max-h-[calc(100vh-110px)] overflow-y-auto"
             >
               <h2 className="text-[11px] font-semibold text-secondary/70 mb-3 uppercase tracking-wider">
-                {lang === "zh" ? "目录" : "On this page"}
+                {ui.tocTitle}
               </h2>
               <ul className="space-y-2.5 text-[13px] pb-10 pr-3 border-l border-border-default/60 pl-3.5">
                 {headings.map((h) => (
@@ -183,9 +185,7 @@ export default async function ArticleDetailPage({
               </span>
               <span className="flex items-center gap-1 tabular-nums">
                 <Clock size={13} />
-                {lang === "zh"
-                  ? `约 ${readingMinutes} 分钟`
-                  : `${readingMinutes} min read`}
+                {ui.minRead(readingMinutes)}
               </span>
               {article.tags.slice(0, 3).map((t) => (
                 <span key={t} className="flex items-center gap-1 text-orange">
@@ -203,18 +203,16 @@ export default async function ArticleDetailPage({
           />
 
           {/* Google AdSense Unit (restored from original ArticlePage) */}
-          <AdSenseUnit adSlot="2586065619" />
+          <AdSenseUnit adSlot="2586065619" label={ui.advertisement} />
 
           {/* Bottom Editor CTA */}
-          <div className="my-12 rounded-2xl border border-border-default/80 bg-bg- p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="my-12 rounded-2xl border border-border bg-bg-subtle p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-[16px] font-semibold text-primary mb-1">
-                {lang === "zh" ? "立即在线免费试用 SVGDO" : "Try SVGDO Free in Your Browser"}
+                {ui.trySvgdoTitle}
               </h2>
               <p className="text-[13px] text-secondary">
-                {lang === "zh"
-                  ? "100% 本地运行，即时编辑、压缩 SVG 并导出高清透明 PNG。"
-                  : "Edit, optimize, and convert SVG to high-res PNG 100% locally with zero uploads."}
+                {ui.trySvgdoDesc}
               </p>
             </div>
             <Link
@@ -231,7 +229,7 @@ export default async function ArticleDetailPage({
             <section className="pt-8 border-t border-border-default/60">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-[13px] font-semibold uppercase tracking-wider text-secondary/80">
-                  {lang === "zh" ? "相关延伸阅读" : "Related Guides"}
+                  {ui.relatedGuides}
                 </h2>
                 <Link
                   href={lp("/resources")}

@@ -32,8 +32,12 @@ export interface SiteShellLabels {
   tools: string;
   resources: string;
   about: string;
+  privacy: string;
+  terms: string;
   language: string;
   theme: string;
+  light: string;
+  dark: string;
   darkMode: string;
   cookieMsg: string;
   cookieAccept: string;
@@ -396,7 +400,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               onClick={() => setMobileOpen(false)}
               className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
-              Privacy Policy
+              {labels.privacy}
             </Link>
             <Link
               href={lp("/terms")}
@@ -404,7 +408,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               onClick={() => setMobileOpen(false)}
               className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
-              Terms of Service
+              {labels.terms}
             </Link>
           </div>
         </div>
@@ -417,7 +421,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             className="emil-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.1] text-[12.5px] font-semibold text-[#1d1d1f] dark:text-white"
           >
             {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-            <span>{theme === "dark" ? "Light" : "Dark"}</span>
+            <span>{theme === "dark" ? labels.light : labels.dark}</span>
           </button>
         </div>
       </aside>
