@@ -871,11 +871,37 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     <>
 <input type="file" ref={fileInputRef} onChange={e => { if (e.target.files) onDrop(Array.from(e.target.files)) }} accept=".svg" className="hidden" />
 
-      <div className="h-[calc(100dvh-56px)] overflow-hidden flex flex-col bg-bg-base text-primary transition-colors">
+      <div className="h-[calc(100dvh-56px)] md:h-[calc(100dvh-60px)] overflow-hidden flex flex-col bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] transition-colors">
 <div className="flex-1 flex flex-row overflow-hidden relative">
-          {/* Desktop sidebar (Left) */}
-          <div className="hidden md:flex flex-col w-[220px] lg:w-[260px] shrink-0 bg-white dark:bg-bg-surface border-r border-border z-10">
-            <div className="flex-1 overflow-y-auto">{renderSidebar()}</div>
+          {/* Desktop sidebar (Left) — Apple macOS Inspector */}
+          <div className="hidden md:flex flex-col w-[260px] lg:w-[280px] shrink-0 bg-white dark:bg-[#1c1c1e] border-r border-black/[0.06] dark:border-white/[0.08] z-10">
+            <div className="flex-1 overflow-y-auto custom-scrollbar">
+              {renderSidebar()}
+              {svgCode && svgColors.length > 0 && (
+                <div className="px-4 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
+                    Palette ({svgColors.length})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {svgColors.map((hex) => (
+                      <label
+                        key={hex}
+                        title={hex}
+                        className="emil-press flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] cursor-pointer"
+                      >
+                        <input
+                          type="color"
+                          value={hex}
+                          onChange={(e) => handleReplaceColor(hex, e.target.value)}
+                          className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                        />
+                        <span className="text-[10.5px] font-mono text-primary uppercase">{hex}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           <div {...getRootProps()} className={cn("flex-1 flex flex-col relative bg-white dark:bg-bg-surface overflow-hidden outline-none", isDragActive && "ring-4 ring-orange/500 ring-opacity-50")}>
@@ -1252,8 +1278,8 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
             </div>
           </div>
 
-          {/* Desktop Right Sidebar 鈥?Properties Panel */}
-          <div className="hidden md:flex flex-col w-[240px] lg:w-[280px] shrink-0 bg-white dark:bg-bg-surface border-l border-border z-10">
+          {/* Desktop Right Sidebar — Apple macOS Properties Inspector */}
+          <div className="hidden md:flex flex-col w-[260px] lg:w-[280px] shrink-0 bg-white dark:bg-[#1c1c1e] border-l border-black/[0.06] dark:border-white/[0.08] z-10">
             {selectedElement ? (
               <PropertiesPanel
                 element={selectedElement}
@@ -1281,16 +1307,16 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
         {/* Native iOS-Style Floating Element Pill + Collapsible Bottom Sheet + Labeled Tab Bar */}
         {svgCode && (
           <div className="md:hidden relative flex flex-col shrink-0 z-30">
-            {/* Floating Quick Action Pill when an element is selected and sheet is closed */}
+            {/* Floating Quick Action Pill — Apple Glass Material */}
             {selectedElement && mobileTab === null && (
-              <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-bg-raised border border-border shadow-lg">
-                <span className="text-[12px] font-mono font-semibold text-primary max-w-[110px] truncate">
+              <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-[20px] backdrop-saturate-[180%] border border-black/[0.08] dark:border-white/[0.12] shadow-[0_8px_28px_rgba(0,0,0,0.14)]">
+                <span className="text-[12px] font-mono font-semibold text-[#1d1d1f] dark:text-white max-w-[110px] truncate">
                   &lt;{selectedElement.tagName}&gt;
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileTab('properties')}
-                  className="emil-press px-3 py-1 rounded-full bg-orange text-white text-[12px] font-semibold"
+                  className="emil-press px-3.5 py-1 rounded-full bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] text-[12px] font-semibold"
                 >
                   {t('common.panel.selectedElement', 'Edit')}
                 </button>
@@ -1305,9 +1331,9 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               </div>
             )}
 
-            {/* Collapsible iOS Bottom Sheet */}
+            {/* Collapsible iOS Bottom Sheet — Solid Opaque PictKit Surface */}
             {mobileTab !== null && (
-              <div className="bg-bg-surface border-t border-border rounded-t-[24px] shadow-[0_-12px_36px_rgba(0,0,0,0.12)] flex flex-col max-h-[46dvh] animate-in slide-in-from-bottom-4 duration-200">
+              <div className="bg-white dark:bg-[#1c1c1e] border-t border-black/[0.06] dark:border-white/[0.08] rounded-t-3xl shadow-[0_-8px_32px_rgba(0,0,0,0.18)] flex flex-col max-h-[48dvh] animate-in slide-in-from-bottom-4 duration-200">
                 {/* iOS Grab Handle + Sheet Header */}
                 <div
                   onClick={() => setMobileTab(null)}
@@ -1521,11 +1547,11 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               </div>
             )}
 
-            {/* Native iOS Bottom Tab Bar — 5 Clear Labeled Tabs */}
+            {/* Native iOS Frosted Glass Bottom Tab Bar — 5 Clear Labeled Tabs */}
             <nav
               aria-label="Editor tools"
-              className="grid grid-cols-5 items-center border-t border-border bg-bg-surface px-1 pt-1.5 shrink-0"
-              style={{ paddingBottom: 'max(0.45rem, env(safe-area-inset-bottom))' }}
+              className="grid grid-cols-5 items-center border-t border-black/[0.08] dark:border-white/[0.08] bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-[20px] backdrop-saturate-[180%] px-1.5 pt-1.5 shrink-0"
+              style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
             >
               {[
                 { id: 'properties' as const, icon: Sliders, label: t('common.panel.appearance', 'Style') },

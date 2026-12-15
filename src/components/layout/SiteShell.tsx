@@ -124,31 +124,22 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-bg-base text-primary">
-      {/* Top Apple Glass Header (56px — identical to PictKit) */}
-      <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-bg- backdrop-blur-xl shrink-0">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Left: Mobile Hamburger + Brand + Primary Nav */}
-          <div className="flex items-center gap-3 md:gap-6 h-full">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="md:hidden emil-press w-9 h-9 -ml-1.5 rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
-              aria-label="Open menu"
-            >
-              <Menu size={20} />
-            </button>
-
+    <div className="min-h-[100dvh] flex flex-col bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-sans">
+      {/* Apple Translucent Frosted Glass Header — exact PictKit spec */}
+      <header className="sticky top-0 z-40 h-[56px] md:h-[60px] w-full bg-white/80 dark:bg-black/80 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-black/[0.06] dark:border-white/[0.08] shrink-0">
+        <div className="max-w-7xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4">
+          {/* Left: Brand + Desktop Nav */}
+          <div className="flex items-center gap-3 md:gap-8 h-full">
             <Link
               href={lp("")}
               prefetch={false}
-              className="flex items-center text-primary hover:opacity-85 transition-opacity shrink-0"
+              className="flex items-center text-[#1d1d1f] dark:text-white hover:opacity-85 transition-opacity shrink-0"
               aria-label="SVGDO Home"
             >
-              <SvgdoLogo className="h-7 w-auto" />
+              <SvgdoLogo className="h-[24px] md:h-[26px] w-auto" />
             </Link>
 
-            <nav className="hidden md:flex items-center gap-1 h-full" aria-label="Main navigation">
+            <nav className="hidden md:flex items-center gap-1.5 h-full" aria-label="Main navigation">
               {/* Tools Dropdown */}
               <div
                 className="relative h-full flex items-center"
@@ -159,10 +150,10 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                   type="button"
                   onClick={() => setToolsOpen((v) => !v)}
                   className={cn(
-                    "flex items-center gap-1.5 px-3.5 py-1.5 text-[14px] font-medium rounded-full transition-colors",
+                    "flex items-center gap-1.5 px-3.5 py-1.5 text-[14px] font-semibold rounded-full transition-colors",
                     toolsOpen || isToolActive
-                      ? "text-primary bg-bg-subtle"
-                      : "text-secondary hover:text-primary hover:bg-bg-subtle"
+                      ? "text-[#1d1d1f] dark:text-white bg-[#f5f5f7] dark:bg-white/[0.08]"
+                      : "text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                   )}
                 >
                   {labels.tools}
@@ -178,7 +169,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                     onMouseLeave={closeToolsMenu}
                     className="absolute left-0 top-full pt-2 w-[340px] z-50"
                   >
-                    <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl shadow-xl p-2 space-y-1">
+                    <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1e] shadow-[0_16px_48px_rgba(0,0,0,0.14)] p-2 space-y-1">
                       {tools.map((tool) => {
                         const Icon = getToolIcon(tool.slug);
                         const href = lp(tool.path);
@@ -191,14 +182,16 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                             className={cn(
                               "flex items-start gap-3 p-2.5 rounded-xl transition-colors",
                               active
-                                ? "bg-orange-muted text-orange"
-                                : "hover:bg-bg-subtle text-primary"
+                                ? "bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white"
+                                : "hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06] text-[#1d1d1f] dark:text-white"
                             )}
                           >
                             <div
                               className={cn(
-                                "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5",
-                                active ? "bg-orange text-white" : "bg-bg-subtle text-orange"
+                                "w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 mt-0.5",
+                                active
+                                  ? "bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]"
+                                  : "bg-[#f5f5f7] dark:bg-white/[0.08] text-orange"
                               )}
                             >
                               <Icon size={16} />
@@ -223,10 +216,10 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                 href={lp("/resources")}
                 prefetch={false}
                 className={cn(
-                  "px-3.5 py-1.5 text-[14px] font-medium rounded-full transition-colors",
+                  "px-3.5 py-1.5 text-[14px] font-semibold rounded-full transition-colors",
                   pathname.startsWith(lp("/resources"))
-                    ? "text-primary bg-bg-subtle"
-                    : "text-secondary hover:text-primary hover:bg-bg-subtle"
+                    ? "text-[#1d1d1f] dark:text-white bg-[#f5f5f7] dark:bg-white/[0.08]"
+                    : "text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                 )}
               >
                 {labels.resources}
@@ -236,10 +229,10 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                 href={lp("/about")}
                 prefetch={false}
                 className={cn(
-                  "px-3.5 py-1.5 text-[14px] font-medium rounded-full transition-colors",
+                  "px-3.5 py-1.5 text-[14px] font-semibold rounded-full transition-colors",
                   pathname === lp("/about")
-                    ? "text-primary bg-bg-subtle"
-                    : "text-secondary hover:text-primary hover:bg-bg-subtle"
+                    ? "text-[#1d1d1f] dark:text-white bg-[#f5f5f7] dark:bg-white/[0.08]"
+                    : "text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                 )}
               >
                 {labels.about}
@@ -247,22 +240,22 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             </nav>
           </div>
 
-          {/* Right: Language Switcher + Theme Toggle */}
+          {/* Right: Language Switcher + Theme Toggle + Mobile Menu (PictKit right-aligned mobile hamburger) */}
           <div className="flex items-center gap-1.5">
             <div className="relative" ref={langRef}>
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
-                className="emil-press flex items-center gap-1.5 h-8 px-2.5 rounded-full text-[13px] font-medium text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
+                className="emil-press flex items-center gap-1.5 h-9 px-3 rounded-full text-[13px] font-medium text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-colors"
                 aria-label={labels.language}
               >
-                <Languages size={15} />
+                <Languages size={16} />
                 <span className="hidden sm:inline">{LOCALE_CONFIG[lang].shortLabel}</span>
                 <ChevronDown size={12} className={cn("transition-transform", langOpen && "rotate-180")} />
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-bg- backdrop-blur-xl shadow-lg p-1.5 z-50">
+                <div className="absolute right-0 top-full mt-2 w-40 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1e] shadow-[0_12px_36px_rgba(0,0,0,0.16)] p-1.5 z-50">
                   {LOCALES.map((loc) => {
                     const cfg = LOCALE_CONFIG[loc];
                     const active = loc === lang;
@@ -279,14 +272,14 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                           }
                         }}
                         className={cn(
-                          "flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] transition-colors",
+                          "flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-colors",
                           active
-                            ? "bg-orange-muted text-orange font-semibold"
-                            : "text-primary hover:bg-bg-subtle"
+                            ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
+                            : "text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                         )}
                       >
                         <span>{cfg.label}</span>
-                        {active && <Check size={14} />}
+                        {active && <Check size={14} className="text-orange" />}
                       </Link>
                     );
                   })}
@@ -297,17 +290,26 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="emil-press w-8 h-8 rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
+              className="emil-press w-9 h-9 rounded-full flex items-center justify-center text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-colors"
               aria-label={labels.darkMode}
               title={labels.darkMode}
             >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="md:hidden emil-press w-9 h-9 rounded-full flex items-center justify-center text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Apple-Style Slide-In Mobile Drawer (exact PictKit drawer physics) */}
+      {/* Apple Slide-In Mobile Drawer (exact PictKit physics + solid opaque surface) */}
       <div
         style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
         className={cn(
@@ -319,21 +321,21 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
       <aside
         style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
         className={cn(
-          "fixed top-0 left-0 h-[100dvh] w-[290px] max-w-[82vw] bg-bg-surface z-50 shadow-2xl flex flex-col transition-transform md:hidden",
-          mobileOpen ? "duration-[360ms] translate-x-0" : "duration-[240ms] -translate-x-full"
+          "fixed top-0 left-0 h-[100dvh] w-[300px] max-w-[82vw] bg-white dark:bg-[#1c1c1e] z-50 shadow-2xl flex flex-col transition-transform md:hidden",
+          mobileOpen ? "duration-300 translate-x-0" : "duration-200 -translate-x-full"
         )}
       >
-        <div className="flex items-center justify-between px-5 h-14 border-b border-border shrink-0">
+        <div className="flex items-center justify-between px-5 h-14 border-b border-black/[0.06] dark:border-white/[0.08] shrink-0">
           <Link href={lp("")} prefetch={false} onClick={() => setMobileOpen(false)}>
             <SvgdoLogo className="h-6 w-auto" />
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="emil-press p-1.5 rounded-full hover:bg-bg-subtle text-secondary"
+            className="emil-press w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/10 flex items-center justify-center text-secondary"
             aria-label="Close menu"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
@@ -353,23 +355,30 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                   prefetch={false}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    "emil-press flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14.5px] font-medium transition-colors",
-                    active ? "bg-orange-muted text-orange font-semibold" : "text-primary hover:bg-bg-subtle"
+                    "emil-press flex items-center gap-3 px-3 py-2.5 rounded-2xl text-[14.5px] font-medium transition-colors",
+                    active
+                      ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
+                      : "text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                   )}
                 >
-                  <Icon size={17} className="text-orange shrink-0" />
-                  <span>{tool.name}</span>
+                  <div className="w-8 h-8 rounded-[10px] bg-[#f5f5f7] dark:bg-white/[0.08] flex items-center justify-center text-orange shrink-0">
+                    <Icon size={16} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate">{tool.name}</div>
+                    <div className="text-[11.5px] text-secondary truncate">{tool.shortDesc}</div>
+                  </div>
                 </Link>
               );
             })}
           </div>
 
-          <div className="border-t border-border pt-4 space-y-1">
+          <div className="border-t border-black/[0.06] dark:border-white/[0.08] pt-4 space-y-1">
             <Link
               href={lp("/resources")}
               prefetch={false}
               onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-primary hover:bg-bg-subtle"
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
               {labels.resources}
             </Link>
@@ -377,7 +386,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               href={lp("/about")}
               prefetch={false}
               onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-primary hover:bg-bg-subtle"
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
               {labels.about}
             </Link>
@@ -385,27 +394,27 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               href={lp("/privacy")}
               prefetch={false}
               onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-secondary hover:bg-bg-subtle"
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
-              Privacy
+              Privacy Policy
             </Link>
             <Link
               href={lp("/terms")}
               prefetch={false}
               onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-secondary hover:bg-bg-subtle"
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
             >
-              Terms
+              Terms of Service
             </Link>
           </div>
         </div>
 
-        <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-between">
+        <div className="border-t border-black/[0.06] dark:border-white/[0.08] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-between">
           <span className="text-[12.5px] text-secondary">{labels.theme}</span>
           <button
             type="button"
             onClick={toggleTheme}
-            className="emil-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-subtle text-[12.5px] font-medium text-primary"
+            className="emil-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.1] text-[12.5px] font-semibold text-[#1d1d1f] dark:text-white"
           >
             {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             <span>{theme === "dark" ? "Light" : "Dark"}</span>
@@ -416,9 +425,9 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-h-0">{children}</div>
 
-      {/* Cookie Consent Banner */}
+      {/* Solid Opaque Apple Cookie Consent Bar */}
       {showCookie && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-border bg-bg- backdrop-blur-xl shadow-xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1e] shadow-[0_16px_48px_rgba(0,0,0,0.16)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="text-[12.5px] text-secondary leading-relaxed mb-3">
             {labels.cookieMsg}
           </p>
@@ -426,14 +435,14 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             <Link
               href={lp("/privacy")}
               prefetch={false}
-              className="px-3 py-1.5 rounded-full text-[12px] font-medium text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
+              className="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-colors"
             >
               {labels.cookieLearnMore}
             </Link>
             <button
               type="button"
               onClick={acceptCookie}
-              className="emil-press px-4 py-1.5 rounded-full bg-orange hover:bg-orange-hover text-white text-[12px] font-semibold transition-colors"
+              className="emil-press px-4 py-1.5 rounded-full bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] text-[12px] font-semibold transition-opacity hover:opacity-90"
             >
               {labels.cookieAccept}
             </button>
