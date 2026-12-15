@@ -16,7 +16,7 @@ import {
   Code2, Eye, Undo2, Redo2, ZoomIn, ZoomOut, Maximize,
   Grid, Sun, Moon, Settings, RotateCw, FlipHorizontal, FlipVertical,
   CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download,
-  Palette, Layers, FolderOpen, Trash2
+  Palette, Layers, FolderOpen, Trash2, ChevronLeft, ChevronRight
 } from 'lucide-react'
 import { cn } from '@/utils'
 import toast from 'react-hot-toast'
@@ -465,6 +465,22 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     return result
   }, [sanitizedSVG])
 
+  const editableShapes = useMemo(
+    () => processedSVG.elements.filter((el) => el.tagName !== 'g'),
+    [processedSVG.elements]
+  );
+
+  const stepSelectedElement = (delta: -1 | 1) => {
+    if (editableShapes.length === 0) return;
+    if (!selectedElement) {
+      setSelectedElement(editableShapes[0]);
+      return;
+    }
+    const idx = editableShapes.findIndex((el) => el.id === selectedElement.id);
+    const nextIdx = idx === -1 ? 0 : (idx + delta + editableShapes.length) % editableShapes.length;
+    setSelectedElement(editableShapes[nextIdx]);
+  };
+
   useEffect(() => {
     if (nextSelectedIndex !== null && allElements.length > 0) {
       const el = allElements.find(e => e.index === nextSelectedIndex)
@@ -522,9 +538,13 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     }
 
     updateBox()
+    const settleTimer = setTimeout(updateBox, 220)
     window.addEventListener('resize', updateBox)
-    return () => window.removeEventListener('resize', updateBox)
-  }, [selectedElement, processedSVG, pan, zoom, viewMode])
+    return () => {
+      clearTimeout(settleTimer)
+      window.removeEventListener('resize', updateBox)
+    }
+  }, [selectedElement, processedSVG, pan, zoom, viewMode, mobileTab])
 
   const onDrop = (acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
@@ -1241,8 +1261,10 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     >
                       <div
                         ref={previewRef}
-                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible [&_svg_*]:cursor-pointer"
-                        style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})` }}
+                        className="svg-preview-container flex items-center justify-center origin-center transition-transform duration-200 [&>svg]:overflow-visible [&_svg_*]:cursor-pointer"
+                        style={{
+                          transform: `translate(${pan.x}px, ${pan.y + (mobileTab !== null && typeof window !== 'undefined' && window.innerWidth < 768 ? -110 : 0)}px) scale(${zoom / 100})`,
+                        }}
                         dangerouslySetInnerHTML={{ __html: processedSVG.html || sanitizedSVG }}
                       />
 
@@ -1428,14 +1450,43 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                   className="flex flex-col items-center pt-2 pb-2 px-4 border-b border-border/60 shrink-0 cursor-pointer"
                 >
                   <div className="w-9 h-1 rounded-full bg-gray-300 dark:bg-gray-600 mb-2" />
-                  <div className="w-full flex items-center justify-between">
-                    <span className="text-[13.5px] font-semibold text-primary">
-                      {mobileTab === 'properties' && (selectedElement ? `<${selectedElement.tagName}>` : t('common.panel.selectedElement', 'Properties'))}
-                      {mobileTab === 'recolor' && ui.recolorTitle}
-                      {mobileTab === 'transform' && ui.transformTitle}
-                      {mobileTab === 'export' && t('common.export', 'Export')}
-                      {mobileTab === 'import' && t('common.viewMode', 'Workspace')}
-                    </span>
+                  <div className="w-full flex items-center justify-between gap-2">
+                    {mobileTab === 'properties' && editableShapes.length > 0 ? (
+                      <div
+                        className="flex items-center gap-1.5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => stepSelectedElement(-1)}
+                          className="emil-press w-7 h-7 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] flex items-center justify-center text-primary"
+                          aria-label="Previous element"
+                        >
+                          <ChevronLeft size={15} />
+                        </button>
+                        <span className="text-[13px] font-mono font-semibold text-primary px-1.5">
+                          {selectedElement
+                            ? `<${selectedElement.tagName}> ${Math.max(1, editableShapes.findIndex((e) => e.id === selectedElement.id) + 1)}/${editableShapes.length}`
+                            : `${t('common.panel.selectedElement', 'Properties')} (${editableShapes.length})`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => stepSelectedElement(1)}
+                          className="emil-press w-7 h-7 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] flex items-center justify-center text-primary"
+                          aria-label="Next element"
+                        >
+                          <ChevronRight size={15} />
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-[13.5px] font-semibold text-primary">
+                        {mobileTab === 'properties' && (selectedElement ? `<${selectedElement.tagName}>` : t('common.panel.selectedElement', 'Properties'))}
+                        {mobileTab === 'recolor' && ui.recolorTitle}
+                        {mobileTab === 'transform' && ui.transformTitle}
+                        {mobileTab === 'export' && t('common.export', 'Export')}
+                        {mobileTab === 'import' && t('common.viewMode', 'Workspace')}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setMobileTab(null); }}
@@ -1452,11 +1503,37 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                   {mobileTab === 'properties' && (
                     <div className="w-full">
                       {selectedElement ? (
-                        <PropertiesPanel
-                          element={selectedElement}
-                          svgCode={svgCode}
-                          onUpdateSvg={handleUpdateSvg}
-                        />
+                        <div>
+                          {/* 1-Tap Quick Fill Swatches right at thumb level */}
+                          <div className="px-4 pt-3 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-black/[0.06] dark:border-white/[0.08]">
+                            {['#1d1d1f', '#ffffff', '#f97316', '#007aff', '#34c759', '#ff3b30', '#af52de', '#ffcc00', 'none'].map((swatch) => (
+                              <button
+                                key={swatch}
+                                type="button"
+                                onClick={() =>
+                                  handleUpdateSvg(
+                                    updateElementAttribute(svgCode, selectedElement.index, 'fill', swatch),
+                                    selectedElement.index
+                                  )
+                                }
+                                title={swatch}
+                                className={cn(
+                                  "emil-press w-7 h-7 rounded-full shrink-0 border transition-transform",
+                                  swatch === 'none'
+                                    ? "bg-checkerboard border-border"
+                                    : "border-black/15 dark:border-white/20",
+                                  selectedElement.attributes.fill?.toLowerCase() === swatch && "ring-2 ring-orange ring-offset-2 dark:ring-offset-[#1c1c1e]"
+                                )}
+                                style={swatch !== 'none' ? { backgroundColor: swatch } : undefined}
+                              />
+                            ))}
+                          </div>
+                          <PropertiesPanel
+                            element={selectedElement}
+                            svgCode={svgCode}
+                            onUpdateSvg={handleUpdateSvg}
+                          />
+                        </div>
                       ) : (
                         <div className="p-4 space-y-3">
                           <div className="flex items-center gap-2 text-[12px] font-semibold text-secondary">
