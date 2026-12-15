@@ -15,7 +15,8 @@ import {
   Upload, Link as LinkIcon, Library, Maximize2, SplitSquareHorizontal,
   Code2, Eye, Undo2, Redo2, ZoomIn, ZoomOut, Maximize,
   Grid, Sun, Moon, Settings, RotateCw, FlipHorizontal, FlipVertical,
-  CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download
+  CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download,
+  Palette, Layers, FolderOpen
 } from 'lucide-react'
 import { cn } from '@/utils'
 import toast from 'react-hot-toast'
@@ -25,7 +26,7 @@ import { FullLogo } from '@/components/FullLogo'
 import PropertiesPanel from '@/components/PropertiesPanel'
 import { FALLBACK_ICONS } from '@/constants/icons'
 
-type MobileTab = 'canvas' | 'transform' | 'export' | 'properties'
+type MobileTab = 'import' | 'transform' | 'export' | 'properties' | 'recolor' | null
 type ViewMode = 'split' | 'preview' | 'code'
 export interface SvgEditorFullProps { presetMode?: 'editor' | 'export' | 'optimize' | 'viewer' }
 export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullProps) {
@@ -58,7 +59,48 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
   const [codeInput, setCodeInput] = useState('')
   const [showOverwritePrompt, setShowOverwritePrompt] = useState(false)
   const [pendingSvgCode, setPendingSvgCode] = useState<string | null>(null)
-  const [mobileTab, setMobileTab] = useState<MobileTab>(presetMode === 'export' ? 'export' : 'canvas')
+  const [mobileTab, setMobileTab] = useState<MobileTab>(presetMode === 'export' ? 'export' : presetMode === 'optimize' ? 'transform' : null)
+
+  // Extract unique hex colors in current SVG for 1-tap Global Recolor
+  const svgColors = useMemo(() => {
+    if (!svgCode) return [] as string[]
+    const matches = svgCode.match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || []
+    const normalized = matches.map((c) => {
+      const lower = c.toLowerCase()
+      if (lower.length === 4) {
+        return `#${lower[1]}${lower[1]}${lower[2]}${lower[2]}${lower[3]}${lower[3]}`
+      }
+      return lower
+    })
+    return Array.from(new Set(normalized)).slice(0, 12)
+  }, [svgCode])
+
+  const handleReplaceColor = (oldHex: string, newHex: string) => {
+    if (!svgCode || oldHex.toLowerCase() === newHex.toLowerCase()) return
+    const shortHex =
+      oldHex[1] === oldHex[2] && oldHex[3] === oldHex[4] && oldHex[5] === oldHex[6]
+        ? `#${oldHex[1]}${oldHex[3]}${oldHex[5]}`
+        : null
+    let next = svgCode.replace(new RegExp(oldHex, 'gi'), newHex)
+    if (shortHex) {
+      next = next.replace(new RegExp(`${shortHex}\\b`, 'gi'), newHex)
+    }
+    handleUpdateSvg(next)
+  }
+
+  const handleApplyPaletteTheme = (palette: string[]) => {
+    if (!svgCode || svgColors.length === 0) return
+    let next = svgCode
+    svgColors.forEach((oldHex, idx) => {
+      const targetHex = palette[idx % palette.length]
+      next = next.replace(new RegExp(oldHex, 'gi'), `__TMP_C_${idx}__`)
+    })
+    svgColors.forEach((_, idx) => {
+      const targetHex = palette[idx % palette.length]
+      next = next.replace(new RegExp(`__TMP_C_${idx}__`, 'g'), targetHex)
+    })
+    handleUpdateSvg(next)
+  }
   const [activePanels, setActivePanels] = useState<string[]>(['transform', 'optimize', 'export'])
   const [nextSelectedIndex, setNextSelectedIndex] = useState<number | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -1153,7 +1195,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     >
                       <div
                         ref={previewRef}
-                        className="svg-preview-container flex items-center justify-center origin-center"
+                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible"
                         style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})` }}
                         dangerouslySetInnerHTML={{ __html: processedSVG.html || sanitizedSVG }}
                       />
@@ -1219,7 +1261,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                 onUpdateSvg={handleUpdateSvg}
               />
             ) : (
-              <div className="flex flex-col items-center justify-center h-full p-5 bg-bg-">
+              <div className="flex flex-col items-center justify-center h-full p-5 bg-bg-base">
                 <div className="w-full h-full border-[1.5px] border-dashed border-border/80 rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-sm bg-white/30 dark:bg-black/10">
                   <div className="w-12 h-12 mb-4 rounded-full bg-bg-subtle flex items-center justify-center text-secondary/40 shadow-inner">
                     <MousePointer2 size={22} />
@@ -1236,114 +1278,281 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
           </div>
         </div>
 
-        {/* Mobile bottom nav */}
+        {/* Native iOS-Style Floating Element Pill + Collapsible Bottom Sheet + Labeled Tab Bar */}
         {svgCode && (
-          <div className="md:hidden flex flex-col bg-white dark:bg-bg-surface border-t border-border shrink-0 z-20">
-            <div className="overflow-y-auto h-[35vh]">
-              {mobileTab === 'canvas' && (
-                <div className="p-4 space-y-5">
-                  <div className="grid grid-cols-2 gap-2">
-                    <button onClick={() => fileInputRef.current?.click()} className="flex items-center justify-center gap-2 p-3 bg-orange/10 text-orange font-bold rounded-xl border border-orange/20"><Upload size={18} /> <span className="text-sm">{t('pages.svgConverter.upload')}</span></button>
-                    <button onClick={() => setShowCodePrompt(true)} className="flex items-center justify-center gap-2 p-3 bg-bg-subtle text-primary font-bold rounded-xl border"><Code2 size={18} /> <span className="text-sm">{t('pages.svgConverter.pasteCode')}</span></button>
-                    <button onClick={() => setShowUrlPrompt(true)} className="flex items-center justify-center gap-2 p-3 bg-bg-subtle text-primary font-bold rounded-xl border"><LinkIcon size={18} /> <span className="text-sm">URL</span></button>
-                    <button onClick={() => setShowLibrary(true)} className="flex items-center justify-center gap-2 p-3 bg-bg-subtle text-primary font-bold rounded-xl border"><Library size={18} /> <span className="text-sm">{t('pages.svgConverter.library')}</span></button>
-                  </div>
+          <div className="md:hidden relative flex flex-col shrink-0 z-30">
+            {/* Floating Quick Action Pill when an element is selected and sheet is closed */}
+            {selectedElement && mobileTab === null && (
+              <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-bg-raised border border-border shadow-lg">
+                <span className="text-[12px] font-mono font-semibold text-primary max-w-[110px] truncate">
+                  &lt;{selectedElement.tagName}&gt;
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileTab('properties')}
+                  className="emil-press px-3 py-1 rounded-full bg-orange text-white text-[12px] font-semibold"
+                >
+                  {t('common.panel.selectedElement', 'Edit')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedElement(null)}
+                  className="p-1 rounded-full text-secondary hover:text-primary"
+                  aria-label="Deselect"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            )}
 
-                  <div className="space-y-2">
-                    <label className="text-xs text-secondary font-bold">{t('common.viewMode')}</label>
-                    <div className="flex bg-bg-muted rounded-lg p-1">
-                      <button
-                        onClick={() => setViewMode('preview')}
-                        className={cn("flex-1 flex items-center justify-center py-2 rounded-md text-xs font-bold transition-all", viewMode === 'preview' ? "bg-white shadow-sm text-slate-900" : "text-secondary hover:text-primary")}
-                      >
-                        <Eye size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.preview')}
-                      </button>
-                      <button
-                        onClick={() => setViewMode('split')}
-                        className={cn("flex-1 flex items-center justify-center py-2 rounded-md text-xs font-bold transition-all", viewMode === 'split' ? "bg-white shadow-sm text-slate-900" : "text-secondary hover:text-primary")}
-                      >
-                        <SplitSquareHorizontal size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.split')}
-                      </button>
-                      <button
-                        onClick={() => setViewMode('code')}
-                        className={cn("flex-1 flex items-center justify-center py-2 rounded-md text-xs font-bold transition-all", viewMode === 'code' ? "bg-white shadow-sm text-slate-900" : "text-secondary hover:text-primary")}
-                      >
-                        <Code2 size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.code')}
-                      </button>
-                    </div>
+            {/* Collapsible iOS Bottom Sheet */}
+            {mobileTab !== null && (
+              <div className="bg-bg-surface border-t border-border rounded-t-[24px] shadow-[0_-12px_36px_rgba(0,0,0,0.12)] flex flex-col max-h-[46dvh] animate-in slide-in-from-bottom-4 duration-200">
+                {/* iOS Grab Handle + Sheet Header */}
+                <div
+                  onClick={() => setMobileTab(null)}
+                  className="flex flex-col items-center pt-2 pb-2 px-4 border-b border-border/60 shrink-0 cursor-pointer"
+                >
+                  <div className="w-9 h-1 rounded-full bg-gray-300 dark:bg-gray-600 mb-2" />
+                  <div className="w-full flex items-center justify-between">
+                    <span className="text-[13.5px] font-semibold text-primary">
+                      {mobileTab === 'properties' && (selectedElement ? `<${selectedElement.tagName}>` : t('common.panel.selectedElement', 'Properties'))}
+                      {mobileTab === 'recolor' && 'Recolor & Palette'}
+                      {mobileTab === 'transform' && 'Transform & Optimize'}
+                      {mobileTab === 'export' && t('common.export', 'Export')}
+                      {mobileTab === 'import' && t('common.viewMode', 'Workspace')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); setMobileTab(null); }}
+                      className="emil-press w-7 h-7 rounded-full bg-bg-subtle flex items-center justify-center text-secondary"
+                      aria-label="Close panel"
+                    >
+                      <X size={15} />
+                    </button>
                   </div>
                 </div>
-              )}
-              {mobileTab === 'properties' && (
-                <div className="h-full w-full">
-                  {selectedElement ? (
-                    <PropertiesPanel
-                      element={selectedElement}
-                      svgCode={svgCode}
-                      onUpdateSvg={handleUpdateSvg}
-                    />
-                  ) : (
-                    <div className="flex flex-col items-center justify-center h-full min-h-[200px] p-5 text-secondary/70">
-                      <MousePointer2 size={24} className="mb-2 opacity-50" />
-                      <p className="text-xs font-medium">{t('common.panel.noSelection')}</p>
+
+                {/* Sheet Body */}
+                <div className="overflow-y-auto overscroll-contain flex-1">
+                  {mobileTab === 'properties' && (
+                    <div className="w-full">
+                      {selectedElement ? (
+                        <PropertiesPanel
+                          element={selectedElement}
+                          svgCode={svgCode}
+                          onUpdateSvg={handleUpdateSvg}
+                        />
+                      ) : (
+                        <div className="p-4 space-y-3">
+                          <div className="flex items-center gap-2 text-[12px] font-semibold text-secondary">
+                            <Layers size={14} className="text-orange" />
+                            <span>{t('common.panel.noSelectionHint')}</span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-2">
+                            {processedSVG.elements.slice(0, 20).map((el) => (
+                              <button
+                                key={el.id}
+                                type="button"
+                                onClick={() => setSelectedElement(el)}
+                                className="emil-press flex items-center gap-2 px-3 py-2.5 rounded-xl bg-bg-subtle border border-border text-left"
+                              >
+                                <span
+                                  className="w-3.5 h-3.5 rounded-full border border-border shrink-0"
+                                  style={{ backgroundColor: el.attributes.fill && el.attributes.fill !== 'none' ? el.attributes.fill : el.attributes.stroke || '#f97316' }}
+                                />
+                                <span className="text-[12.5px] font-mono text-primary truncate">
+                                  {el.tagName} #{el.index + 1}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
-                </div>
-              )}
-              {mobileTab === 'transform' && (
-                <div className="p-4 space-y-5">
-                  <div className="grid grid-cols-3 gap-2">
-                    {([90, 180, 270] as const).map(d => <button key={d} onClick={() => handleTransform(`rotate${d}` as any)} className="py-2 border rounded-lg text-sm font-medium flex items-center justify-center gap-1 shadow-sm bg-white dark:bg-bg-base"><RotateCw size={14} /> {d}掳</button>)}
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <button onClick={() => handleTransform('flipH')} className="py-2 border rounded-lg text-sm font-medium flex items-center justify-center gap-1 shadow-sm bg-white dark:bg-bg-base"><FlipHorizontal size={14} /> {t('pages.svgConverter.transform.flipH')}</button>
-                    <button onClick={() => handleTransform('flipV')} className="py-2 border rounded-lg text-sm font-medium flex items-center justify-center gap-1 shadow-sm bg-white dark:bg-bg-base"><FlipVertical size={14} /> {t('pages.svgConverter.transform.flipV')}</button>
-                  </div>
-                  <div className="space-y-4 pt-3 border-t border-border">
-                    <div className="flex items-center justify-between bg-bg-subtle p-3 rounded-xl border border-border">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-secondary font-bold uppercase">{t('pages.svgConverter.optimize.original')}</span>
-                        <span className="text-sm font-mono text-primary font-bold">{originalSvg.length || svgCode.length} B</span>
+
+                  {mobileTab === 'recolor' && (
+                    <div className="p-4 space-y-5">
+                      {/* Detected SVG Colors */}
+                      <div className="space-y-2.5">
+                        <div className="text-[12px] font-semibold text-secondary">
+                          SVG Colors ({svgColors.length})
+                        </div>
+                        {svgColors.length > 0 ? (
+                          <div className="flex flex-wrap gap-2.5">
+                            {svgColors.map((hex) => (
+                              <label
+                                key={hex}
+                                className="emil-press flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-bg-subtle border border-border cursor-pointer"
+                              >
+                                <input
+                                  type="color"
+                                  value={hex}
+                                  onChange={(e) => handleReplaceColor(hex, e.target.value)}
+                                  className="w-5 h-5 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                                />
+                                <span className="text-[12px] font-mono text-primary uppercase">{hex}</span>
+                              </label>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-[12.5px] text-secondary">
+                            No explicit hex colors detected (uses currentColor).
+                          </p>
+                        )}
                       </div>
-                      <div className="h-4 w-px bg-border"></div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] text-secondary font-bold uppercase">{t('pages.svgConverter.optimize.current')}</span>
-                        <span className={cn("text-sm font-mono font-bold", optimizedCode && originalSvg && optimizedCode.length < originalSvg.length ? "text-green-500" : "text-primary")}>
-                          {svgCode.length} B
-                          {optimizedCode && originalSvg && optimizedCode.length < originalSvg.length && <span className="ml-1.5 opacity-90">(-{((1 - svgCode.length / originalSvg.length) * 100).toFixed(1)}%)</span>}
-                        </span>
+
+                      {/* 1-Tap Apple / Pro Curated Palettes */}
+                      <div className="space-y-2.5 pt-3 border-t border-border">
+                        <div className="text-[12px] font-semibold text-secondary">1-Tap Palettes</div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {[
+                            { name: 'Sunset Orange', colors: ['#f97316', '#fbbf24', '#1d1d1f', '#fff7ed'] },
+                            { name: 'Apple Blue', colors: ['#007aff', '#5ac8fa', '#1c1c1e', '#f2f2f7'] },
+                            { name: 'Emerald Pro', colors: ['#10b981', '#34d399', '#064e3b', '#ecfdf5'] },
+                            { name: 'Royal Violet', colors: ['#af52de', '#5856d6', '#1c1c1e', '#f5f3ff'] },
+                            { name: 'Midnight Mono', colors: ['#18181b', '#52525b', '#a1a1aa', '#f4f4f5'] },
+                            { name: 'Rose Coral', colors: ['#ff2d55', '#ff9500', '#1d1d1f', '#fff1f2'] },
+                          ].map((preset) => (
+                            <button
+                              key={preset.name}
+                              type="button"
+                              onClick={() => handleApplyPaletteTheme(preset.colors)}
+                              className="emil-press flex flex-col gap-1.5 p-2.5 rounded-xl bg-bg-subtle border border-border text-left"
+                            >
+                              <span className="text-[12px] font-semibold text-primary">{preset.name}</span>
+                              <div className="flex h-2.5 w-full rounded-full overflow-hidden">
+                                {preset.colors.map((c, i) => (
+                                  <span key={i} className="flex-1" style={{ backgroundColor: c }} />
+                                ))}
+                              </div>
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
+                  )}
 
-                    <div className="flex items-center gap-3">
-                      <label className="text-xs font-bold text-secondary uppercase shrink-0">{t('pages.svgConverter.optimize.mode')}</label>
-                      <div className="flex-1 flex gap-2">
-                        {(['safe', 'aggressive'] as const).map(m => (
-                          <button key={m} onClick={() => handleToggleOptimize(m)} className={cn("flex-1 py-2 px-3 border rounded-xl text-sm font-bold transition-colors shadow-sm", optimizeMode === m ? "bg-orange text-white border-orange" : "bg-white dark:bg-bg-base border-border text-primary")}>
-                            {t(`pages.svgConverter.optimize.mode${m === 'safe' ? 'Safe' : 'Aggressive'}`)}
+                  {mobileTab === 'transform' && (
+                    <div className="p-4 space-y-4">
+                      <div className="grid grid-cols-3 gap-2">
+                        {([90, 180, 270] as const).map(d => (
+                          <button key={d} onClick={() => handleTransform(`rotate${d}` as any)} className="emil-press py-2.5 border border-border rounded-xl text-[13px] font-medium flex items-center justify-center gap-1 bg-bg-base text-primary">
+                            <RotateCw size={14} /> {d}°
                           </button>
                         ))}
                       </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button onClick={() => handleTransform('flipH')} className="emil-press py-2.5 border border-border rounded-xl text-[13px] font-medium flex items-center justify-center gap-1.5 bg-bg-base text-primary">
+                          <FlipHorizontal size={14} /> {t('pages.svgConverter.transform.flipH')}
+                        </button>
+                        <button onClick={() => handleTransform('flipV')} className="emil-press py-2.5 border border-border rounded-xl text-[13px] font-medium flex items-center justify-center gap-1.5 bg-bg-base text-primary">
+                          <FlipVertical size={14} /> {t('pages.svgConverter.transform.flipV')}
+                        </button>
+                      </div>
+                      <div className="space-y-3 pt-3 border-t border-border">
+                        <div className="flex items-center justify-between bg-bg-subtle p-3 rounded-xl border border-border">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] text-secondary font-bold uppercase">{t('pages.svgConverter.optimize.original')}</span>
+                            <span className="text-sm font-mono text-primary font-bold">{originalSvg.length || svgCode.length} B</span>
+                          </div>
+                          <div className="h-4 w-px bg-border" />
+                          <div className="flex items-center gap-2">
+                            <span className="text-[10px] text-secondary font-bold uppercase">{t('pages.svgConverter.optimize.current')}</span>
+                            <span className={cn("text-sm font-mono font-bold", optimizedCode && originalSvg && optimizedCode.length < originalSvg.length ? "text-green" : "text-primary")}>
+                              {svgCode.length} B
+                              {optimizedCode && originalSvg && optimizedCode.length < originalSvg.length && (
+                                <span className="ml-1.5">(-{((1 - svgCode.length / originalSvg.length) * 100).toFixed(1)}%)</span>
+                              )}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {(['safe', 'aggressive'] as const).map(m => (
+                            <button key={m} onClick={() => handleToggleOptimize(m)} className={cn("emil-press py-2.5 px-3 border rounded-xl text-[13px] font-semibold transition-colors", optimizeMode === m ? "bg-orange text-white border-orange" : "bg-bg-base border-border text-primary")}>
+                              {t(`pages.svgConverter.optimize.mode${m === 'safe' ? 'Safe' : 'Aggressive'}`)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
+
+                  {mobileTab === 'export' && (
+                    <ExportPanel svgCode={svgCode} />
+                  )}
+
+                  {mobileTab === 'import' && (
+                    <div className="p-4 space-y-4">
+                      <div className="space-y-2">
+                        <label className="text-[12px] text-secondary font-semibold">{t('common.viewMode')}</label>
+                        <div className="flex bg-bg-subtle rounded-xl p-1 border border-border">
+                          <button
+                            onClick={() => setViewMode('preview')}
+                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'preview' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
+                          >
+                            <Eye size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.preview')}
+                          </button>
+                          <button
+                            onClick={() => setViewMode('split')}
+                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'split' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
+                          >
+                            <SplitSquareHorizontal size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.split')}
+                          </button>
+                          <button
+                            onClick={() => setViewMode('code')}
+                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'code' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
+                          >
+                            <Code2 size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.code')}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        <button onClick={() => { setMobileTab(null); fileInputRef.current?.click(); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-orange text-white font-semibold rounded-xl text-[13px]"><Upload size={15} /> {t('pages.svgConverter.upload')}</button>
+                        <button onClick={() => { setMobileTab(null); setShowCodePrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><Code2 size={15} /> {t('pages.svgConverter.pasteCode')}</button>
+                        <button onClick={() => { setMobileTab(null); setShowUrlPrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><LinkIcon size={15} /> URL</button>
+                        <button onClick={() => { setMobileTab(null); setShowLibrary(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><Library size={15} /> {t('pages.svgConverter.library')}</button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-              {mobileTab === 'export' && (
-                <ExportPanel svgCode={svgCode} />
-              )}
-            </div>
-            <div className="flex items-center p-1 border-t border-border bg-bg-subtle shrink-0" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+              </div>
+            )}
+
+            {/* Native iOS Bottom Tab Bar — 5 Clear Labeled Tabs */}
+            <nav
+              aria-label="Editor tools"
+              className="grid grid-cols-5 items-center border-t border-border bg-bg-surface px-1 pt-1.5 shrink-0"
+              style={{ paddingBottom: 'max(0.45rem, env(safe-area-inset-bottom))' }}
+            >
               {[
-                { id: 'canvas' as const, icon: Maximize2 },
-                { id: 'properties' as const, icon: Sliders },
-                { id: 'transform' as const, icon: Settings },
-                { id: 'export' as const, icon: Upload },
-              ].map(tab => (
-                <button key={tab.id} onClick={() => setMobileTab(tab.id)} className={cn("flex-1 flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium rounded-md", mobileTab === tab.id ? "text-orange bg-white dark:bg-bg-surface shadow-sm" : "text-secondary hover:text-primary")}>
-                  <tab.icon size={20} strokeWidth={mobileTab === tab.id ? 2.5 : 2} />
-                </button>
-              ))}
-            </div>
+                { id: 'properties' as const, icon: Sliders, label: t('common.panel.appearance', 'Style') },
+                { id: 'recolor' as const, icon: Palette, label: 'Palette' },
+                { id: 'transform' as const, icon: RotateCw, label: t('common.panel.transform', 'Tools') },
+                { id: 'export' as const, icon: Download, label: t('common.export', 'Export') },
+                { id: 'import' as const, icon: FolderOpen, label: t('pages.svgConverter.upload', 'Open') },
+              ].map((tab) => {
+                const active = mobileTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setMobileTab(active ? null : tab.id)}
+                    className={cn(
+                      "emil-press flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors",
+                      active ? "text-orange" : "text-secondary"
+                    )}
+                  >
+                    <tab.icon size={19} strokeWidth={active ? 2.4 : 1.9} />
+                    <span className="text-[10px] font-semibold leading-tight truncate max-w-[60px]">
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         )}
       </div>
