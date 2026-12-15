@@ -309,32 +309,32 @@ export default function PropertiesPanel({
 
         {/* Layer & Actions */}
         <CollapseSection title={t("common.panel.layerActions")} defaultOpen>
-          <div className="grid grid-cols-4 gap-2 mb-2">
+          <div className="grid grid-cols-4 gap-1.5 mb-2">
             <button
               onClick={() => handleLayerMove("front")}
               title={t("common.panel.bringToFront")}
-              className="flex items-center justify-center p-2 rounded-lg bg-bg-muted hover:bg-orange hover:text-white text-secondary transition-colors"
+              className="flex items-center justify-center p-2 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#1d1d1f] hover:text-white dark:hover:bg-white dark:hover:text-[#1d1d1f] text-secondary transition-colors"
             >
               <ArrowUpToLine size={14} />
             </button>
             <button
               onClick={() => handleLayerMove("forward")}
               title={t("common.panel.bringForward")}
-              className="flex items-center justify-center p-2 rounded-lg bg-bg-muted hover:bg-orange hover:text-white text-secondary transition-colors"
+              className="flex items-center justify-center p-2 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#1d1d1f] hover:text-white dark:hover:bg-white dark:hover:text-[#1d1d1f] text-secondary transition-colors"
             >
               <ArrowUp size={14} />
             </button>
             <button
               onClick={() => handleLayerMove("backward")}
               title={t("common.panel.sendBackward")}
-              className="flex items-center justify-center p-2 rounded-lg bg-bg-muted hover:bg-orange hover:text-white text-secondary transition-colors"
+              className="flex items-center justify-center p-2 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#1d1d1f] hover:text-white dark:hover:bg-white dark:hover:text-[#1d1d1f] text-secondary transition-colors"
             >
               <ArrowDown size={14} />
             </button>
             <button
               onClick={() => handleLayerMove("back")}
               title={t("common.panel.sendToBack")}
-              className="flex items-center justify-center p-2 rounded-lg bg-bg-muted hover:bg-orange hover:text-white text-secondary transition-colors"
+              className="flex items-center justify-center p-2 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#1d1d1f] hover:text-white dark:hover:bg-white dark:hover:text-[#1d1d1f] text-secondary transition-colors"
             >
               <ArrowDownToLine size={14} />
             </button>
@@ -413,6 +413,7 @@ function ColorField({
   value: string;
   onChange: (v: string) => void;
 }) {
+  const { t } = useTranslation();
   const isNone = value === "none" || value === "transparent" || !value;
   const hexValue = parseColorToHex(value);
 
@@ -435,14 +436,14 @@ function ColorField({
         <input
           type="text"
           value={value || ""}
-          placeholder="none"
+          placeholder={t("common.panel.placeholder")}
           onChange={(e) => onChange(e.target.value)}
           className="flex-1 w-0 px-2 py-1.5 text-[11px] font-mono rounded-lg border border-border bg-[#f5f5f7] dark:bg-white/[0.06] text-primary focus:outline-none focus:border-orange"
         />
 
         <button
           type="button"
-          title="Clear color (transparent)"
+          title={t("common.panel.clearColor")}
           onClick={() => onChange("none")}
           className="w-6 h-6 rounded-md border border-border bg-checkerboard shrink-0 hover:border-orange transition-colors"
         />

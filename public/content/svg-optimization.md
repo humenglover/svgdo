@@ -62,3 +62,10 @@ Modern frontend projects (whether React, Vue, or a standard Webpack/Vite archite
 Finally, ensure your server is configured with Gzip or Brotli compression for SVGs. Because SVGs are fundamentally text files with a massive amount of repetitive tags, text compression algorithms work miracles on them. Usually, after extreme optimization and then Gzip compression at the network layer, the transfer size of an icon over the network can easily be reduced to a few dozen bytes.
 
 To sum up, stop taking bloated SVGs for granted. As a frontend developer with standards, condensing 100 lines of garbage code down to 5 lines is exactly where our romance lies!
+
+---
+
+### Related Guides
+
+- [SVG Performance Engineering for Large Graphs](/resources/svg-performance-engineering)
+- [Pure Frontend SVG Architecture & In-Browser AST Parsing](/resources/pictkit-architecture)

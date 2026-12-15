@@ -84,3 +84,10 @@ Esta es exactamente la razón por la que uso frenéticamente nuestro editor inte
 *(Pega el código basura a la izquierda, obtén instantáneamente una estructura limpia a la derecha: el evangelio definitivo para los desarrolladores con TOC)*
 
 En conclusión, si todavía estás usando PNG para los iconos de la interfaz de usuario del frontend y las ilustraciones simples, realmente necesitas reflexionar. Adoptar SVG y gráficos basados en código es la única postura correcta para el desarrollo web moderno. ¡Date prisa y reemplaza todos esos mapas de bits borrosos como el infierno en tus proyectos!
+
+---
+
+### Guías Relacionadas
+
+- [SVG vs PNG: Comparativa Técnica](/resources/svg-vs-png)
+- [Mejores Prácticas de SVG en Desarrollo Web](/resources/svg-in-web)

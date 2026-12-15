@@ -2,7 +2,7 @@
 
 几个月前，一个同事给我看了他的 SVG 图标编辑工作流。每次需要改个描边颜色，他都要把文件上传到在线编辑器，等服务器处理完，做完修改，再下载回来。就为了改一个破 `stroke="#ff0000"`。
 
-我盯着屏幕沉默了几秒钟。然后开始写 Pictkit。
+我盯着屏幕沉默了几秒钟。然后开始写 SVGDO。
 
 我不想假装这是什么拯救数字隐私的崇高使命。最初纯粹是因为看那个工作流让我生理性不适。但随着解析引擎一点点成型，我发现这个问题比我最初以为的要深得多。
 
@@ -42,13 +42,13 @@
 
 ## 第二部分：纯前端哲学的底层逻辑
 
-Pictkit 的出发点非常简单，甚至有点天真：**数据在浏览器里，处理就应该在浏览器里。** 句号。没有例外。没有什么"看具体场景"。没有。
+SVGDO 的出发点非常简单，甚至有点天真：**数据在浏览器里，处理就应该在浏览器里。** 句号。没有例外。没有什么"看具体场景"。没有。
 
 这套哲学——我称之为"零服务器架构"或"物理隐私架构"——建立在三个支点上：
 
 ### 支点一：物理隔离即隐私保障
 
-当 100% 的处理都在浏览器沙盒内完成时，隐私不是用户协议里的一句承诺——它是一条物理定律。你的设计稿、公司图标、还没发布的产品原型——没有任何东西离开过你机器的内存。你可以打开 DevTools，切到 Network 面板，亲眼验证：零条外向请求。拔掉网线，Pictkit 照样跑。
+当 100% 的处理都在浏览器沙盒内完成时，隐私不是用户协议里的一句承诺——它是一条物理定律。你的设计稿、公司图标、还没发布的产品原型——没有任何东西离开过你机器的内存。你可以打开 DevTools，切到 Network 面板，亲眼验证：零条外向请求。拔掉网线，SVGDO 照样跑。
 
 这不是"政策层面的隐私保护"。这是"物理上不可能泄密"。就算我们想泄露你的数据也无能为力，因为代码里根本没有发网络请求的逻辑。
 
@@ -62,10 +62,10 @@ Pictkit 的出发点非常简单，甚至有点天真：**数据在浏览器里�
 
 你在别人服务器上跑的每一次操作都有成本：CPU、内存、带宽、存储。总有人买单，这个成本最终会以订阅费、用量限制，或者更糟——数据倒卖——的形式转嫁给你。
 
-在 Pictkit 里，你的每一次操作对我们来说边际成本为零。字面意义的零。你自己的 CPU 干活，你自己的 GPU 渲染，你自己的硬盘存储。我们只给你代码，一次性的，然后就闪到一边。这才是真正的可扩展性：每个新用户自带硬件。
+在 SVGDO 里，你的每一次操作对我们来说边际成本为零。字面意义的零。你自己的 CPU 干活，你自己的 GPU 渲染，你自己的硬盘存储。我们只给你代码，一次性的，然后就闪到一边。这才是真正的可扩展性：每个新用户自带硬件。
 
-![Pictkit Local Rendering Preview](/content/images/articles/pictkit-local-rendering-preview.png)
-*Pictkit 的预览面板。你所看到的一切——SVG 渲染、节点高亮、变换网格——全部在你本地 GPU 上计算完成。DevTools 的 Network 面板空空如也。本就该如此。*
+![SVGDO Local Rendering Preview](/content/images/articles/pictkit-local-rendering-preview.png)
+*SVGDO 的预览面板。你所看到的一切——SVG 渲染、节点高亮、变换网格——全部在你本地 GPU 上计算完成。DevTools 的 Network 面板空空如也。本就该如此。*
 
 ---
 
@@ -75,7 +75,7 @@ Pictkit 的出发点非常简单，甚至有点天真：**数据在浏览器里�
 
 ### 3.1 解析引擎：从 XML 到 AST，不到一毫秒
 
-Pictkit 的入口是 FileReader API。用户把 SVG 文件拖进浏览器时，我们拦截 `drop` 事件，直接读进 `ArrayBuffer`：
+SVGDO 的入口是 FileReader API。用户把 SVG 文件拖进浏览器时，我们拦截 `drop` 事件，直接读进 `ArrayBuffer`：
 
 ```javascript
 const file = event.dataTransfer.files[0];
@@ -196,14 +196,14 @@ function tokenize(xml) {
 
 3. **类型化属性。** DOM 里的属性永远都是字符串。在我们的 AST 里，`stroke-width` 是带单位的数字，`fill` 是解析过的颜色（支持 hex、rgb、hsl 和命名颜色），`d` 是类型化的路径命令序列。这让我们能做语义级别的验证和操作。
 
-![Pictkit AST Code Split](/content/images/articles/pictkit-ast-code-split.png)
+![SVGDO AST Code Split](/content/images/articles/pictkit-ast-code-split.png)
 *分屏视图：左侧是 SVG 源码，带有实时语法高亮。右侧是我们解析器构建的 AST 的可视化表示。源码中的每种颜色对应树中不同类型的节点。*
 
 ### 3.2 属性面板：外科手术式的 DOM 变更
 
 当用户点击 SVG 上的某个节点时，引擎要找出是哪个 AST 元素被点中了。这涉及到对每个元素的包围盒（bounding box）做碰撞检测，通过空间索引（一个简易 R-tree，把 viewBox 划分成象限）来加速。
 
-节点选中后，Appearance 面板展示其可编辑属性。这里是 Pictkit 真正出彩的地方：
+节点选中后，Appearance 面板展示其可编辑属性。这里是 SVGDO 真正出彩的地方：
 
 ```javascript
 function updateNodeProperty(astNode, property, newValue) {
@@ -234,12 +234,12 @@ function updateNodeProperty(astNode, property, newValue) {
 
 结果是你可以把透明度滑块从 0 拖到 1，实时看到变化，不掉一帧。相比之下，传统方案呢？发滑块数值到服务器 → 等 200ms → 收新位图 → 解码 → 显示。完完全全两种体验。
 
-![Pictkit Node Property Manipulation](/content/images/articles/pictkit-node-property-manipulation.png)
+![SVGDO Node Property Manipulation](/content/images/articles/pictkit-node-property-manipulation.png)
 *Appearance 面板实操。每一次滑块拖动、每一个颜色选择、每一次开关切换——全在 JavaScript 主线程处理，不到 16ms 就反映到 GPU。无网络。无等待。无借口。*
 
 ### 3.3 仿射变换：真数学，不是玄学
 
-构建 Pictkit 过程中，最有启发性的时刻之一是实现变换。当你点"旋转 90°"，多数在线编辑器会把文件发给服务器，服务器跑个 ImageMagick 或 librsvg 重算所有坐标。这就像请个外科医生来帮你开车门。
+构建 SVGDO 过程中，最有启发性的时刻之一是实现变换。当你点"旋转 90°"，多数在线编辑器会把文件发给服务器，服务器跑个 ImageMagick 或 librsvg 重算所有坐标。这就像请个外科医生来帮你开车门。
 
 实际上，二维仿射变换就是一个 3×3 矩阵：
 
@@ -274,7 +274,7 @@ function rotatePoint(x, y, cx, cy, angleRad) {
 }
 ```
 
-但在 Pictkit 里，我们不会一个一个点去旋转。对于包含数百个坐标的路径，那样太低效了。我们把新变换复合到元素的矩阵上。如果元素已有变换 `T1`，我们再应用旋转变换 `R`，新变换就是 `R × T1`（3×3 矩阵乘法）：
+但在 SVGDO 里，我们不会一个一个点去旋转。对于包含数百个坐标的路径，那样太低效了。我们把新变换复合到元素的矩阵上。如果元素已有变换 `T1`，我们再应用旋转变换 `R`，新变换就是 `R × T1`（3×3 矩阵乘法）：
 
 ```javascript
 function composeMatrices(a, b) {
@@ -293,7 +293,7 @@ function composeMatrices(a, b) {
 
 三行浮点数算术。CPU 在纳秒内完成。在服务器端，你得把整个 SVG 发过去，排队等处理，跑完全一样的乘法（数学公式又不会因为你在数据中心就变了），再把结果发回来。这个黑色幽默真是绝了。
 
-**那非仿射变换呢？** 比如自由变形或透视变换？这才是多数编辑器缴械投降、外包给后端的地方。在 Pictkit 里，我们直接把变换应用到每条路径的贝塞尔控制点上，然后重建 `d` 属性。CPU 工作量大了一点，但对于几千个节点的 SVG 来说完全不是问题。
+**那非仿射变换呢？** 比如自由变形或透视变换？这才是多数编辑器缴械投降、外包给后端的地方。在 SVGDO 里，我们直接把变换应用到每条路径的贝塞尔控制点上，然后重建 `d` 属性。CPU 工作量大了一点，但对于几千个节点的 SVG 来说完全不是问题。
 
 ### 3.4 栅格导出：Canvas、GPU，以及不用服务器的艺术
 
@@ -305,7 +305,7 @@ function composeMatrices(a, b) {
 4. 编码为 PNG/WebP
 5. 把结果流式传回来
 
-Pictkit 的做法：
+SVGDO 的做法：
 
 ```javascript
 async function exportToPNG(svgElement, scale = 2) {
@@ -366,7 +366,7 @@ async function exportToPNG(svgElement, scale = 2) {
 
 ### 测试 1：文件打开时间
 
-| 指标 | 传统云端编辑器 | Pictkit |
+| 指标 | 传统云端编辑器 | SVGDO |
 |:---|:---|:---|
 | TTFB（首字节时间） | 0ms（文件已在本地） | 0ms（文件已在本地） |
 | 网络延迟 | 800ms - 2.5s（取决于服务器负载） | **0ms**（无网络，无服务器） |
@@ -379,7 +379,7 @@ async function exportToPNG(svgElement, scale = 2) {
 
 测量从颜色选择器松开鼠标到屏幕上看到最终结果的时间。
 
-| 环节 | 云端编辑器 | Pictkit |
+| 环节 | 云端编辑器 | SVGDO |
 |:---|:---|:---|
 | 网络往返 | 80-150ms | 0ms |
 | 服务端处理 | 50-200ms | 0ms |
@@ -387,11 +387,11 @@ async function exportToPNG(svgElement, scale = 2) {
 | GPU 重绘 | 8-16ms（收到数据后） | **< 16ms**（即时） |
 | **感知总计** | **200-500ms** | **瞬时（< 16ms）** |
 
-200-500ms 听着不算多，但它超过了人脑感知"瞬间"的 100ms 阈值。在 Pictkit 里，编辑体验跟原生应用没有区别。
+200-500ms 听着不算多，但它超过了人脑感知"瞬间"的 100ms 阈值。在 SVGDO 里，编辑体验跟原生应用没有区别。
 
 ### 测试 3：导出 2x PNG（输出约 240KB）
 
-| 步骤 | 云端编辑器 | Pictkit |
+| 步骤 | 云端编辑器 | SVGDO |
 |:---|:---|:---|
 | 上传 SVG | 已在服务器 | 不需要 |
 | 渲染 | 1-3s（Headless Chrome 或 librsvg） | **8ms**（GPU 通过 canvas） |
@@ -403,7 +403,7 @@ async function exportToPNG(svgElement, scale = 2) {
 
 这才是做架构决策的人最该看的表：
 
-| 项目 | 云端编辑器（1万用户/月） | Pictkit（无限用户） |
+| 项目 | 云端编辑器（1万用户/月） | SVGDO（无限用户） |
 |:---|:---|:---|
 | 应用服务器 | $200-600/月 | **$0** |
 | 负载均衡器 | $30-80/月 | **$0** |
@@ -429,7 +429,7 @@ async function exportToPNG(svgElement, scale = 2) {
 
 在主线程上处理 50MB 的 SVG，UI 肯定会卡死。对于超大文件，我们走 Web Worker 做解析，分块渲染。但有个实用上限：超过约 20MB 的文件在浏览器里就开始吃力了。
 
-**我们的回应：** 对 99.7% 的用例（图标、插画、网页图形），SVG 的大小在 1KB 到 2MB 之间。如果你需要编辑地籍测绘级的 SVG，大概需要的是带瓦片渲染的专业工具。Pictkit 不试图做那个。
+**我们的回应：** 对 99.7% 的用例（图标、插画、网页图形），SVG 的大小在 1KB 到 2MB 之间。如果你需要编辑地籍测绘级的 SVG，大概需要的是带瓦片渲染的专业工具。SVGDO 不试图做那个。
 
 ### 代价三：跨浏览器一致性
 
@@ -449,7 +449,7 @@ Firefox、Chrome 和 Safari 的 SVG 渲染实现有微妙差异：字体抗锯�
 
 这个行业已经到了一个荒谬的地步，"云"成了一个魔法词汇，可以为任何架构决策背书，无论它多低效。"放到云上处理"听起来现代、创新、可扩展。但在这层营销话术下面，是一个令人不安的现实：你在把用户数据送到不受你控制的服务器，给每一次交互增加几百毫秒延迟，还花钱买这个罪受。
 
-Pictkit 是我的尝试，想证明还有另一条路。一条：
+SVGDO 是我的尝试，想证明还有另一条路。一条：
 
 - **代码跑到数据所在之处**，而不是反过来
 - **隐私是系统的物理属性**，不是用户协议里的格式条款
@@ -463,4 +463,4 @@ Pictkit 是我的尝试，想证明还有另一条路。一条：
 
 ---
 
-*如果你想看看 Pictkit 的源码，它在 [GitHub](https://github.com/SVG-Editor/pictkit) 上。发现可以改进的地方，开个 issue 或发个 PR。如果你觉得我完全错了，服务端处理才是正路——也欢迎开 issue。好的架构争论，才是推动这个行业前进的东西。*
+*如果你想看看 SVGDO 的源码，它在 [GitHub](https://svgdo.com) 上。发现可以改进的地方，开个 issue 或发个 PR。如果你觉得我完全错了，服务端处理才是正路——也欢迎开 issue。好的架构争论，才是推动这个行业前进的东西。*

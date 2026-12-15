@@ -67,3 +67,10 @@
 不管你是想直接 <strong>复制 SVG 代码</strong> 丢进 Vue/React 项目里，还是 <strong>下载 SVG 文件</strong>，又或是 <strong>导出高清 PNG</strong>，这里都为你准备好了一切。
 
 赶紧打开代码面板，拖入一个图标，开始你的 SVG 魔法之旅吧！
+
+---
+
+### 相关延伸阅读
+
+- [SVG 转 PNG 实操指南](/resources/svg-to-png-guide)
+- [SVG 文件优化与压缩指南](/resources/svg-optimization)

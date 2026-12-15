@@ -110,7 +110,7 @@ export default async function ArticleDetailPage({
       <JsonLd
         id="json-ld-breadcrumb"
         data={buildBreadcrumbJsonLd([
-          { name: lang === "zh" ? "首页" : "Home", url: `${SITE_URL}${lp("")}` },
+          { name: ui.home, url: `${SITE_URL}${lp("")}` },
           {
             name: dict.common.nav.resources,
             url: `${SITE_URL}${lp("/resources")}`,
@@ -218,7 +218,7 @@ export default async function ArticleDetailPage({
             <Link
               href={lp("")}
               prefetch={false}
-              className="emil-press shrink-0 px-5 py-2.5 rounded-full bg-orange hover:bg-orange-hover text-white text-[13.5px] font-semibold transition-colors"
+              className="emil-press shrink-0 px-5 py-2.5 rounded-full bg-[#1d1d1f] text-white hover:bg-[#333336] dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-[#e5e5ea] text-[13.5px] font-semibold transition-colors"
             >
               {dict.common.nav.backToEditor}
             </Link>
@@ -269,7 +269,7 @@ export default async function ArticleDetailPage({
           about: dict.common.nav.about,
           privacy: dict.common.nav.privacy,
           terms: dict.common.nav.terms,
-          localTrust: lang === "zh" ? "100% 浏览器本地运行" : "100% Client-Side Privacy",
+          localTrust: ui.localTrust,
         }}
       />
     </div>

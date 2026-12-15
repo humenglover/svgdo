@@ -117,3 +117,10 @@ Saltémonos la filosofía y vayamos directo a las conclusiones:
 4. <strong>Data URI:</strong> Evítalo si es posible, a menos que trates con un componente microscópico empaquetado de forma independiente.
 
 Desecha la mentalidad antigua de "si es un gráfico, usa una etiqueta img". Empieza a tratar el SVG como una extensión interactiva del HTML; esa es la competencia básica que debe poseer un desarrollador frontend moderno.
+
+---
+
+### Guías Relacionadas
+
+- [Guía Completa de Fundamentos SVG](/resources/svg-basics)
+- [Guía de Optimización y Minificación SVG](/resources/svg-optimization)

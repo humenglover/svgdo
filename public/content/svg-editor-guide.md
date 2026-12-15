@@ -67,3 +67,10 @@ In the <strong>Export</strong> (导出) panel, you can experience true one-click
 Whether you want to simply <strong>Copy SVG Code</strong> to paste into your project, <strong>Download the SVG file</strong>, or <strong>Export a High-Res PNG</strong>, everything is ready and waiting for you here.
 
 Open the code panel now, drag in an icon, and start your SVG magic journey!
+
+---
+
+### Related Guides
+
+- [Practical SVG to PNG Conversion Guide](/resources/svg-to-png-guide)
+- [SVG Optimization & Minification Guide](/resources/svg-optimization)

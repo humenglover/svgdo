@@ -165,23 +165,23 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
   };
 
   return (
-    <div className="p-4 space-y-5">
-      {/* Format Selector */}
-      <div className="space-y-2">
+    <div className="p-3.5 space-y-4">
+      {/* Format Selector — Apple Segmented Control */}
+      <div className="space-y-1.5">
         <label className="text-[11px] font-semibold text-secondary uppercase tracking-wider">
           {t("pages.svgConverter.exportPanel.format")}
         </label>
-        <div className="grid grid-cols-4 gap-1.5">
+        <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#f2f2f7] dark:bg-white/[0.08]">
           {(["svg", "png", "webp", "jpeg"] as const).map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setFormat(f)}
               className={cn(
-                "emil-press py-2 rounded-xl font-semibold text-[12px] uppercase border transition-colors",
+                "emil-press py-1.5 rounded-lg font-semibold text-[11.5px] uppercase transition-all",
                 format === f
-                  ? "bg-orange text-white border-orange"
-                  : "bg-[#f5f5f7] dark:bg-white/[0.06] border-transparent text-primary"
+                  ? "bg-white dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                  : "text-secondary hover:text-primary"
               )}
             >
               {f}
@@ -193,21 +193,21 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
       {/* Raster Options */}
       {format !== "svg" && (
         <>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <label className="text-[11px] font-semibold text-secondary uppercase tracking-wider">
-              {t("pages.svgConverter.exportPanel.bg")}
+              {t("pages.svgConverter.exportPanel.background")}
             </label>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#f2f2f7] dark:bg-white/[0.08]">
               <button
                 type="button"
                 disabled={format === "jpeg"}
                 onClick={() => setBg("transparent")}
                 className={cn(
-                  "emil-press py-2 rounded-xl text-[12px] font-medium border transition-colors",
+                  "emil-press py-1.5 rounded-lg text-[11.5px] font-medium transition-all",
                   format === "jpeg" && "opacity-40 cursor-not-allowed",
                   bg === "transparent"
-                    ? "bg-orange-muted text-orange border-orange"
-                    : "bg-[#f5f5f7] dark:bg-white/[0.06] border-transparent text-primary"
+                    ? "bg-white dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                    : "text-secondary hover:text-primary"
                 )}
               >
                 {t("pages.svgConverter.exportPanel.transparent")}
@@ -216,20 +216,20 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
                 type="button"
                 onClick={() => setBg("white")}
                 className={cn(
-                  "emil-press py-2 rounded-xl text-[12px] font-medium border transition-colors",
+                  "emil-press py-1.5 rounded-lg text-[11.5px] font-medium transition-all",
                   bg === "white"
-                    ? "bg-orange-muted text-orange border-orange"
-                    : "bg-[#f5f5f7] dark:bg-white/[0.06] border-transparent text-primary"
+                    ? "bg-white dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                    : "text-secondary hover:text-primary"
                 )}
               >
                 {t("pages.svgConverter.exportPanel.white")}
               </button>
               <label
                 className={cn(
-                  "emil-press flex items-center justify-center gap-1 border rounded-xl overflow-hidden px-1.5 py-1.5 cursor-pointer transition-colors",
+                  "emil-press flex items-center justify-center gap-1 rounded-lg overflow-hidden px-1.5 py-1.5 cursor-pointer transition-all",
                   bg === "custom"
-                    ? "bg-orange-muted text-orange border-orange"
-                    : "bg-[#f5f5f7] dark:bg-white/[0.06] border-transparent text-primary"
+                    ? "bg-white dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                    : "text-secondary hover:text-primary"
                 )}
               >
                 <input
@@ -239,30 +239,30 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
                     setCustomBg(e.target.value);
                     setBg("custom");
                   }}
-                  className="w-5 h-5 border-0 p-0 cursor-pointer bg-transparent"
+                  className="w-4 h-4 border-0 p-0 cursor-pointer bg-transparent shrink-0"
                 />
-                <span className="text-[12px] font-medium truncate">
+                <span className="text-[11.5px] font-medium truncate">
                   {t("pages.svgConverter.exportPanel.custom")}
                 </span>
               </label>
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <label className="text-[11px] font-semibold text-secondary uppercase tracking-wider">
               {t("pages.svgConverter.exportPanel.scaleSize")}
             </label>
-            <div className="grid grid-cols-4 gap-1.5">
+            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#f2f2f7] dark:bg-white/[0.08]">
               {[1, 2, 4, 8].map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => handleScaleChange(s)}
                   className={cn(
-                    "emil-press py-1.5 rounded-xl font-semibold text-[12px] border transition-colors",
+                    "emil-press py-1 rounded-lg font-semibold text-[11.5px] transition-all",
                     scale === s
-                      ? "bg-orange-muted text-orange border-orange"
-                      : "bg-[#f5f5f7] dark:bg-white/[0.06] border-transparent text-primary"
+                      ? "bg-white dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white shadow-sm ring-1 ring-black/[0.05] dark:ring-white/[0.08]"
+                      : "text-secondary hover:text-primary"
                   )}
                 >
                   {s}x
@@ -279,11 +279,11 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
                   type="number"
                   value={targetWidth}
                   onChange={handleWidthChange}
-                  className="w-full px-3 py-2 border border-border rounded-xl text-sm font-mono bg-bg-base focus:outline-none focus:border-orange"
+                  className="w-full px-2.5 py-1.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs font-mono bg-[#f5f5f7] dark:bg-white/[0.06] text-primary focus:outline-none focus:border-orange"
                 />
               </div>
               <div className="mt-4 text-secondary">
-                <RefreshCw size={14} />
+                <RefreshCw size={13} />
               </div>
               <div className="flex flex-col flex-1">
                 <span className="text-[10px] text-secondary font-medium mb-1">
@@ -293,7 +293,7 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
                   type="number"
                   value={targetHeight}
                   onChange={handleHeightChange}
-                  className="w-full px-3 py-2 border border-border rounded-xl text-sm font-mono bg-bg-base focus:outline-none focus:border-orange"
+                  className="w-full px-2.5 py-1.5 border border-black/[0.08] dark:border-white/[0.1] rounded-xl text-xs font-mono bg-[#f5f5f7] dark:bg-white/[0.06] text-primary focus:outline-none focus:border-orange"
                 />
               </div>
             </div>
@@ -301,13 +301,19 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
         </>
       )}
 
-      {/* Primary Download CTA (Apple High-Contrast Pill) */}
+      {/* Primary Download CTA (Unified Apple Monochrome Pill) */}
       <button
         type="button"
         onClick={handleExport}
-        className="emil-press w-full py-3 bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] hover:opacity-90 font-semibold rounded-full flex justify-center items-center gap-2 text-[13.5px] transition-opacity"
+        disabled={!svgCode}
+        className={cn(
+          "emil-press w-full py-2.5 font-semibold rounded-full flex justify-center items-center gap-2 text-[13px] transition-colors",
+          svgCode
+            ? "bg-[#1d1d1f] text-white hover:bg-[#333336] dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-[#e5e5ea]"
+            : "bg-[#f2f2f7] dark:bg-white/[0.06] text-tertiary cursor-not-allowed"
+        )}
       >
-        <Download size={16} />
+        <Download size={15} />
         {t("pages.svgConverter.exportPanel.exportBtn") +
           t(`pages.svgConverter.exportPanel.format${format.toUpperCase()}`)}
       </button>
@@ -320,24 +326,27 @@ export const ExportPanel: React.FC<ExportPanelProps> = ({ svgCode }) => {
         <div className="grid grid-cols-3 gap-1.5">
           <button
             type="button"
+            disabled={!svgCode}
             onClick={() => handleCopySnippet("svg")}
-            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11px] font-medium text-primary"
+            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#e8e8ed] dark:hover:bg-white/[0.12] disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-medium text-primary transition-colors"
           >
             {copiedKey === "svg" ? <Check size={14} className="text-green" /> : <Copy size={14} />}
             <span className="truncate w-full text-center">{ui.copySvg}</span>
           </button>
           <button
             type="button"
+            disabled={!svgCode}
             onClick={() => handleCopySnippet("jsx")}
-            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11px] font-medium text-primary"
+            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#e8e8ed] dark:hover:bg-white/[0.12] disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-medium text-primary transition-colors"
           >
             {copiedKey === "jsx" ? <Check size={14} className="text-green" /> : <Code2 size={14} />}
             <span className="truncate w-full text-center">{ui.copyJsx}</span>
           </button>
           <button
             type="button"
+            disabled={!svgCode}
             onClick={() => handleCopySnippet("uri")}
-            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11px] font-medium text-primary"
+            className="emil-press flex flex-col items-center justify-center gap-1 py-2 px-1.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#e8e8ed] dark:hover:bg-white/[0.12] disabled:opacity-40 disabled:cursor-not-allowed text-[11px] font-medium text-primary transition-colors"
           >
             {copiedKey === "uri" ? <Check size={14} className="text-green" /> : <Link2 size={14} />}
             <span className="truncate w-full text-center">{ui.copyDataUri}</span>

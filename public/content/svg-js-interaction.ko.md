@@ -108,3 +108,10 @@ SVG는 믿을 수 없을 정도로 강력한 API인 `getBoundingClientRect()`를
 ## 결론
 
 보이십니까? 이 모든 상호작용은 가장 기본적인 DOM API와 수학적 행렬을 벗어나지 않았습니다. 무거운 타사 라이브러리를 버리고 SVG의 기본 논리를 깊이 이해하면, 브라우저 내에서 미니 Figma를 혼자서 직접 코딩할 수도 있습니다. 한번 해보십시오. 기본 웹 기술의 힘에 절대적으로 경탄하게 될 것입니다.
+
+---
+
+### 관련 가이드
+
+- [SVG 스트로크 애니메이션 및 패스 모핑](/resources/svg-advanced-animation)
+- [SVG 필터 및 시각 효과 가이드](/resources/svg-filters-and-effects)

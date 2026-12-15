@@ -13,7 +13,13 @@ No sé cuántos de ustedes son como yo, pero cuando comencé a aprender frontend
 
 Hoy, me he hartado por completo de la frustración de tener que explorar StackOverflow durante medio día solo por una simple animación. Decidí sacar manualmente cada una de las trampas que he encontrado con las animaciones SVG a lo largo de los años. Sin rodeos, sin estructuras rígidas de "en primer lugar, en segundo lugar, por último". Solo hablemos del dolor.
 
+
+## Por Qué CSS Puro Supera a JavaScript en Animaciones SVG
+
 Si todavía estás usando JavaScript para manipular agresivamente el DOM y crear animaciones SVG, te insto a que te detengas de inmediato. Esa basura no solo asfixiará tu hilo principal hasta la muerte, sino que el código que escribas será largo y apestoso. ¿En qué año estamos? Incluso las pantallas de los teléfonos tienen una frecuencia de actualización de 120Hz. Necesitamos aceleración de hardware de la GPU; necesitamos la máxima fluidez. Por lo tanto, impulsar los SVG en línea con CSS puro es absolutamente la única solución seria y sin retrasos en este momento.
+
+
+## Cómo Corregir el Origen de Rotación en Nodos SVG
 
 Pero, tal como me quejaba antes, en el momento en que agregas una animación de rotación a un nodo SVG, volará fuera de control el 100% de las veces. ¿Por qué?
 
@@ -36,6 +42,9 @@ Todo lo que necesitas hacer es agregar estas dos líneas de código bajo el nomb
 
 Después de agregar `transform-box: fill-box;`, el navegador finalmente deja de ser estúpido. Entiende: "Oh, el jefe quiere que use el Bounding Box (Cuadro Delimitador) real de este gráfico en sí como línea de base para calcular el punto central, no ese maldito lienzo enorme".
 Esta sola línea de código ha salvado quién sabe cuánto cabello de los programadores frontend que estaba a punto de caerse.
+
+
+## Animación de Dibujo de Línea con `stroke-dasharray`
 
 Además de la rotación, otro truco llamativo que puedes usar para presumir en las entrevistas es la "Animación de Dibujo de Líneas" (Line Drawing Animation).
 Definitivamente lo has visto en el sitio web oficial de Apple o en esos sitios web minimalistas extremadamente pretenciosos. A medida que desplazas el mouse, una curva en la pantalla se dibuja lentamente como si un bolígrafo invisible la estuviera trazando.
@@ -65,6 +74,9 @@ El código se ve así; es tan simple que es difícil de creer:
 ```
 La parte sólida que originalmente se escondía fuera de la ventana gráfica es arrastrada lentamente hacia atrás, viéndose visualmente exactamente como si estuviera siendo dibujada en ese mismo momento. Si dominas este truco, puedes encargarte por ti solo de todas las fantásticas animaciones de carga de tu empresa a partir de ahora.
 
+
+## Limpia la Estructura del SVG Antes de Animarlo
+
 Pero, por otro lado, escribir código es solo escribir código. Si el SVG que recibes es basura en primer lugar, con un sistema de coordenadas desordenado y siete u ocho capas de etiquetas `<g>` sin sentido anidadas en su interior, entonces no importa cuán increíble sea tu CSS, es inútil. La animación definitivamente tartamudeará y se retrasará.
 
 Por lo tanto, antes de lanzar SVGs en tu proyecto para escribir animaciones, ¡absolutamente debes lavar el código primero!
@@ -77,3 +89,10 @@ Deja de usar esos sitios de compresión en línea de basura llenos de anuncios. 
 Lanza esos SVGs con todo tipo de coordenadas sucias y desordenadas que los diseñadores te arrojaron. Bajo la Vista Dividida (Split View), elimina directamente esos metadatos inútiles y limpia el viewBox. Solo cuando la estructura subyacente está limpia, las animaciones interactivas que escribes con CSS pueden lograr realmente una fluidez de 60 FPS.
 
 Muy bien, basta de quejas, acabo de recibir un nuevo requisito. El gerente de producto dice que el icono del corazón no solo debe rebotar al hacer clic, sino que también debe explotar con un anillo de partículas. Tengo que ir a pelear con el sistema de coordenadas SVG de nuevo. Recuerda ese encantamiento: `transform-box: fill-box;`. ¡Que todos salgan temprano del trabajo y nunca encuentren errores!
+
+---
+
+### Lecturas Relacionadas
+
+- Profundiza en técnicas avanzadas: [Guía Avanzada de Animación SVG: Trazo y Morphing](/resources/svg-advanced-animation).
+- Mantén 60 FPS constantes limpiando nodos antes de animar: [Guía de Optimización SVG](/resources/svg-optimization).

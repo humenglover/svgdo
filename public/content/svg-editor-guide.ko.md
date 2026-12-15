@@ -67,3 +67,10 @@
 단순히 프로젝트에 붙여넣기 위해 <strong>SVG 코드를 복사</strong> 하거나, <strong>SVG 파일을 다운로드</strong> 하거나, <strong>고해상도 PNG를 내보내</strong> 려는 등 모든 것이 여러분을 기다리고 있습니다.
 
 지금 코드 패널을 열고 아이콘을 드래그하여 SVG 마법의 여정을 시작하세요!
+
+---
+
+### 관련 가이드
+
+- [SVG를 PNG로 변환하는 실전 가이드](/resources/svg-to-png-guide)
+- [SVG 파일 최적화 및 압축 가이드](/resources/svg-optimization)

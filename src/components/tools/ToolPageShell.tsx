@@ -9,6 +9,7 @@ import {
   buildFaqJsonLd,
 } from "@/components/seo/JsonLd";
 import { SvgEditorClient } from "@/components/editor/SvgEditorClient";
+import { getUiStrings } from "@/lib/uiStrings";
 
 export function ToolPageShell({
   lang,
@@ -20,6 +21,7 @@ export function ToolPageShell({
   const entry = getToolBySlug(slug) || TOOL_CATALOG[0];
   const copy = entry.copy[lang] || entry.copy.en;
   const dict = getDictionary(lang);
+  const ui = getUiStrings(lang);
   const lp = (p: string) => localizePath(lang, p);
   const isHome = entry.path === "";
 
@@ -36,9 +38,9 @@ export function ToolPageShell({
   };
 
   const breadcrumbItems = isHome
-    ? [{ name: lang === "zh" ? "首页" : "Home", url: `${SITE_URL}${lp("")}` }]
+    ? [{ name: ui.home, url: `${SITE_URL}${lp("")}` }]
     : [
-        { name: lang === "zh" ? "首页" : "Home", url: `${SITE_URL}${lp("")}` },
+        { name: ui.home, url: `${SITE_URL}${lp("")}` },
         { name: copy.h1, url: `${SITE_URL}${lp(entry.path)}` },
       ];
 
@@ -70,7 +72,7 @@ export function ToolPageShell({
       <article className="sr-only">
         <nav aria-label="Breadcrumb">
           <Link href={lp("")} prefetch={false}>
-            {lang === "zh" ? "首页" : "Home"}
+            {ui.home}
           </Link>
           {!isHome && (
             <>
@@ -95,7 +97,7 @@ export function ToolPageShell({
 
         {copy.faqs.length > 0 && (
           <section>
-            <h2>{lang === "zh" ? "常见问题" : "Frequently Asked Questions"}</h2>
+            <h2>{dict.pages.svgConverter.article.whatIs}</h2>
             {copy.faqs.map((faq, idx) => (
               <div key={idx}>
                 <h3>{faq.question}</h3>

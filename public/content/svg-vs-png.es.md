@@ -12,14 +12,23 @@ Luego está la otra multitud. Leyeron algunos artículos exagerados elogiando lo
 
 Es 2026, por el amor de Dios, dejemos de cometer estos errores de aficionados. En este artículo largo de hoy, no habrá palabrería corporativa, ni estructuras de mierda generadas por IA de "en primer lugar, en segundo lugar, en conclusión". Voy a usar el lenguaje más crudo y directo para decirte exactamente qué formato usar en qué escenario olvidado de Dios. Si esto no son 1500 palabras de hechos puros y sin adulterar, te he fallado. Hoy vamos a masticar por completo este punto de dolor.
 
+
+## Limitaciones del PNG en Pantallas Retina de Alta Densidad
+
 Primero destripemos a PNG.
 Muchos desarrolladores frontend veteranos o diseñadores tienen una dependencia enfermiza de los PNG. Creen que admite fondos transparentes, tiene una gran compatibilidad y se puede usar en cualquier lugar. Sí, PNG es un mapa de bits comprimido sin pérdida; registra fielmente cada píxel en la matriz de ancho-alto de tu pantalla.
 ¿Pero conoces el mayor defecto fatal de los mapas de bits? "Capacidad de respuesta" y "Pantallas High-DPI".
 Los teléfonos modernos lucen casualmente pantallas Retina de 3x o incluso 4x. Si mides un icono de 24x24 píxeles en el diseño, lo cortas como un PNG de 24x24 y lo pones en el iPhone 15 Pro Max de un usuario, la pixelación en los bordes es una atrocidad absoluta. Parece que alguien le ha puesto un desenfoque gaussiano.
 Para arreglar la borrosidad, te ves obligado a cortar un icono de 72x72 de 3x. ¡Cielos, el tamaño del archivo acaba de aumentar 9 veces! Si tu página tiene cincuenta de estos iconos, las solicitudes de red por sí solas serán suficientes para hacerte sufrir. Sin mencionar que, si el gerente de producto de repente dice: "Oh, el color de este icono debe invertirse en modo oscuro", ¿tienes que volver atrás y cortar un conjunto completamente nuevo de PNGs blancos? Es absolutamente asqueroso.
 
+
+## Cuándo Debes Elegir Gráficos Vectoriales SVG
+
 Así que memoriza esto: **¡Todos los iconos de interfaz de usuario de color sólido, planos y simples, logotipos y decoraciones de líneas DEBEN, ABSOLUTAMENTE, SOLO ser SVGs! ¡No hay lugar para la negociación!**
 SVG (Gráficos Vectoriales Escalables) no almacena píxeles en absoluto; ¡almacena fórmulas matemáticas! Le dice al navegador: "Dibuja una línea de aquí a allá y llénala de rojo". No importa cuán masiva sea la pantalla en la que lo pongas, incluso la valla publicitaria gigante en Times Square, los bordes calculados siempre serán absolutamente nítidos y el tamaño del archivo a menudo es de solo unos pocos KB. La parte más satisfactoria es que puedes usar CSS directamente para modificar su color, tamaño e incluso agregar animaciones a cada ruta en su interior.
+
+
+## Límites del SVG: Renders Complejos y Sobrecarga del DOM
 
 ¡PERO! Hagamos un giro, no pienses que SVG es un dios.
 Los "Fundamentalistas Vectoriales" a los que maldecía al principio simplemente ignoran el defecto fatal de SVG.
@@ -31,6 +40,9 @@ SVG es una fórmula matemática, lo que significa que cuanto más complejo sea e
 
 Por lo tanto, la regla rígida aquí es: **¡Siempre que la imagen contenga transiciones de color complejas, iluminación y sombras incontrolables, texturas de ruido densas, o necesites absolutamente un rendimiento extremo de renderizado por lotes, mete la cola entre las piernas y vuelve a usar PNG!**
 PNG tiene ventajas incomparables en el registro de matrices de píxeles complejas. Cuando necesites admitir la derrota, simplemente admítela.
+
+
+## Cómo Convertir SVG a PNG de Alta Resolución Sin Capturas
 
 Así que aquí viene la verdadera pregunta. Si solo tienes una ilustración de alta gama en formato SVG a mano, pero en el escenario comercial actual (como necesitar meterla en algún antiguo editor de texto enriquecido que solo reconoce imágenes, o hacer optimización de renderizado por lotes en un juego Canvas), DEBES convertirla a un PNG, ¿qué haces?
 
@@ -46,3 +58,10 @@ Solo necesitas lanzar ese problemático SVG a nuestro editor, ni siquiera mires 
 Lo más importante es que todo esto se ejecuta en tu máquina local. No hay anuncios asquerosos y no necesitas subir tus iconos comerciales a algún servidor desconocido y dudoso.
 
 Así es como debería verse el flujo de trabajo de un ingeniero frontend moderno. Deja de perder tu preciosa juventud en la conversión de formatos y la borrosidad de los píxeles. ¡Pongamos fin a este aburrido debate de "Vector vs Mapa de bits" hoy mismo!
+
+---
+
+### Lecturas Relacionadas
+
+- Consulta la guía práctica paso a paso con escalado 1x–8x y fondo transparente: [Guía Práctica para Convertir SVG a PNG](/resources/svg-to-png-guide).
+- Aprende las mejores prácticas de integración en producción: [Mejores Prácticas de SVG en Desarrollo Web](/resources/svg-in-web).

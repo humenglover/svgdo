@@ -108,3 +108,10 @@ SVG provides an incredibly powerful API: `getBoundingClientRect()`. Once you sel
 ## Conclusion
 
 See? All these interactions never left the most foundational DOM APIs and mathematical matrices. Ditch those heavy third-party libraries, deeply understand SVG's underlying logic, and you can hand-code a mini Figma in the browser all by yourself. Go try it; you will absolutely marvel at the power of native web technologies.
+
+---
+
+### Related Guides
+
+- [Advanced SVG Animation & Path Morphing](/resources/svg-advanced-animation)
+- [SVG Filters & Visual Effects Guide](/resources/svg-filters-and-effects)

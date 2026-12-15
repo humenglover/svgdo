@@ -6,7 +6,7 @@ Every time I need a simple architecture diagram, a workflow chart, or a techy ba
 
 As for writing SVG code entirely by hand... I admit I can write a `<rect>` or a `<circle>`, but if you ask me to hand-code an arrow with a smooth bezier curve, or create a complex gradient with shadows, I would literally break down on the spot.
 
-It wasn't until recently, with the rise of Large Language Models (especially the new generation of models with strong coding and spatial reasoning capabilities, like the flagship series of Claude and DeepSeek), that I discovered a mind-blowing trick that completely liberates frontend productivity: <strong>Use AI to generate the skeleton draft of the SVG, then throw it directly into our `svg-editor` to "blind-snipe" tweaks and render it in real-time.</strong>
+It wasn't until recently, with the rise of Large Language Models (especially the new generation of models with strong coding and spatial reasoning capabilities, like the flagship series of Claude and DeepSeek), that I discovered a mind-blowing trick that completely liberates frontend productivity: <strong>Use AI to generate the skeleton draft of the SVG, then throw it directly into our SVGDO to "blind-snipe" tweaks and render it in real-time.</strong>
 
 In today's article, I'm going to share this incredibly satisfying workflow with you. Pure practical knowledge, and extremely bandwidth-efficient.
 
@@ -42,7 +42,7 @@ When you throw a prompt like this to Claude or DeepSeek, miracles often happen. 
 
 ---
 
-## Why You Absolutely Need a Local `svg-editor`
+## Why You Absolutely Need a Local SVGDO
 
 You might ask: since the AI has already written the code, can't I just copy and paste it into my project?
 
@@ -56,15 +56,15 @@ This is the most realistic and easily overlooked "pitfall" in this workflow. AI 
 
 If you go back and ask the AI every time you spot one of these minor issues: "Make the text font smaller in the left box", the AI is very likely to regenerate the entire code just to satisfy that tiny request—and suddenly the originally perfect right half gets messed up. The communication cost of this "pull one hair and move the whole body" scenario is terrifyingly high.
 
-<strong>This is why I strongly rely on the `svg-editor` provided on this site.</strong>
+<strong>This is why I strongly rely on the SVGDO provided on this site.</strong>
 
-The AI handles the heavy lifting of going "from 0 to 1", building all the complex nodes, shadow filters (`feDropShadow`), and gradients (`linearGradient`) for you. Meanwhile, you only need to use our `svg-editor` to complete the fine polishing from "99 to 100".
+The AI handles the heavy lifting of going "from 0 to 1", building all the complex nodes, shadow filters (`feDropShadow`), and gradients (`linearGradient`) for you. Meanwhile, you only need to use our SVGDO to complete the fine polishing from "99 to 100".
 
 You can dump all the AI-generated code into the code area on the left side of the editor. Instantly, in the real-time preview window on the right, the code turns into a visible graphic.
 
 ![Real-world scenario of debugging workflow SVG in the editor](/content/images/ai-svg-generation-workflow.png)
 
-Take the workflow diagram above, for example. When the AI first generated it, the distance between the three rounded rectangles was a bit too close, making it look crowded. If I went back to the AI to adjust it, God knows what mess it would create. But in the `svg-editor`, I just kept my eyes on the right preview and manually changed the `x` coordinate of the second shape from `400` to `500` on the left. The moment I hit the keyboard, the shape obediently translated 100 pixels to the right. This WYSIWYG sense of security and control is something pure AI conversation can never give you.
+Take the workflow diagram above, for example. When the AI first generated it, the distance between the three rounded rectangles was a bit too close, making it look crowded. If I went back to the AI to adjust it, God knows what mess it would create. But in the SVGDO, I just kept my eyes on the right preview and manually changed the `x` coordinate of the second shape from `400` to `500` on the left. The moment I hit the keyboard, the shape obediently translated 100 pixels to the right. This WYSIWYG sense of security and control is something pure AI conversation can never give you.
 
 ---
 
@@ -80,7 +80,7 @@ Once I get the code, I casually throw it into our editor. At this point, I notic
 
 The whole debugging process feels like playing a web-based "coloring game," and it's incredibly stress-relieving.
 
-![Adjusting typography and colors in real-time in svg-editor](/content/images/ai-svg-generation-newspaper-style.png)
+![Adjusting typography and colors in real-time in SVGDO](/content/images/ai-svg-generation-newspaper-style.png)
 
 Can you imagine that the picture above—which looks meticulously formatted, vividly colored, and complete with shadows and grid lines—is essentially just a string of pure text under 2KB? If you don't believe me, you can right-click to inspect the element in your browser right now and see how fast it loads!
 
@@ -96,7 +96,7 @@ Pair it with an extremely simple prompt: "<strong>Analyze the typography layout 
 
 The AI will act like a ruthless code parser, instantly dismantling the geometric shapes and connection logic in the image, and hand-code a structurally identical set of SVG source code.
 
-Of course, you can't use it directly at this point because the text is still someone else's. As usual, copy and paste the code into our `svg-editor`. Paste the code on the left, and the original architecture diagram is reborn on the right.
+Of course, you can't use it directly at this point because the text is still someone else's. As usual, copy and paste the code into our SVGDO. Paste the code on the left, and the original architecture diagram is reborn on the right.
 
 Next, you just need to press `Ctrl+F` in the code search box, find the original English text, and replace them one by one with your own copy. Then, simply delete the lines of code with the `<path>` tags for any extra icons you think are redundant.
 
@@ -108,7 +108,7 @@ In less than 3 minutes, a rigid bitmap screenshot that originally belonged to so
 
 So, stop believing the nonsense that "with AI, programmers/designers will lose their jobs." AI isn't here to replace you; it's here to be your "junior slicer" and "code porter."
 
-Once the AI crosses the threshold of writing complex SVG tags, the only things truly limiting you are your proficiency with your tools and your aesthetic taste. And our `svg-editor` tool perfectly fills the most important missing piece in this workflow—<strong>it gives you absolute control</strong>.
+Once the AI crosses the threshold of writing complex SVG tags, the only things truly limiting you are your proficiency with your tools and your aesthetic taste. And our SVGDO tool perfectly fills the most important missing piece in this workflow—<strong>it gives you absolute control</strong>.
 
 "AI provides inspiration and structure; the local editor completes the fine-tuning and delivery." This is, in my opinion, the most elegant, efficient, and bandwidth-saving vector graphic development paradigm of our current era.
 

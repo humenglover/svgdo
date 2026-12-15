@@ -119,3 +119,10 @@ Por muy divertidos que sean los filtros SVG, <strong>no abuses de ellos</strong>
 Recomiendo encarecidamente crear el hábito de depurar los filtros SVG en un editor dedicado. No modifiques el código a ciegas dentro de un proyecto masivo—solo te llevará a la desesperación de atributos enredados.
 
 La próxima vez que necesites ajustar parámetros, abre [SVG do.](/es/), pega el código a la izquierda, observa la vista previa en tiempo real a la derecha y sálvate de perder la mitad de tu cabello. Ahora, ve y lanza estos fragmentos de código en el editor y juega con ellos. ¡Te garantizo que abrirá la puerta a un mundo completamente nuevo!
+
+---
+
+### Guías Relacionadas
+
+- [Guía de Animación SVG con CSS](/resources/svg-animation)
+- [Ingeniería de Rendimiento SVG](/resources/svg-performance-engineering)

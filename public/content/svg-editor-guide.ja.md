@@ -67,3 +67,10 @@
 プロジェクトに貼り付けるために単に <strong>SVG コードをコピー</strong> したい場合でも、<strong>SVG ファイルをダウンロード</strong> したい場合でも、<strong>高解像度の PNG をエクスポート</strong> したい場合でも、ここにはすべてが用意されており、あなたを待っています。
 
 今すぐコードパネルを開き、アイコンをドラッグして、SVG の魔法の旅を始めましょう！
+
+---
+
+### 関連ガイド
+
+- [SVG から PNG への変換実践ガイド](/resources/svg-to-png-guide)
+- [SVG ファイル最適化・圧縮ガイド](/resources/svg-optimization)

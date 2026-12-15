@@ -26,6 +26,7 @@ export interface UiStrings {
   trySvgdoDesc: string;
   minRead: (n: number) => string;
   // Pro Editor Features
+  tabEdit: string;
   insertShape: string;
   shapeRect: string;
   shapeCircle: string;
@@ -69,6 +70,7 @@ const UI_STRINGS: Record<Locale, UiStrings> = {
     trySvgdoTitle: "Try SVGDO Free in Your Browser",
     trySvgdoDesc: "Edit, optimize, and convert SVG to high-res PNG 100% locally with zero uploads.",
     minRead: (n) => `${n} min read`,
+    tabEdit: "Edit",
     insertShape: "Insert Shape",
     shapeRect: "Rect",
     shapeCircle: "Circle",
@@ -110,6 +112,7 @@ const UI_STRINGS: Record<Locale, UiStrings> = {
     trySvgdoTitle: "立即在线免费试用 SVGDO",
     trySvgdoDesc: "100% 本地运行，即时编辑、压缩 SVG 并导出高清透明 PNG。",
     minRead: (n) => `约 ${n} 分钟`,
+    tabEdit: "编辑",
     insertShape: "插入图形",
     shapeRect: "矩形",
     shapeCircle: "圆形",
@@ -151,6 +154,7 @@ const UI_STRINGS: Record<Locale, UiStrings> = {
     trySvgdoTitle: "ブラウザで SVGDO を無料で試す",
     trySvgdoDesc: "アップロード不要・完全ローカルで SVG の編集・最適化・PNG 変換ができます。",
     minRead: (n) => `約 ${n} 分`,
+    tabEdit: "編集",
     insertShape: "図形を追加",
     shapeRect: "長方形",
     shapeCircle: "円",
@@ -192,6 +196,7 @@ const UI_STRINGS: Record<Locale, UiStrings> = {
     trySvgdoTitle: "브라우저에서 SVGDO 무료로 사용하기",
     trySvgdoDesc: "서버 업로드 없이 100% 로컬에서 SVG 편집, 최적화 및 고화질 PNG 변환을 지원합니다.",
     minRead: (n) => `약 ${n}분`,
+    tabEdit: "편집",
     insertShape: "도형 추가",
     shapeRect: "사각형",
     shapeCircle: "원",
@@ -233,6 +238,7 @@ const UI_STRINGS: Record<Locale, UiStrings> = {
     trySvgdoTitle: "Prueba SVGDO Gratis en tu Navegador",
     trySvgdoDesc: "Edita, optimiza y convierte SVG a PNG HD 100% localmente sin subir archivos.",
     minRead: (n) => `${n} min de lectura`,
+    tabEdit: "Editar",
     insertShape: "Insertar Forma",
     shapeRect: "Rectángulo",
     shapeCircle: "Círculo",

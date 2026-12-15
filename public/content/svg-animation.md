@@ -13,7 +13,13 @@ I don't know how many of you are like me, but when I first started learning fron
 
 Today, I have absolutely had enough of the frustration of having to scour StackOverflow for half the day just for a simple animation. I decided to manually dump out every single pitfall I've encountered with SVG animations over the years. No fluff, no rigid "firstly, secondly, finally" structures. Let's just talk about the pain.
 
+
+## Why Pure CSS Beats JavaScript for SVG Animation
+
 If you are still using JavaScript to aggressively manipulate the DOM to create SVG animations, I urge you to stop immediately. That garbage will not only choke your main thread to death, but the code you write will be long and stinky. What year is it? Even phone screens have a 120Hz refresh rate. We need GPU hardware acceleration; we need ultimate smoothness. Therefore, driving inline SVGs with pure CSS is absolutely the only serious and non-laggy solution right now.
+
+
+## Fixing the Infamous SVG Rotation Origin Bug
 
 But, just as I was complaining earlier, the moment you add a rotation animation to an SVG node, it will fly out of control 100% of the time. Why?
 
@@ -36,6 +42,9 @@ All you need to do is add these two lines of code under the class name of the SV
 
 After adding `transform-box: fill-box;`, the browser is finally no longer stupid. It understands: "Oh, the boss wants me to use the actual Bounding Box of this graphic itself as the baseline to calculate the center point, not that damn massive canvas."
 This single line of code has saved God knows how much hair for frontend programmers that was about to fall out.
+
+
+## Creating Self-Drawing SVG Line Animations
 
 Besides rotation, another flashy trick you can use to brag in interviews is the "Line Drawing Animation".
 You've definitely seen it on Apple's official website or those extremely pretentious minimalist websites. As you scroll your mouse, a curve on the screen slowly draws itself as if an invisible pen is tracing it.
@@ -65,6 +74,9 @@ The code looks like this; it's so simple it's hard to believe:
 ```
 The solid part that was originally hiding outside the viewport gets slowly pulled back in, visually looking exactly as if it's being drawn right then and there. If you master this trick, you can single-handedly handle all the cool loading animations in your company from now on.
 
+
+## Optimizing SVG Structure Before Animating
+
 But then again, writing code is just writing code. If the SVG you receive is garbage in the first place, with a messy coordinate system and seven or eight layers of meaningless `<g>` tags nested inside, then no matter how badass your CSS is, it's useless. The animation will definitely stutter and lag.
 
 Therefore, before throwing SVGs into your project to write animations, you absolutely must wash the code first!
@@ -77,3 +89,10 @@ Stop using those garbage online compression sites plastered with ads. You can ju
 Throw in those SVGs with all sorts of dirty and messy coordinates that the designers tossed at you. Under the Split View, directly delete that useless metadata and clean up the viewBox. Only when the underlying structure is clean can the interactive animations you write with CSS truly achieve 60-FPS smoothness.
 
 Alright, enough complaining, I just got a new requirement. The product manager says the heart icon needs to not only bounce when clicked but also explode with a ring of particles. I have to go battle the SVG coordinate system again. Remember that incantation: `transform-box: fill-box;`. May you all get off work early and never encounter errors!
+
+---
+
+### Further Reading
+
+- Ready to go deeper? Read our [Advanced SVG Animation Guide: Stroke Dashoffset & Path Morphing](/resources/svg-advanced-animation).
+- Keep frame rates locked at 60 FPS by cleaning markup first with our [SVG Optimization Guide](/resources/svg-optimization).

@@ -6,7 +6,7 @@ Cada vez que necesito un diagrama de arquitectura simple, un diagrama de flujo d
 
 En cuanto a escribir código SVG completamente a mano... Admito que puedo escribir un `<rect>` o un `<circle>`, pero si me pides que codifique a mano una flecha con una curva bezier suave, o que cree un degradado complejo con sombras, literalmente colapsaría en el acto.
 
-No fue hasta hace poco, con el auge de los Grandes Modelos de Lenguaje (especialmente la nueva generación de modelos con sólidas capacidades de razonamiento espacial y de codificación, como la serie insignia de Claude y DeepSeek), que descubrí un truco alucinante que libera por completo la productividad del frontend: <strong>Usar IA para generar el borrador del esqueleto del SVG, luego arrojarlo directamente a nuestro `svg-editor` para hacer ajustes a ciegas y renderizarlo en tiempo real.</strong>
+No fue hasta hace poco, con el auge de los Grandes Modelos de Lenguaje (especialmente la nueva generación de modelos con sólidas capacidades de razonamiento espacial y de codificación, como la serie insignia de Claude y DeepSeek), que descubrí un truco alucinante que libera por completo la productividad del frontend: <strong>Usar IA para generar el borrador del esqueleto del SVG, luego arrojarlo directamente a nuestro SVGDO para hacer ajustes a ciegas y renderizarlo en tiempo real.</strong>
 
 En el artículo de hoy, voy a compartir este flujo de trabajo increíblemente satisfactorio con ustedes. Puro conocimiento práctico y extremadamente eficiente en ancho de banda.
 
@@ -42,7 +42,7 @@ Cuando le lanzas un prompt como este a Claude o DeepSeek, a menudo ocurren milag
 
 ---
 
-## Por qué necesitas absolutamente un `svg-editor` local
+## Por qué necesitas absolutamente un SVGDO local
 
 Podrías preguntar: dado que la IA ya ha escrito el código, ¿no puedo simplemente copiarlo y pegarlo en mi proyecto?
 
@@ -56,15 +56,15 @@ Este es el "escollo" más realista y fácilmente pasado por alto en este flujo d
 
 Si regresas y le preguntas a la IA cada vez que detectas uno de estos problemas menores: "Haz que la fuente del texto sea más pequeña en el cuadro izquierdo", es muy probable que la IA regenere todo el código solo para satisfacer esa pequeña solicitud, y de repente la mitad derecha originalmente perfecta se arruina. El costo de comunicación de este escenario de "tirar de un pelo y mover todo el cuerpo" es terriblemente alto.
 
-<strong>Es por eso que confío firmemente en el `svg-editor` proporcionado en este sitio.</strong>
+<strong>Es por eso que confío firmemente en el SVGDO proporcionado en este sitio.</strong>
 
-La IA se encarga del trabajo pesado de ir "de 0 a 1", construyendo todos los nodos complejos, filtros de sombra (`feDropShadow`) y degradados (`linearGradient`) para ti. Mientras tanto, solo necesitas usar nuestro `svg-editor` para completar el pulido fino de "99 a 100".
+La IA se encarga del trabajo pesado de ir "de 0 a 1", construyendo todos los nodos complejos, filtros de sombra (`feDropShadow`) y degradados (`linearGradient`) para ti. Mientras tanto, solo necesitas usar nuestro SVGDO para completar el pulido fino de "99 a 100".
 
 Puedes volcar todo el código generado por IA en el área de código en el lado izquierdo del editor. Al instante, en la ventana de vista previa en tiempo real de la derecha, el código se convierte en un gráfico visible.
 
 ![Escenario real de depuración de flujo de trabajo SVG en el editor](/content/images/ai-svg-generation-workflow.png)
 
-Toma el diagrama de flujo de trabajo anterior, por ejemplo. Cuando la IA lo generó por primera vez, la distancia entre los tres rectángulos redondeados era demasiado cercana, haciéndolo ver apretado. Si regresara a la IA para ajustarlo, Dios sabe qué desastre crearía. Pero en el `svg-editor`, simplemente mantuve mis ojos en la vista previa de la derecha y cambié manualmente la coordenada `x` de la segunda forma de `400` a `500` a la izquierda. En el momento en que presioné el teclado, la forma se trasladó obedientemente 100 píxeles a la derecha. Esta sensación WYSIWYG de seguridad y control es algo que la conversación pura de IA nunca puede darte.
+Toma el diagrama de flujo de trabajo anterior, por ejemplo. Cuando la IA lo generó por primera vez, la distancia entre los tres rectángulos redondeados era demasiado cercana, haciéndolo ver apretado. Si regresara a la IA para ajustarlo, Dios sabe qué desastre crearía. Pero en el SVGDO, simplemente mantuve mis ojos en la vista previa de la derecha y cambié manualmente la coordenada `x` de la segunda forma de `400` a `500` a la izquierda. En el momento en que presioné el teclado, la forma se trasladó obedientemente 100 píxeles a la derecha. Esta sensación WYSIWYG de seguridad y control es algo que la conversación pura de IA nunca puede darte.
 
 ---
 
@@ -80,7 +80,7 @@ Una vez que obtengo el código, lo arrojo casualmente a nuestro editor. En este 
 
 Todo el proceso de depuración se siente como jugar a un "juego de colorear" basado en la web, y es increíblemente aliviador del estrés.
 
-![Ajustando tipografía y colores en tiempo real en svg-editor](/content/images/ai-svg-generation-newspaper-style.png)
+![Ajustando tipografía y colores en tiempo real en SVGDO](/content/images/ai-svg-generation-newspaper-style.png)
 
 ¿Te imaginas que la imagen de arriba, que parece meticulosamente formateada, con colores vivos y completa con sombras y líneas de cuadrícula, es esencialmente solo una cadena de texto puro de menos de 2 KB? Si no me crees, ¡puedes hacer clic derecho para inspeccionar el elemento en tu navegador ahora mismo y ver qué tan rápido se carga!
 
@@ -96,7 +96,7 @@ Combínalo con un prompt extremadamente simple: "<strong>Analiza el diseño tipo
 
 La IA actuará como un analizador de código despiadado, desmantelando instantáneamente las formas geométricas y la lógica de conexión en la imagen, y codificará a mano un conjunto estructuralmente idéntico de código fuente SVG.
 
-Por supuesto, no puedes usarlo directamente en este punto porque el texto sigue siendo de otra persona. Como de costumbre, copia y pega el código en nuestro `svg-editor`. Pega el código a la izquierda, y el diagrama de arquitectura original renace a la derecha.
+Por supuesto, no puedes usarlo directamente en este punto porque el texto sigue siendo de otra persona. Como de costumbre, copia y pega el código en nuestro SVGDO. Pega el código a la izquierda, y el diagrama de arquitectura original renace a la derecha.
 
 A continuación, solo necesitas presionar `Ctrl+F` en el cuadro de búsqueda de código, encontrar el texto original en inglés y reemplazarlo uno por uno con tu propia copia. Luego, simplemente elimina las líneas de código con las etiquetas `<path>` de cualquier icono adicional que consideres redundante.
 
@@ -108,7 +108,7 @@ A continuación, solo necesitas presionar `Ctrl+F` en el cuadro de búsqueda de 
 
 Por lo tanto, deja de creer en las tonterías de que "con la IA, los programadores/diseñadores perderán sus trabajos". La IA no está aquí para reemplazarte; está aquí para ser tu "cortador junior" y "portero de código".
 
-Una vez que la IA cruza el umbral de escribir etiquetas SVG complejas, las únicas cosas que realmente te limitan son tu competencia con tus herramientas y tu gusto estético. Y nuestra herramienta `svg-editor` llena perfectamente la pieza faltante más importante en este flujo de trabajo: <strong>te da un control absoluto</strong>.
+Una vez que la IA cruza el umbral de escribir etiquetas SVG complejas, las únicas cosas que realmente te limitan son tu competencia con tus herramientas y tu gusto estético. Y nuestra herramienta SVGDO llena perfectamente la pieza faltante más importante en este flujo de trabajo: <strong>te da un control absoluto</strong>.
 
 "La IA proporciona inspiración y estructura; el editor local completa el ajuste fino y la entrega". Este es, en mi opinión, el paradigma de desarrollo de gráficos vectoriales más elegante, eficiente y que ahorra ancho de banda de nuestra era actual.
 

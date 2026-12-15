@@ -67,3 +67,10 @@ En el panel <strong>Exportar</strong> (导出), puedes experimentar una verdader
 Ya sea que simplemente desees <strong>Copiar el Código SVG</strong> para pegarlo en tu proyecto, <strong>Descargar el archivo SVG</strong>, o <strong>Exportar un PNG de Alta Resolución</strong>, todo está listo y esperándote aquí.
 
 ¡Abre el panel de código ahora, arrastra un ícono y comienza tu mágico viaje con SVG!
+
+---
+
+### Guías Relacionadas
+
+- [Guía Práctica para Convertir SVG a PNG](/resources/svg-to-png-guide)
+- [Guía de Optimización SVG](/resources/svg-optimization)

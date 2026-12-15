@@ -84,3 +84,10 @@ This is exactly why I frantically use this built-in editor of ours every single 
 *(Paste the garbage code on the left, instantly get a clean structure on the right—the ultimate gospel for OCD developers)*
 
 In conclusion, if you are still using PNGs for frontend UI icons and simple illustrations, you really need to do some soul-searching. Embracing SVG and code-based graphics is the only correct posture for modern web development. Hurry up and replace all those blurry-as-hell bitmaps in your projects!
+
+---
+
+### Related Guides
+
+- [SVG vs PNG: Technical Comparison](/resources/svg-vs-png)
+- [Best Practices for SVG in Web Development](/resources/svg-in-web)

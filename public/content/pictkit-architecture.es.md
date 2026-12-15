@@ -1,6 +1,6 @@
 # Deja de Filtrar tus Nodos Vectoriales a Servidores Dudosos: La Superioridad Arquitectónica del Análisis AST en Tiempo Real y el Renderizado Frontend Puro
 
-Hace unos meses, un colega me enseñó su flujo de trabajo para editar iconos SVG. Cada vez que necesitaba cambiar el color de un trazo, subía el archivo a un editor online, esperaba a que el servidor lo procesara, hacía el cambio, y luego descargaba el resultado. Para un maldito `stroke="#ff0000"`. Me quedé mirando la pantalla en silencio durante unos segundos. Luego me puse a escribir Pictkit.
+Hace unos meses, un colega me enseñó su flujo de trabajo para editar iconos SVG. Cada vez que necesitaba cambiar el color de un trazo, subía el archivo a un editor online, esperaba a que el servidor lo procesara, hacía el cambio, y luego descargaba el resultado. Para un maldito `stroke="#ff0000"`. Me quedé mirando la pantalla en silencio durante unos segundos. Luego me puse a escribir SVGDO.
 
 No voy a fingir que esto empezó como una misión noble para salvar la privacidad digital. Empezó porque ver ese flujo de trabajo me producía dolor físico. Pero conforme fui construyendo el motor de análisis, me di cuenta de que el problema era mucho más profundo de lo que parecía.
 
@@ -40,13 +40,13 @@ Pero incluso ignorando la seguridad, hay algo más fundamental: **estás desperd
 
 ## Parte 2: La Filosofía del Frontend Puro
 
-Pictkit nace de una premisa muy simple, casi ingenua: **si el dato ya está en el navegador, todo el procesamiento debería ocurrir en el navegador**. Punto. No hay excepciones. No hay "depende del caso de uso". No.
+SVGDO nace de una premisa muy simple, casi ingenua: **si el dato ya está en el navegador, todo el procesamiento debería ocurrir en el navegador**. Punto. No hay excepciones. No hay "depende del caso de uso". No.
 
 Esta filosofía —que yo llamo "Zero-Server Architecture" o "Arquitectura de Privacidad Física"— se apoya en tres pilares:
 
 ### Pilar 1: Aislamiento Físico como Garantía de Privacidad
 
-Cuando el 100% del procesamiento ocurre en la sandbox del navegador, la privacidad no es una promesa en los términos de servicio: es una ley física. Tus diseños, tus iconos corporativos, los mockups del producto que aún no se ha lanzado — nada de eso abandona jamás la RAM de tu máquina. Puedes abrir las DevTools, ir a la pestaña Network, y comprobarlo tú mismo: ni una sola request saliente. Puedes desconectar el cable ethernet y Pictkit sigue funcionando exactamente igual.
+Cuando el 100% del procesamiento ocurre en la sandbox del navegador, la privacidad no es una promesa en los términos de servicio: es una ley física. Tus diseños, tus iconos corporativos, los mockups del producto que aún no se ha lanzado — nada de eso abandona jamás la RAM de tu máquina. Puedes abrir las DevTools, ir a la pestaña Network, y comprobarlo tú mismo: ni una sola request saliente. Puedes desconectar el cable ethernet y SVGDO sigue funcionando exactamente igual.
 
 Esto no es "privacidad por política", es "privacidad por imposibilidad física". No podemos filtrar tus datos aunque quisiéramos, porque nuestro código simplemente no tiene código de red para enviar nada.
 
@@ -60,10 +60,10 @@ En cambio, la alternativa servidor-cliente requiere: enviar la solicitud → esp
 
 Cada operación que ejecutas en el servidor de alguien tiene un coste: CPU, memoria, ancho de banda, almacenamiento. Alguien paga por eso, y eventualmente ese coste llega al usuario en forma de suscripciones, límites de uso, o —peor— venta de datos.
 
-En Pictkit, cada operación que ejecutas tiene coste marginal cero para nosotros. Literalmente cero. Tu propia CPU hace el trabajo, tu propia GPU renderiza los gráficos, tu propio disco duro almacena los resultados. Nosotros solo te damos el código, una vez, y luego te apartamos del camino. Esta es la verdadera escalabilidad: que cada nuevo usuario traiga su propio hardware.
+En SVGDO, cada operación que ejecutas tiene coste marginal cero para nosotros. Literalmente cero. Tu propia CPU hace el trabajo, tu propia GPU renderiza los gráficos, tu propio disco duro almacena los resultados. Nosotros solo te damos el código, una vez, y luego te apartamos del camino. Esta es la verdadera escalabilidad: que cada nuevo usuario traiga su propio hardware.
 
-![Pictkit Local Rendering Preview](/content/images/articles/pictkit-local-rendering-preview.png)
-*El panel de previsualización de Pictkit. Todo lo que ves —el renderizado del SVG, el resaltado de nodos, la cuadrícula de transformación— se calcula en tu GPU local. La pestaña Network de las DevTools está completamente vacía. Y así debe ser.*
+![SVGDO Local Rendering Preview](/content/images/articles/pictkit-local-rendering-preview.png)
+*El panel de previsualización de SVGDO. Todo lo que ves —el renderizado del SVG, el resaltado de nodos, la cuadrícula de transformación— se calcula en tu GPU local. La pestaña Network de las DevTools está completamente vacía. Y así debe ser.*
 
 ---
 
@@ -73,7 +73,7 @@ Vale, suficiente filosofía. Vamos al código. Porque al final, la arquitectura 
 
 ### 3.1 El Motor de Parsing: De XML a AST en Menos de un Milisegundo
 
-El punto de entrada de Pictkit es la API `FileReader`. Cuando el usuario arrastra un archivo SVG al navegador, interceptamos el evento `drop` y leemos el contenido directamente a un `ArrayBuffer`:
+El punto de entrada de SVGDO es la API `FileReader`. Cuando el usuario arrastra un archivo SVG al navegador, interceptamos el evento `drop` y leemos el contenido directamente a un `ArrayBuffer`:
 
 ```javascript
 const file = event.dataTransfer.files[0];
@@ -194,14 +194,14 @@ Una vez tokenizado, el parser construye el AST. Cada nodo del árbol representa 
 
 3. **Atributos tipados.** Los atributos en el DOM son siempre strings. En nuestro AST, `stroke-width` es un número con unidad, `fill` es un color parseado (con soporte para hex, rgb, hsl, y named colors), y `d` es una secuencia de comandos de path tipados. Esto permite validación y manipulación semántica.
 
-![Pictkit AST Code Split](/content/images/articles/pictkit-ast-code-split.png)
+![SVGDO AST Code Split](/content/images/articles/pictkit-ast-code-split.png)
 *Vista dividida: a la izquierda, el código SVG fuente con resaltado de sintaxis en tiempo real. A la derecha, la representación visual del AST que nuestro parser construye. Cada color en el código fuente corresponde a un tipo de nodo distinto en el árbol.*
 
 ### 3.2 El Panel de Propiedades: Mutaciones DOM Quirúrgicas
 
 Cuando el usuario hace clic en un nodo del SVG, nuestro engine calcula qué elemento del AST corresponde a ese punto. Esto implica un hit-test contra los bounding boxes de cada elemento, acelerado con un índice espacial (un R-tree simple que particiona el viewBox en cuadrantes).
 
-Una vez seleccionado el nodo, el panel de Apariencia muestra sus propiedades editables. Aquí es donde Pictkit realmente brilla:
+Una vez seleccionado el nodo, el panel de Apariencia muestra sus propiedades editables. Aquí es donde SVGDO realmente brilla:
 
 ```javascript
 function updateNodeProperty(astNode, property, newValue) {
@@ -232,12 +232,12 @@ Observa el paso 3: `domElement.setAttribute(property, newValue)`. Esto es todo l
 
 El resultado es que puedes arrastrar el slider de opacidad de 0 a 1 y ver el cambio en tiempo real, sin un solo frame perdido. Compáralo con la alternativa: enviar el valor del slider al servidor → esperar 200ms → recibir un nuevo bitmap → decodificarlo → mostrarlo. Son dos experiencias completamente distintas.
 
-![Pictkit Node Property Manipulation](/content/images/articles/pictkit-node-property-manipulation.png)
+![SVGDO Node Property Manipulation](/content/images/articles/pictkit-node-property-manipulation.png)
 *El panel de Apariencia en acción. Cada cambio de slider, cada picker de color, cada toggle —todo se procesa en el hilo principal de JavaScript y se refleja en la GPU en menos de 16ms. Sin red. Sin esperas. Sin excusas.*
 
 ### 3.3 Transformaciones Afines: Matemáticas Reales, No Magia Negra
 
-Uno de los momentos más esclarecedores al construir Pictkit fue implementar las transformaciones. Cuando haces clic en "Rotar 90°", la mayoría de los editores online envían el archivo al servidor, que ejecuta algo como ImageMagick o librsvg para recalcular todas las coordenadas. Esto es como pedirle a un cirujano que te abra la puerta del coche.
+Uno de los momentos más esclarecedores al construir SVGDO fue implementar las transformaciones. Cuando haces clic en "Rotar 90°", la mayoría de los editores online envían el archivo al servidor, que ejecuta algo como ImageMagick o librsvg para recalcular todas las coordenadas. Esto es como pedirle a un cirujano que te abra la puerta del coche.
 
 En realidad, una transformación afín 2D se representa con una matriz de 3×3:
 
@@ -272,7 +272,7 @@ function rotatePoint(x, y, cx, cy, angleRad) {
 }
 ```
 
-Pero en Pictkit no rotamos punto por punto. Eso sería ineficiente para paths con cientos de coordenadas. En su lugar, componemos la nueva transformación en la matriz del elemento. Si el elemento ya tenía una transformación `T1` y aplicamos una rotación `R`, la nueva transformación es `R × T1` (multiplicación de matrices de 3×3):
+Pero en SVGDO no rotamos punto por punto. Eso sería ineficiente para paths con cientos de coordenadas. En su lugar, componemos la nueva transformación en la matriz del elemento. Si el elemento ya tenía una transformación `T1` y aplicamos una rotación `R`, la nueva transformación es `R × T1` (multiplicación de matrices de 3×3):
 
 ```javascript
 function composeMatrices(a, b) {
@@ -291,7 +291,7 @@ function composeMatrices(a, b) {
 
 Tres filas de aritmética de punto flotante. La CPU resuelve esto en nanosegundos. En un servidor, tendrías que enviar el SVG completo, esperar la cola de procesamiento, ejecutar exactamente las mismas multiplicaciones (porque las matemáticas no cambian por estar en un datacenter), y devolver el resultado. La ironía es deliciosa.
 
-**¿Y para transformaciones no afines**, como deformaciones libres o cambio de perspectiva? Ahí sí que la mayoría de editores tira la toalla y externaliza a backend. En Pictkit, aplicamos la transformación directamente sobre los puntos de control de las curvas de Bézier de cada path y reconstruimos el atributo `d`. Es un poco más de trabajo de CPU, pero sigue siendo perfectamente manejable para SVGs de hasta varios miles de nodos.
+**¿Y para transformaciones no afines**, como deformaciones libres o cambio de perspectiva? Ahí sí que la mayoría de editores tira la toalla y externaliza a backend. En SVGDO, aplicamos la transformación directamente sobre los puntos de control de las curvas de Bézier de cada path y reconstruimos el atributo `d`. Es un poco más de trabajo de CPU, pero sigue siendo perfectamente manejable para SVGs de hasta varios miles de nodos.
 
 ### 3.4 Exportación Rasterizada: Canvas, GPU, y el Arte de No Usar el Servidor
 
@@ -303,7 +303,7 @@ Llega el momento de exportar tu obra maestra a PNG o WebP. En un editor tradicio
 4. Codifica a PNG/WebP
 5. Transmite el resultado de vuelta
 
-En Pictkit, el proceso es:
+En SVGDO, el proceso es:
 
 ```javascript
 async function exportToPNG(svgElement, scale = 2) {
@@ -364,7 +364,7 @@ Para esta comparativa, usé un MacBook Pro M1 con 16GB de RAM, Chrome 125, conex
 
 ### Prueba 1: Tiempo de Apertura del Archivo
 
-| Métrica | Editor Cloud Tradicional | Pictkit |
+| Métrica | Editor Cloud Tradicional | SVGDO |
 |:---|:---|:---|
 | TTFB (Time to First Byte) | 0ms (el archivo ya está en local) | 0ms (el archivo ya está en local) |
 | Latencia de Red | 800ms - 2.5s (depende de carga del servidor) | **0ms** (sin red, sin servidor) |
@@ -377,7 +377,7 @@ No es una mejora del 10% o del 50%. Es una mejora de **60-100x**. En términos d
 
 Medida como el tiempo entre soltar el click en el color picker y ver el resultado final en pantalla.
 
-| Operación | Editor Cloud | Pictkit |
+| Operación | Editor Cloud | SVGDO |
 |:---|:---|:---|
 | RTT de Red | 80-150ms | 0ms |
 | Procesamiento Servidor | 50-200ms | 0ms |
@@ -385,11 +385,11 @@ Medida como el tiempo entre soltar el click en el color picker y ver el resultad
 | Repintado GPU | 8-16ms (al recibir datos) | **< 16ms** (inmediato) |
 | **Total Percibido** | **200-500ms** | **Instantáneo (< 16ms)** |
 
-200-500ms puede no parecer mucho, pero está por encima del umbral de los 100ms donde el cerebro humano percibe una acción como "instantánea". En Pictkit, la edición es indistinguible de una aplicación nativa.
+200-500ms puede no parecer mucho, pero está por encima del umbral de los 100ms donde el cerebro humano percibe una acción como "instantánea". En SVGDO, la edición es indistinguible de una aplicación nativa.
 
 ### Prueba 3: Exportación a PNG 2x (Salida ~240KB)
 
-| Paso | Editor Cloud | Pictkit |
+| Paso | Editor Cloud | SVGDO |
 |:---|:---|:---|
 | Upload del SVG | Ya estaba en el servidor | No necesario |
 | Renderizado | 1-3s (Headless Chrome o librsvg) | **8ms** (GPU vía canvas) |
@@ -401,7 +401,7 @@ Medida como el tiempo entre soltar el click en el color picker y ver el resultad
 
 Este es el gráfico que más debería importar a quien toma decisiones de arquitectura:
 
-| Concepto | Editor Cloud (10K usuarios/mes) | Pictkit (usuarios ilimitados) |
+| Concepto | Editor Cloud (10K usuarios/mes) | SVGDO (usuarios ilimitados) |
 |:---|:---|:---|
 | Servidores de Aplicación | $200-600/mes | **$0** |
 | Balanceador de Carga | $30-80/mes | **$0** |
@@ -427,7 +427,7 @@ Un parser SVG completo, un motor de transformaciones matriciales, un gestor de h
 
 No podemos procesar SVGs de 50MB en el hilo principal sin congelar la UI. Para archivos muy grandes, externalizamos el parsing a un Web Worker y troceamos el renderizado. Pero hay un límite práctico: ficheros por encima de ~20MB empiezan a ser problemáticos en navegadores.
 
-**Nuestra respuesta:** Para el 99.7% de los casos de uso (iconos, ilustraciones, gráficos web), los SVGs pesan entre 1KB y 2MB. Si necesitas editar un mapa catastral en SVG, probablemente necesitas una herramienta especializada con renderizado por tiles. Pictkit no intenta ser eso.
+**Nuestra respuesta:** Para el 99.7% de los casos de uso (iconos, ilustraciones, gráficos web), los SVGs pesan entre 1KB y 2MB. Si necesitas editar un mapa catastral en SVG, probablemente necesitas una herramienta especializada con renderizado por tiles. SVGDO no intenta ser eso.
 
 ### Coste 3: Consistencia entre Navegadores
 
@@ -447,7 +447,7 @@ Pero ¿para editar un archivo de texto con esteroides como es un SVG?
 
 Hemos llegado a un punto absurdo en esta industria donde "cloud" se ha convertido en una palabra mágica que justifica cualquier decisión arquitectónica, por ineficiente que sea. "Lo subimos a la nube" suena moderno, innovador, escalable. Pero debajo de ese marketing hay una realidad incómoda: estás enviando los datos de tus usuarios a servidores que no controlas, añadiendo cientos de milisegundos de latencia a cada interacción, y pagando por el privilegio de hacerlo.
 
-Pictkit es mi intento de demostrar que hay otro camino. Un camino donde:
+SVGDO es mi intento de demostrar que hay otro camino. Un camino donde:
 
 - **El código se ejecuta donde están los datos.** No al revés.
 - **La privacidad es una propiedad física del sistema**, no una cláusula en los términos de servicio.
@@ -461,4 +461,4 @@ El código es honesto. La arquitectura, también debería serlo.
 
 ---
 
-*Si quieres trastear con el código fuente de Pictkit, está disponible en [GitHub](https://github.com/SVG-Editor/pictkit). Si encuentras algo que podría mejorarse, abre un issue o manda un PR. Si crees que estoy completamente equivocado y que el procesamiento en servidor es el camino correcto, abre un issue también — las buenas discusiones de arquitectura son las que hacen avanzar esta industria.*
+*Si quieres trastear con el código fuente de SVGDO, está disponible en [GitHub](https://svgdo.com). Si encuentras algo que podría mejorarse, abre un issue o manda un PR. Si crees que estoy completamente equivocado y que el procesamiento en servidor es el camino correcto, abre un issue también — las buenas discusiones de arquitectura son las que hacen avanzar esta industria.*

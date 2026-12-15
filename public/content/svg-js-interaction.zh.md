@@ -108,3 +108,10 @@ SVG 提供了一个极其强大的 API：`getBoundingClientRect()`。当你选�
 ## 结语
 
 看到了吗？所有的交互其实都没有脱离最基础的 DOM API 和数学矩阵。抛弃那些沉重的第三方库，深入理解 SVG 的底层逻辑，你甚至可以一个人在浏览器里手搓出一个迷你的 Figma。去试试吧，你一定会惊叹于原生技术的强大。
+
+---
+
+### 相关延伸阅读
+
+- [SVG 描边动画与路径变形进阶指南](/resources/svg-advanced-animation)
+- [SVG 滤镜与视觉特效指南](/resources/svg-filters-and-effects)

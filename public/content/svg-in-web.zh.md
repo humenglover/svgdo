@@ -117,3 +117,10 @@ SVG（可缩放矢量图形）根本不是传统的“图片”，它本质上�
 4. <strong>Data URI：</strong> 尽量别用，除非极少数极小且必须打包的独立组件。
 
 抛弃那种“只要是图就用 img 标签”的远古思维吧，把 SVG 当作 HTML 的一部分去操控，这才是现代前端该有的素养。
+
+---
+
+### 相关延伸阅读
+
+- [SVG 基础知识完全指南](/resources/svg-basics)
+- [SVG 文件优化与压缩指南](/resources/svg-optimization)

@@ -119,3 +119,10 @@ As fun as SVG filters are, <strong>don't abuse them</strong>. Under the hood, th
 I highly recommend building a habit of debugging SVG filters in a dedicated editor. Don't blindly tweak code inside a massive project—it will only lead you to the despair of tangled attributes.
 
 Next time you need to tweak parameters, open [SVG do.](/), paste the code on the left, watch the real-time preview on the right, and save yourself half your hair. Now, go throw these code snippets into the editor and play around with them. I guarantee it will open the door to a whole new world!
+
+---
+
+### Related Guides
+
+- [SVG Animation Guide: CSS Transforms & Stroke Drawing](/resources/svg-animation)
+- [SVG Performance Engineering for Large Graphs](/resources/svg-performance-engineering)

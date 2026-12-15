@@ -401,3 +401,10 @@ Para el path morphing, el editor de código de SVGDO cuenta con resaltado de sin
 *Depurando animaciones SVG en un entorno de desarrollo real: escribe código en un lado, observa la vista previa en vivo en el otro. Cambia un solo valor de dashoffset y ve el progreso de la animación de trazo instantáneamente.*
 
 Si los miles de palabras anteriores fueron la clase teórica, abrir SVGDO y construirlo tú mismo es la sesión de laboratorio. La animación de trazo es una de esas cosas en las que entiendes el principio en diez minutos de lectura, pero en el momento en que realmente ves una curva Bézier pasar de "desaparecida" a "completamente dibujada" — ese "guau" involuntario que sueltas? Esa es la verdadera magia de SVG.
+
+---
+
+### Guías Relacionadas
+
+- [Guía de Animación SVG con CSS](/resources/svg-animation)
+- [SVG Interactivo con JavaScript](/resources/svg-js-interaction)

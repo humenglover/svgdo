@@ -62,3 +62,10 @@ Los proyectos frontend modernos (ya sea React, Vue o una arquitectura estándar 
 Por último, asegúrate de que tu servidor esté configurado con compresión Gzip o Brotli para SVG. Debido a que los SVG son fundamentalmente archivos de texto con una cantidad masiva de etiquetas repetitivas, los algoritmos de compresión de texto hacen milagros con ellos. Por lo general, después de una optimización extrema y luego de la compresión Gzip en la capa de red, el tamaño de transferencia de un icono a través de la red se puede reducir fácilmente a unas pocas docenas de bytes.
 
 En resumen, deja de dar por sentado los SVG inflados. Como desarrollador frontend con estándares, condensar 100 líneas de código basura en 5 líneas es exactamente donde reside nuestro romance.
+
+---
+
+### Guías Relacionadas
+
+- [Ingeniería de Rendimiento SVG](/resources/svg-performance-engineering)
+- [Arquitectura SVG 100% Frontend](/resources/pictkit-architecture)

@@ -401,3 +401,10 @@ For path morphing, SVGDO's code editor features syntax highlighting — you can 
 *Debugging SVG animations in a real development environment: write code on one side, watch the live preview on the other. Change a single dashoffset value and see the stroke animation progress instantly.*
 
 If the preceding few thousand words were the theory lecture, opening SVGDO and building it yourself is the lab session. Stroke animation is one of those things where you understand the principle in ten minutes of reading, but the moment you actually watch a Bézier curve go from "gone" to "fully drawn" — that involuntary "whoa" you let out? That's the real magic of SVG.
+
+---
+
+### Related Guides
+
+- [SVG Animation Guide: CSS Transforms & Stroke Drawing](/resources/svg-animation)
+- [Interactive SVG with JavaScript](/resources/svg-js-interaction)

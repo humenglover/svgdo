@@ -117,3 +117,10 @@ Let's skip the philosophy and go straight to the conclusions:
 4. <strong>Data URI:</strong> Avoid if possible, unless dealing with a microscopic, independently packaged component.
 
 Discard the ancient mindset of "if it's a graphic, use an img tag." Start treating SVG as an interactive extension of HTML—that is the baseline proficiency a modern frontend developer should possess.
+
+---
+
+### Related Guides
+
+- [Complete Guide to SVG Basics](/resources/svg-basics)
+- [SVG Optimization & Minification Guide](/resources/svg-optimization)

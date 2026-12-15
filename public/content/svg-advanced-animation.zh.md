@@ -401,3 +401,10 @@ observer.observe(svgIllustration);
 *在实际开发环境中调试 SVG 动画：一边写代码一边在浏览器里实时预览。改一个 dashoffset 值就能立刻看到描边动画的推进效果。*
 
 如果说前面的 8000 字是理论课，那打开 SVGDO 实操就是实验课。描边动画这东西，看原理十分钟就懂，但真正把一条贝塞尔曲线从"消失"到"完整画出来"的瞬间，你会不由自主地"卧槽"一声。那才是 SVG 真正的魅力。
+
+---
+
+### 相关延伸阅读
+
+- [SVG 动画实战指南：坐标原点与路径描边](/resources/svg-animation)
+- [JavaScript 交互式 SVG 开发指南](/resources/svg-js-interaction)
