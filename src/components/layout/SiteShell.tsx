@@ -9,7 +9,7 @@ import {
   ChevronDown,
   Sun,
   Moon,
-  Languages,
+  Globe,
   Check,
   Sparkles,
   BookOpen,
@@ -18,6 +18,7 @@ import {
 import { cn } from "@/utils";
 import { useTheme } from "@/contexts/ThemeContext";
 import { SvgdoLogo } from "@/components/SvgdoLogo";
+import { NavigationProgress } from "@/components/layout/NavigationProgress";
 import { LOCALES, LOCALE_CONFIG, localizePath, type Locale } from "@/lib/i18n";
 
 export interface NavToolItem {
@@ -109,6 +110,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-sans">
+      <NavigationProgress />
       {/* Apple Translucent Frosted Glass Header */}
       <header className="sticky top-0 z-40 h-[56px] md:h-[60px] w-full bg-white/80 dark:bg-black/80 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-black/[0.06] dark:border-white/[0.08] shrink-0">
         <div className="max-w-7xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4">
@@ -174,8 +176,8 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                 className="emil-press flex items-center gap-1.5 h-9 px-3 rounded-full text-[13px] font-medium text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-colors"
                 aria-label={labels.language}
               >
-                <Languages size={16} />
-                <span className="hidden sm:inline">{LOCALE_CONFIG[lang].shortLabel}</span>
+                <Globe size={15} />
+                <span className="text-[12.5px] font-semibold">{LOCALE_CONFIG[lang].shortLabel}</span>
                 <ChevronDown size={12} className={cn("transition-transform", langOpen && "rotate-180")} />
               </button>
 

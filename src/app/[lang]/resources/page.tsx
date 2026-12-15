@@ -94,6 +94,9 @@ export default async function ResourcesPage({
             all: res.all,
             empty: res.empty,
             read: res.read,
+            sortDateDesc: res.sortDateDesc || "Newest first",
+            sortDateAsc: res.sortDateAsc || "Oldest first",
+            sortTitle: res.sortTitle || "Title A–Z",
           }}
         />
       </main>
