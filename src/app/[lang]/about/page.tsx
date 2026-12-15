@@ -6,6 +6,8 @@ import { getDictionary, isLocale, localizePath, SITE_URL, type Locale } from "@/
 import { buildPageMetadata } from "@/lib/seo";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import ParticleBackground from "@/components/ParticleBackground";
+import TechConstellation from "@/components/TechConstellation";
 import { SITE_NAME } from "@/constants/site";
 
 export async function generateMetadata({
@@ -54,7 +56,8 @@ export default async function AboutPage({
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-bg-base text-primary">
+    <div className="relative flex-1 flex flex-col bg-bg-base text-primary overflow-hidden">
+      <ParticleBackground />
       <JsonLd id="json-ld-about" data={aboutSchema} />
       <JsonLd
         id="json-ld-breadcrumb"
@@ -64,8 +67,8 @@ export default async function AboutPage({
         ])}
       />
 
-      <main className="flex-1 w-full max-w-4xl mx-auto px-4 pt-12 pb-20 space-y-12">
-        <header className="space-y-3 border-b border-border-default/60 pb-8">
+      <main className="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 pt-12 pb-20 space-y-12">
+        <header className="space-y-3 border-b border-border pb-8">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-primary">
             {about.title}
           </h1>
@@ -75,11 +78,11 @@ export default async function AboutPage({
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-border-default/70 bg-bg-surface p-6 space-y-2.5">
+          <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-6 space-y-2.5 shadow-sm">
             <h2 className="text-[18px] font-semibold text-primary">{about.intent.title}</h2>
             <p className="text-[14px] text-secondary leading-relaxed">{about.intent.desc}</p>
           </div>
-          <div className="rounded-2xl border border-border-default/70 bg-bg-surface p-6 space-y-2.5">
+          <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-6 space-y-2.5 shadow-sm">
             <h2 className="text-[18px] font-semibold text-primary">{about.process.title}</h2>
             <p className="text-[14px] text-secondary leading-relaxed">{about.process.desc}</p>
           </div>
@@ -90,26 +93,32 @@ export default async function AboutPage({
             <h2 className="text-[20px] font-semibold text-primary mb-1.5">{about.tech.title}</h2>
             <p className="text-[14px] text-secondary">{about.tech.desc}</p>
           </div>
+
+          {/* Restored Original Interactive Tech Constellation */}
+          <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-4 shadow-sm overflow-hidden">
+            <TechConstellation />
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-border-default/70 bg-bg-subtle/50 p-5 space-y-2">
-              <Shield size={20} className="text-green" />
+            <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-5 space-y-2 shadow-sm">
+              <Shield size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.privacy}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.privacyDesc}</p>
             </div>
-            <div className="rounded-2xl border border-border-default/70 bg-bg-subtle/50 p-5 space-y-2">
-              <Zap size={20} className="text-blue" />
+            <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-5 space-y-2 shadow-sm">
+              <Zap size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.performance}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.performanceDesc}</p>
             </div>
-            <div className="rounded-2xl border border-border-default/70 bg-bg-subtle/50 p-5 space-y-2">
-              <Sparkles size={20} className="text-purple" />
+            <div className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-5 space-y-2 shadow-sm">
+              <Sparkles size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.design}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.designDesc}</p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border-default/70 bg-bg-subtle/60 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="rounded-2xl border border-border bg-bg-surface/85 backdrop-blur-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1.5">
             <h2 className="text-[18px] font-semibold text-primary">{about.contact.title}</h2>
             <p className="text-[13.5px] text-secondary max-w-xl leading-relaxed">
@@ -117,7 +126,7 @@ export default async function AboutPage({
             </p>
             <a
               href="mailto:shengqiangwang666@gmail.com"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline pt-1"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-orange hover:underline pt-1"
             >
               <Mail size={15} />
               shengqiangwang666@gmail.com
@@ -126,7 +135,7 @@ export default async function AboutPage({
           <Link
             href={lp("")}
             prefetch={false}
-            className="emil-press shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-blue hover:bg-blue-hover text-white text-[13.5px] font-semibold"
+            className="emil-press shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-orange hover:bg-orange-hover text-white text-[13.5px] font-semibold"
           >
             {dict.common.nav.backToEditor}
             <ArrowRight size={15} />

@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import "../globals.css";
 import { notFound } from "next/navigation";
 import { Toaster } from "react-hot-toast";
@@ -12,6 +13,12 @@ import {
   getHtmlLang,
   type Locale,
 } from "@/lib/i18n";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const dynamicParams = false;
 

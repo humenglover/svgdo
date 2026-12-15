@@ -53,7 +53,7 @@ export default async function TermsPage({
         <Link
           href={lp("")}
           prefetch={false}
-          className="inline-flex items-center gap-1 text-[13px] text-secondary hover:text-blue transition-colors mb-6 font-medium"
+          className="inline-flex items-center gap-1 text-[13px] text-secondary hover:text-orange transition-colors mb-6 font-medium"
         >
           <ChevronLeft size={15} />
           {terms.back}

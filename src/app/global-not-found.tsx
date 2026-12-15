@@ -13,10 +13,9 @@ export default function GlobalNotFound() {
     <html lang="en">
       <body className="bg-bg-base text-primary font-sans antialiased">
         <main className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-bg-base text-primary">
-          <div className="text-6xl font-black tracking-tight text-blue mb-4">404</div>
+          <div className="text-6xl font-black tracking-tight text-orange mb-4">404</div>
           <h1 className="text-2xl sm:text-[28px] font-semibold text-primary tracking-[-0.025em] mb-2">
-            Page Not Found / 页面不存在
-          </h1>
+            Page Not Found / 页面不存�?          </h1>
           <p className="text-secondary max-w-sm mx-auto mb-7 text-[14px] leading-relaxed">
             The page may have moved or been removed.
           </p>
@@ -24,7 +23,7 @@ export default function GlobalNotFound() {
             <Link
               href="/en"
               prefetch={false}
-              className="emil-press inline-flex items-center gap-1.5 px-5 py-2.5 bg-blue hover:bg-blue-hover text-white text-[14px] font-medium rounded-full transition-colors duration-150"
+              className="emil-press inline-flex items-center gap-1.5 px-5 py-2.5 bg-orange hover:bg-orange-hover text-white text-[14px] font-medium rounded-full transition-colors duration-150"
             >
               <ChevronLeft size={16} />
               Back to Home

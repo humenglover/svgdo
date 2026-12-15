@@ -124,12 +124,21 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-bg-base text-primary">
-      {/* Top Glass Header — PictKit Apple-style */}
-      <header className="sticky top-0 z-40 h-14 w-full border-b border-border-default/70 bg-bg-base/80 backdrop-blur-xl">
+    <div className="min-h-[100dvh] flex flex-col bg-bg-base text-primary">
+      {/* Top Apple Glass Header (56px — identical to PictKit) */}
+      <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-bg-base/80 backdrop-blur-xl shrink-0">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
-          {/* Left: Brand + Primary Nav */}
-          <div className="flex items-center gap-6 h-full">
+          {/* Left: Mobile Hamburger + Brand + Primary Nav */}
+          <div className="flex items-center gap-3 md:gap-6 h-full">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="md:hidden emil-press w-9 h-9 -ml-1.5 rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
+
             <Link
               href={lp("")}
               prefetch={false}
@@ -169,7 +178,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                     onMouseLeave={closeToolsMenu}
                     className="absolute left-0 top-full pt-2 w-[340px] z-50"
                   >
-                    <div className="rounded-2xl border border-border-default/80 bg-bg-raised/95 backdrop-blur-xl shadow-xl p-2 space-y-1">
+                    <div className="rounded-2xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-xl p-2 space-y-1">
                       {tools.map((tool) => {
                         const Icon = getToolIcon(tool.slug);
                         const href = lp(tool.path);
@@ -182,11 +191,16 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                             className={cn(
                               "flex items-start gap-3 p-2.5 rounded-xl transition-colors",
                               active
-                                ? "bg-blue-muted text-blue"
+                                ? "bg-orange-muted text-orange"
                                 : "hover:bg-bg-subtle text-primary"
                             )}
                           >
-                            <div className="w-8 h-8 rounded-lg bg-bg-subtle flex items-center justify-center shrink-0 mt-0.5 text-blue">
+                            <div
+                              className={cn(
+                                "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5",
+                                active ? "bg-orange text-white" : "bg-bg-subtle text-orange"
+                              )}
+                            >
                               <Icon size={16} />
                             </div>
                             <div className="min-w-0">
@@ -233,9 +247,8 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             </nav>
           </div>
 
-          {/* Right: Language Switcher + Theme Toggle + Mobile Menu */}
+          {/* Right: Language Switcher + Theme Toggle */}
           <div className="flex items-center gap-1.5">
-            {/* 5-Language Switcher */}
             <div className="relative" ref={langRef}>
               <button
                 type="button"
@@ -249,7 +262,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border-default/80 bg-bg-raised/95 backdrop-blur-xl shadow-lg p-1.5 z-50">
+                <div className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-lg p-1.5 z-50">
                   {LOCALES.map((loc) => {
                     const cfg = LOCALE_CONFIG[loc];
                     const active = loc === lang;
@@ -268,7 +281,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                         className={cn(
                           "flex items-center justify-between px-3 py-1.5 rounded-lg text-[13px] transition-colors",
                           active
-                            ? "bg-blue-muted text-blue font-semibold"
+                            ? "bg-orange-muted text-orange font-semibold"
                             : "text-primary hover:bg-bg-subtle"
                         )}
                       >
@@ -281,7 +294,6 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               )}
             </div>
 
-            {/* Theme Toggle */}
             <button
               type="button"
               onClick={toggleTheme}
@@ -291,68 +303,122 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             >
               {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
+          </div>
+        </div>
+      </header>
 
-            {/* Mobile Hamburger */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className="md:hidden emil-press w-8 h-8 rounded-full flex items-center justify-center text-secondary hover:text-primary hover:bg-bg-subtle transition-colors"
-              aria-label="Menu"
+      {/* Apple-Style Slide-In Mobile Drawer (exact PictKit drawer physics) */}
+      <div
+        style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
+        className={cn(
+          "fixed inset-0 bg-black/35 backdrop-blur-[2px] z-50 transition-opacity md:hidden",
+          mobileOpen ? "duration-300 opacity-100 pointer-events-auto" : "duration-200 opacity-0 pointer-events-none"
+        )}
+        onClick={() => setMobileOpen(false)}
+      />
+      <aside
+        style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
+        className={cn(
+          "fixed top-0 left-0 h-[100dvh] w-[290px] max-w-[82vw] bg-bg-surface z-50 shadow-2xl flex flex-col transition-transform md:hidden",
+          mobileOpen ? "duration-[360ms] translate-x-0" : "duration-[240ms] -translate-x-full"
+        )}
+      >
+        <div className="flex items-center justify-between px-5 h-14 border-b border-border shrink-0">
+          <Link href={lp("")} prefetch={false} onClick={() => setMobileOpen(false)}>
+            <SvgdoLogo className="h-6 w-auto" />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            className="emil-press p-1.5 rounded-full hover:bg-bg-subtle text-secondary"
+            aria-label="Close menu"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+          <div className="space-y-1">
+            <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-secondary">
+              {labels.tools}
+            </div>
+            {tools.map((tool) => {
+              const Icon = getToolIcon(tool.slug);
+              const href = lp(tool.path);
+              const active = pathname === href;
+              return (
+                <Link
+                  key={tool.slug}
+                  href={href}
+                  prefetch={false}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "emil-press flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14.5px] font-medium transition-colors",
+                    active ? "bg-orange-muted text-orange font-semibold" : "text-primary hover:bg-bg-subtle"
+                  )}
+                >
+                  <Icon size={17} className="text-orange shrink-0" />
+                  <span>{tool.name}</span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="border-t border-border pt-4 space-y-1">
+            <Link
+              href={lp("/resources")}
+              prefetch={false}
+              onClick={() => setMobileOpen(false)}
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-primary hover:bg-bg-subtle"
             >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
+              {labels.resources}
+            </Link>
+            <Link
+              href={lp("/about")}
+              prefetch={false}
+              onClick={() => setMobileOpen(false)}
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-primary hover:bg-bg-subtle"
+            >
+              {labels.about}
+            </Link>
+            <Link
+              href={lp("/privacy")}
+              prefetch={false}
+              onClick={() => setMobileOpen(false)}
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-secondary hover:bg-bg-subtle"
+            >
+              Privacy
+            </Link>
+            <Link
+              href={lp("/terms")}
+              prefetch={false}
+              onClick={() => setMobileOpen(false)}
+              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-secondary hover:bg-bg-subtle"
+            >
+              Terms
+            </Link>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
-        {mobileOpen && (
-          <div className="md:hidden border-b border-border-default bg-bg-base px-4 py-4 space-y-4 shadow-xl">
-            <div className="space-y-1">
-              <div className="px-2 text-[11px] font-semibold uppercase tracking-wider text-secondary">
-                {labels.tools}
-              </div>
-              {tools.map((tool) => {
-                const Icon = getToolIcon(tool.slug);
-                return (
-                  <Link
-                    key={tool.slug}
-                    href={lp(tool.path)}
-                    prefetch={false}
-                    className="flex items-center gap-3 px-2.5 py-2 rounded-xl hover:bg-bg-subtle text-[14px] font-medium text-primary"
-                  >
-                    <Icon size={16} className="text-blue" />
-                    <span>{tool.name}</span>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="border-t border-border-default/60 pt-3 flex flex-col gap-1">
-              <Link
-                href={lp("/resources")}
-                prefetch={false}
-                className="px-2.5 py-2 rounded-xl hover:bg-bg-subtle text-[14px] font-medium text-primary"
-              >
-                {labels.resources}
-              </Link>
-              <Link
-                href={lp("/about")}
-                prefetch={false}
-                className="px-2.5 py-2 rounded-xl hover:bg-bg-subtle text-[14px] font-medium text-primary"
-              >
-                {labels.about}
-              </Link>
-            </div>
-          </div>
-        )}
-      </header>
+        <div className="border-t border-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-between">
+          <span className="text-[12.5px] text-secondary">{labels.theme}</span>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="emil-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bg-subtle text-[12.5px] font-medium text-primary"
+          >
+            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+            <span>{theme === "dark" ? "Light" : "Dark"}</span>
+          </button>
+        </div>
+      </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">{children}</div>
+      <div className="flex-1 flex flex-col min-h-0">{children}</div>
 
-      {/* Lightweight Cookie Consent Banner */}
+      {/* Cookie Consent Banner */}
       {showCookie && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-border-default bg-bg-raised/95 backdrop-blur-xl shadow-xl p-4">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="text-[12.5px] text-secondary leading-relaxed mb-3">
             {labels.cookieMsg}
           </p>
@@ -367,7 +433,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             <button
               type="button"
               onClick={acceptCookie}
-              className="emil-press px-4 py-1.5 rounded-full bg-blue hover:bg-blue-hover text-white text-[12px] font-semibold transition-colors"
+              className="emil-press px-4 py-1.5 rounded-full bg-orange hover:bg-orange-hover text-white text-[12px] font-semibold transition-colors"
             >
               {labels.cookieAccept}
             </button>

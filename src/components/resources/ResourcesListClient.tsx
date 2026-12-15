@@ -62,7 +62,7 @@ export function ResourcesListClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg-subtle/60 text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-blue transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg-subtle/60 text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-orange transition-colors"
           />
         </div>
 
@@ -73,7 +73,7 @@ export function ResourcesListClient({
             className={cn(
               "px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors",
               activeTag === "all"
-                ? "bg-blue text-white"
+                ? "bg-orange text-white"
                 : "bg-bg-subtle text-secondary hover:text-primary"
             )}
           >
@@ -87,7 +87,7 @@ export function ResourcesListClient({
               className={cn(
                 "px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors",
                 activeTag === tag.key
-                  ? "bg-blue text-white"
+                  ? "bg-orange text-white"
                   : "bg-bg-subtle text-secondary hover:text-primary"
               )}
             >
@@ -109,7 +109,7 @@ export function ResourcesListClient({
               key={item.slug}
               href={localizePath(lang, `/resources/${item.slug}`)}
               prefetch={false}
-              className="emil-tile group flex flex-col justify-between rounded-2xl border border-border-default/70 bg-bg-surface p-6 hover:border-blue/50 transition-all"
+              className="emil-tile group flex flex-col justify-between rounded-2xl border border-border-default/70 bg-bg-surface p-6 hover:border-orange/50 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
@@ -127,7 +127,7 @@ export function ResourcesListClient({
                   ))}
                 </div>
 
-                <h2 className="text-[17px] font-semibold text-primary group-hover:text-blue transition-colors leading-snug line-clamp-2">
+                <h2 className="text-[17px] font-semibold text-primary group-hover:text-orange transition-colors leading-snug line-clamp-2">
                   {item.title}
                 </h2>
 
@@ -136,7 +136,7 @@ export function ResourcesListClient({
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-border-default/50 flex items-center justify-between text-[13px] font-medium text-blue">
+              <div className="pt-4 mt-4 border-t border-border-default/50 flex items-center justify-between text-[13px] font-medium text-orange">
                 <span>{labels.read}</span>
                 <ChevronRight
                   size={15}

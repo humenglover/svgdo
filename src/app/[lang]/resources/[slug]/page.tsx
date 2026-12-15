@@ -92,7 +92,7 @@ export default async function ArticleDetailPage({
     .map((x) => x.article);
 
   return (
-    <div className="flex-1 flex flex-col bg-bg-base text-primary selection:bg-blue/20">
+    <div className="flex-1 flex flex-col bg-bg-base text-primary selection:bg-orange/20">
       <JsonLd
         id="json-ld-article"
         data={buildArticleJsonLd({
@@ -141,7 +141,7 @@ export default async function ArticleDetailPage({
                   >
                     <a
                       href={`#${h.id}`}
-                      className="text-secondary hover:text-blue transition-colors"
+                      className="text-secondary hover:text-orange transition-colors"
                     >
                       {h.text}
                     </a>
@@ -157,7 +157,7 @@ export default async function ArticleDetailPage({
           <Link
             href={lp("/resources")}
             prefetch={false}
-            className="inline-flex items-center gap-1 text-[13px] text-secondary hover:text-blue transition-colors mb-6 font-medium"
+            className="inline-flex items-center gap-1 text-[13px] text-secondary hover:text-orange transition-colors mb-6 font-medium"
           >
             <ChevronLeft size={15} />
             {dict.common.resources.back}
@@ -171,7 +171,7 @@ export default async function ArticleDetailPage({
               <Link
                 href={lp("/about")}
                 prefetch={false}
-                className="flex items-center gap-1 hover:text-blue transition-colors"
+                className="flex items-center gap-1 hover:text-orange transition-colors"
               >
                 <User size={13} />
                 <span>SVGDO Team</span>
@@ -187,7 +187,7 @@ export default async function ArticleDetailPage({
                   : `${readingMinutes} min read`}
               </span>
               {article.tags.slice(0, 3).map((t) => (
-                <span key={t} className="flex items-center gap-1 text-blue">
+                <span key={t} className="flex items-center gap-1 text-orange">
                   <Tag size={12} />
                   {getTagLabel(t, lang)}
                 </span>
@@ -197,7 +197,7 @@ export default async function ArticleDetailPage({
 
           {/* SSR Rendered Markdown Body */}
           <article
-            className="prose prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-headings:tracking-tight prose-a:text-blue prose-pre:rounded-xl prose-img:rounded-xl"
+            className="prose prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-headings:tracking-tight prose-a:text-orange prose-pre:rounded-xl prose-img:rounded-xl"
             dangerouslySetInnerHTML={{ __html: html }}
           />
 
@@ -216,7 +216,7 @@ export default async function ArticleDetailPage({
             <Link
               href={lp("")}
               prefetch={false}
-              className="emil-press shrink-0 px-5 py-2.5 rounded-full bg-blue hover:bg-blue-hover text-white text-[13.5px] font-semibold transition-colors"
+              className="emil-press shrink-0 px-5 py-2.5 rounded-full bg-orange hover:bg-orange-hover text-white text-[13.5px] font-semibold transition-colors"
             >
               {dict.common.nav.backToEditor}
             </Link>
@@ -232,7 +232,7 @@ export default async function ArticleDetailPage({
                 <Link
                   href={lp("/resources")}
                   prefetch={false}
-                  className="text-[13px] font-medium text-blue hover:underline"
+                  className="text-[13px] font-medium text-orange hover:underline"
                 >
                   {dict.common.resources.browse}
                 </Link>
@@ -243,14 +243,14 @@ export default async function ArticleDetailPage({
                     key={rel.slug}
                     href={lp(`/resources/${rel.slug}`)}
                     prefetch={false}
-                    className="group flex items-center justify-between gap-4 py-3.5 hover:text-blue transition-colors"
+                    className="group flex items-center justify-between gap-4 py-3.5 hover:text-orange transition-colors"
                   >
-                    <span className="text-[14px] font-medium text-primary group-hover:text-blue truncate">
+                    <span className="text-[14px] font-medium text-primary group-hover:text-orange truncate">
                       {rel.title[lang] || rel.title.en}
                     </span>
                     <ChevronRight
                       size={15}
-                      className="shrink-0 text-secondary group-hover:text-blue group-hover:translate-x-0.5 transition-all"
+                      className="shrink-0 text-secondary group-hover:text-orange group-hover:translate-x-0.5 transition-all"
                     />
                   </Link>
                 ))}

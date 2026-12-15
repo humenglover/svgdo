@@ -6,6 +6,7 @@ type Theme = "light" | "dark";
 
 interface ThemeContextValue {
   theme: Theme;
+  toggle: () => void;
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
 }
@@ -47,7 +48,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme, setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toggle: toggleTheme, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -58,6 +59,7 @@ export function useTheme(): ThemeContextValue {
   if (!ctx) {
     return {
       theme: "light",
+      toggle: () => {},
       toggleTheme: () => {},
       setTheme: () => {},
     };
