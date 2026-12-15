@@ -63,6 +63,38 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
   const [pendingSvgCode, setPendingSvgCode] = useState<string | null>(null)
   const [mobileTab, setMobileTab] = useState<MobileTab>(presetMode === 'export' ? 'export' : presetMode === 'optimize' ? 'transform' : null)
 
+  // Pro hit-testing: prefer visible leaf shapes & smallest overlapping shape under pointer
+  const pickElementAtPoint = (clientX: number, clientY: number, fallbackTarget: HTMLElement | null): HTMLElement | null => {
+    const rawHits = typeof document !== 'undefined' && document.elementsFromPoint
+      ? document.elementsFromPoint(clientX, clientY)
+      : [];
+    const seen = new Set<string>();
+    const candidates: HTMLElement[] = [];
+
+    for (const node of rawHits) {
+      const el = (node as HTMLElement).closest?.('[data-editor-id]') as HTMLElement | null;
+      if (!el) continue;
+      const id = el.getAttribute('data-editor-id');
+      if (!id || seen.has(id)) continue;
+      if (el.tagName.toLowerCase() === 'g') continue;
+      seen.add(id);
+      candidates.push(el);
+    }
+
+    if (candidates.length === 0 && fallbackTarget) {
+      return fallbackTarget.closest('[data-editor-id]') as HTMLElement | null;
+    }
+    if (candidates.length <= 1) return candidates[0] || null;
+
+    // Sort by smallest bounding box area first so inner/smaller elements are effortlessly selectable
+    candidates.sort((a, b) => {
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      return ra.width * ra.height - rb.width * rb.height;
+    });
+    return candidates[0];
+  };
+
   // Extract unique hex colors in current SVG for 1-tap Global Recolor
   const svgColors = useMemo(() => {
     if (!svgCode) return [] as string[]
@@ -987,11 +1019,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
 
                         // 鎷︽埅: 濡傛灉鐐瑰嚮鐨勬槸鍥惧舰鍐呴儴锛岀姝㈡嫋鍔ㄧ敾甯?
                         const target = e.target as HTMLElement
-                        
-                        const leafEl = target.closest('[data-editor-id]') as HTMLElement | null;
-                        const groupEl = target.closest('g[data-editor-id]') as HTMLElement | null;
-                        // Prefer exact tapped leaf shape for crisp mobile & desktop selection
-                        const el = leafEl || groupEl;
+                        const el = pickElementAtPoint(e.clientX, e.clientY, target);
                         
                         if (el) {
                           lastPanPos.current = null;
@@ -1199,10 +1227,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                         const target = e.target as HTMLElement
                         if (target.closest('#selection-box-overlay')) return;
 
-                        const leafEl = target.closest('[data-editor-id]') as HTMLElement | null;
-                        const groupEl = target.closest('g[data-editor-id]') as HTMLElement | null;
-                        // Prefer exact tapped leaf shape for crisp mobile & desktop selection
-                        const el = leafEl || groupEl;
+                        const el = pickElementAtPoint(e.clientX, e.clientY, target);
 
                         if (el) {
                           const id = el.getAttribute('data-editor-id')!
@@ -1216,7 +1241,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     >
                       <div
                         ref={previewRef}
-                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible [&_svg_*]:pointer-events-all [&_svg_*]:cursor-pointer"
+                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible [&_svg_*]:cursor-pointer"
                         style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})` }}
                         dangerouslySetInnerHTML={{ __html: processedSVG.html || sanitizedSVG }}
                       />
@@ -1224,7 +1249,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                       {selectionBox && (
                         <div
                           id="selection-box-overlay"
-                          className="absolute pointer-events-none border-[1.5px] border-[#007AFF] z-40"
+                          className="absolute pointer-events-none border-[1.5px] border-[#007AFF] z-20"
                           style={{
                             left: selectionBox.x,
                             top: selectionBox.y,
@@ -1239,7 +1264,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             <div key={dir}
                               onPointerDown={(e) => { e.stopPropagation(); handleResizeStart(e, dir); }}
                               className={cn(
-                                "absolute pointer-events-auto hover:bg-[#007AFF]/20 transition-colors z-[41] touch-none",
+                                "absolute pointer-events-auto hover:bg-[#007AFF]/20 transition-colors z-[21] touch-none",
                                 ['n', 's'].includes(dir) ? "h-[20px] w-[calc(100%-20px)] left-[10px] opacity-0 hover:opacity-100" : "w-[20px] h-[calc(100%-20px)] top-[10px] opacity-0 hover:opacity-100",
                                 dir === 'n' ? '-top-[10px]' : '',
                                 dir === 's' ? '-bottom-[10px]' : '',
@@ -1255,7 +1280,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             <div key={dir}
                               onPointerDown={(e) => { e.stopPropagation(); handleResizeStart(e, dir); }}
                               className={cn(
-                                "absolute w-[10px] h-[10px] bg-white border-[1.5px] border-[#007AFF] pointer-events-auto hover:bg-[#007AFF] transition-colors z-[42] touch-none",
+                                "absolute w-[10px] h-[10px] bg-white border-[1.5px] border-[#007AFF] pointer-events-auto hover:bg-[#007AFF] transition-colors z-[22] touch-none",
                                 selectionBox.w > 30 && selectionBox.h > 30 ? "after:absolute after:content-[''] after:-inset-[12px]" : "", // 鍙湁鍥惧舰瓒冲澶ф椂鎵嶆坊鍔犲ぇ鐑尯锛岄伩鍏嶉伄鎸″井灏忓厓绱犵殑涓績鎷栨嫿鍖?
 
                                 dir.includes('n') ? '-top-[5px]' : '-bottom-[5px]',
@@ -1391,10 +1416,10 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               )}
             </div>
 
-            {/* Overlay iOS Bottom Sheet — position: fixed so opening/closing NEVER shifts or jitters the canvas */}
+            {/* Overlay iOS Bottom Sheet — position: fixed z-50 so it cleanly sits above canvas & selection box */}
             {mobileTab !== null && (
               <div
-                className="fixed left-0 right-0 z-40 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.08] dark:border-white/[0.1] rounded-t-3xl shadow-[0_-12px_36px_rgba(0,0,0,0.18)] flex flex-col max-h-[46dvh]"
+                className="fixed left-0 right-0 z-50 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.08] dark:border-white/[0.1] rounded-t-3xl shadow-[0_-12px_36px_rgba(0,0,0,0.18)] flex flex-col max-h-[46dvh]"
                 style={{ bottom: 'calc(54px + env(safe-area-inset-bottom))' }}
               >
                 {/* iOS Grab Handle + Sheet Header */}
@@ -1613,7 +1638,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
             {/* Native iOS Frosted Glass Bottom Tab Bar — 5 Clear Labeled Tabs */}
             <nav
               aria-label="Editor tools"
-              className="grid grid-cols-5 items-center border-t border-black/[0.08] dark:border-white/[0.08] bg-white/90 dark:bg-[#1c1c1e]/90 backdrop-blur-[20px] backdrop-saturate-[180%] px-1.5 pt-1.5 shrink-0"
+              className="relative z-50 grid grid-cols-5 items-center border-t border-black/[0.08] dark:border-white/[0.08] bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-[20px] backdrop-saturate-[180%] px-1.5 pt-1.5 shrink-0"
               style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
             >
               {[
