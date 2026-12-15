@@ -81,7 +81,7 @@ export default function PropertiesPanel({ element, svgCode, onUpdateSvg }: Props
   return (
     <div className="flex flex-col h-full bg-bg-surface">
       {/* Header */}
-      <div className="px-4 py-3 border-b border-border bg-bg-subtle/50 flex items-center justify-between gap-2 overflow-hidden">
+      <div className="px-4 py-3 border-b border-border bg-bg- flex items-center justify-between gap-2 overflow-hidden">
         <div className="flex items-center gap-2 shrink-0">
           <div className="w-2 h-2 rounded-full bg-orange" />
           <span className="text-[13px] font-bold text-primary">{t('common.panel.selectedElement')}</span>

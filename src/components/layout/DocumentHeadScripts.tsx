@@ -1,5 +1,3 @@
-import Script from "next/script";
-
 const THEME_INIT_SCRIPT = `
 (function(){
   try {
@@ -20,17 +18,15 @@ export function DocumentHeadAssets() {
       <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
       <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <script
+        async
+        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8411665379717170"
+        crossOrigin="anonymous"
+      />
     </>
   );
 }
 
 export function AdSenseScript() {
-  return (
-    <Script
-      id="google-adsense"
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8411665379717170"
-      strategy="afterInteractive"
-      crossOrigin="anonymous"
-    />
-  );
+  return null;
 }

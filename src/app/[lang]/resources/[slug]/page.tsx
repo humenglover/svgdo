@@ -19,6 +19,7 @@ import {
   buildBreadcrumbJsonLd,
 } from "@/components/seo/JsonLd";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { AdSenseUnit } from "@/components/AdSenseUnit";
 import { SITE_NAME } from "@/constants/site";
 import { cn } from "@/utils";
 
@@ -201,8 +202,11 @@ export default async function ArticleDetailPage({
             dangerouslySetInnerHTML={{ __html: html }}
           />
 
+          {/* Google AdSense Unit (restored from original ArticlePage) */}
+          <AdSenseUnit adSlot="2586065619" />
+
           {/* Bottom Editor CTA */}
-          <div className="my-12 rounded-2xl border border-border-default/80 bg-bg-subtle/70 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="my-12 rounded-2xl border border-border-default/80 bg-bg- p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-[16px] font-semibold text-primary mb-1">
                 {lang === "zh" ? "立即在线免费试用 SVGDO" : "Try SVGDO Free in Your Browser"}

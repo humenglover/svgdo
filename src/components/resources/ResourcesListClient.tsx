@@ -62,7 +62,7 @@ export function ResourcesListClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg-subtle/60 text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-orange transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg- text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-orange transition-colors"
           />
         </div>
 

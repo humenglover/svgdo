@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useRef, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -1219,7 +1219,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                 onUpdateSvg={handleUpdateSvg}
               />
             ) : (
-              <div className="flex flex-col items-center justify-center h-full p-5 bg-bg-base/30">
+              <div className="flex flex-col items-center justify-center h-full p-5 bg-bg-">
                 <div className="w-full h-full border-[1.5px] border-dashed border-border/80 rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-sm bg-white/30 dark:bg-black/10">
                   <div className="w-12 h-12 mb-4 rounded-full bg-bg-subtle flex items-center justify-center text-secondary/40 shadow-inner">
                     <MousePointer2 size={22} />

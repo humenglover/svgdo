@@ -126,7 +126,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
   return (
     <div className="min-h-[100dvh] flex flex-col bg-bg-base text-primary">
       {/* Top Apple Glass Header (56px — identical to PictKit) */}
-      <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-bg-base/80 backdrop-blur-xl shrink-0">
+      <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-bg- backdrop-blur-xl shrink-0">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
           {/* Left: Mobile Hamburger + Brand + Primary Nav */}
           <div className="flex items-center gap-3 md:gap-6 h-full">
@@ -178,7 +178,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
                     onMouseLeave={closeToolsMenu}
                     className="absolute left-0 top-full pt-2 w-[340px] z-50"
                   >
-                    <div className="rounded-2xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-xl p-2 space-y-1">
+                    <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl shadow-xl p-2 space-y-1">
                       {tools.map((tool) => {
                         const Icon = getToolIcon(tool.slug);
                         const href = lp(tool.path);
@@ -262,7 +262,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-lg p-1.5 z-50">
+                <div className="absolute right-0 top-full mt-2 w-40 rounded-xl border border-border bg-bg- backdrop-blur-xl shadow-lg p-1.5 z-50">
                   {LOCALES.map((loc) => {
                     const cfg = LOCALE_CONFIG[loc];
                     const active = loc === lang;
@@ -418,7 +418,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
 
       {/* Cookie Consent Banner */}
       {showCookie && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-border bg-bg-raised/95 backdrop-blur-xl shadow-xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border border-border bg-bg- backdrop-blur-xl shadow-xl p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="text-[12.5px] text-secondary leading-relaxed mb-3">
             {labels.cookieMsg}
           </p>
