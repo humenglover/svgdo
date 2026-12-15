@@ -50,6 +50,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
   const [zoom, setZoom] = useState<number>(100)
   const [pan, setPan] = useState({ x: 0, y: 0 })
   const [isDragging, setIsDragging] = useState(false)
+  const isPanningRef = useRef(false)
   const [bgMode, setBgMode] = useState<'grid' | 'light' | 'dark'>('grid')
   const [exportScale, setExportScale] = useState<number>(1)
   const [exportBg, setExportBg] = useState<string>('transparent')
@@ -71,7 +72,9 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
   const [pendingSvgCode, setPendingSvgCode] = useState<string | null>(null)
   const [mobileTab, setMobileTab] = useState<MobileTab>(presetMode === 'export' ? 'export' : presetMode === 'optimize' ? 'transform' : null)
 
-  // Pro hit-testing: prefer visible leaf shapes & smallest overlapping shape under pointer
+  // 2-Stage Pro Hit-Testing (Figma/Excalidraw style):
+  // Stage 1: Exact painted pixel hit via elementsFromPoint (smallest visible shape wins)
+  // Stage 2: 14px bounding-box proximity slop so hollow <rect fill="none"> & thin strokes select effortlessly
   const pickElementAtPoint = (clientX: number, clientY: number, fallbackTarget: HTMLElement | null): HTMLElement | null => {
     const rawHits = typeof document !== 'undefined' && document.elementsFromPoint
       ? document.elementsFromPoint(clientX, clientY)
@@ -89,12 +92,39 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
       candidates.push(el);
     }
 
+    // Stage 2: Proximity fallback for hollow fill="none" shapes & thin lines
+    if (candidates.length === 0 && previewRef.current) {
+      const slop = 14;
+      const allShapes = previewRef.current.querySelectorAll('[data-editor-id]');
+      allShapes.forEach((node) => {
+        const el = node as HTMLElement;
+        if (el.tagName.toLowerCase() === 'g') return;
+        const style = getComputedStyle(el);
+        const noFill = style.fill === 'none' || style.fill === 'rgba(0, 0, 0, 0)';
+        const noStroke = style.stroke === 'none' || style.stroke === 'rgba(0, 0, 0, 0)' || parseFloat(style.strokeWidth) === 0;
+        if (noFill && noStroke) return; // skip invisible background boxes
+
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        if (
+          clientX >= r.left - slop &&
+          clientX <= r.right + slop &&
+          clientY >= r.top - slop &&
+          clientY <= r.bottom + slop
+        ) {
+          candidates.push(el);
+        }
+      });
+    }
+
     if (candidates.length === 0 && fallbackTarget) {
-      return fallbackTarget.closest('[data-editor-id]') as HTMLElement | null;
+      const fb = fallbackTarget.closest('[data-editor-id]') as HTMLElement | null;
+      if (fb && fb.tagName.toLowerCase() !== 'g') return fb;
+      return null;
     }
     if (candidates.length <= 1) return candidates[0] || null;
 
-    // Sort by smallest bounding box area first so inner/smaller elements are effortlessly selectable
+    // Smallest bounding box area wins so inner/smaller elements are always effortlessly selectable
     candidates.sort((a, b) => {
       const ra = a.getBoundingClientRect();
       const rb = b.getBoundingClientRect();
@@ -533,7 +563,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     }
 
     const updateBox = () => {
-      setTimeout(() => {
+      requestAnimationFrame(() => {
         if (!workspaceRef.current) return
         const el = document.querySelector(`[data-editor-id="${selectedElement.id}"]`) as SVGElement | null
         if (!el) {
@@ -548,39 +578,19 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
         let x = rect.left - workspaceRect.left
         let y = rect.top - workspaceRect.top
 
-        // 琛ュ伩鎻忚竟瀹藉害甯︽潵鐨勮瑙夋孩鍑?
-        const svgEl = el.ownerSVGElement
-        if (svgEl) {
-          const strokeW = parseFloat(getComputedStyle(el).strokeWidth) || 0
-          if (strokeW > 0) {
-            const ctm = (el as SVGGraphicsElement).getScreenCTM()
-            if (ctm) {
-              const scaleX = Math.sqrt(ctm.a * ctm.a + ctm.b * ctm.b)
-              const scaleY = Math.sqrt(ctm.c * ctm.c + ctm.d * ctm.d)
-              const px = (strokeW * scaleX) / 2
-              const py = (strokeW * scaleY) / 2
-              x -= px; y -= py;
-              w += px * 2; h += py * 2;
-            }
-          }
-        }
-
-        // 纭繚涓嶄細鍥犱负澶皬锛堝鏋佸皬绾挎锛夎€屾棤娉曠湅瑙侊紝璁惧畾鏈€灏?24 鍍忕礌閬垮厤鍥涘懆鎷栨媺鐑尯浜掔浉閲嶅彔瑕嗙洊涓績
-        if (w < 24) { x -= (24 - w) / 2; w = 24; }
-        if (h < 24) { y -= (24 - h) / 2; h = 24; }
+        if (w < 20) { x -= (20 - w) / 2; w = 20; }
+        if (h < 20) { y -= (20 - h) / 2; h = 20; }
 
         setSelectionBox({ x, y, w, h })
-      }, 0)
+      })
     }
 
     updateBox()
-    const settleTimer = setTimeout(updateBox, 220)
     window.addEventListener('resize', updateBox)
     return () => {
-      clearTimeout(settleTimer)
       window.removeEventListener('resize', updateBox)
     }
-  }, [selectedElement, processedSVG, pan, zoom, viewMode, mobileTab])
+  }, [selectedElement, processedSVG, pan, zoom, viewMode])
 
   const onDrop = (acceptedFiles: File[]) => {
     if (acceptedFiles.length > 0) {
@@ -1205,10 +1215,12 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                       }}
                       onPointerDown={(e) => {
                         if (isPinching.current) return;
+                        try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
                         mouseDownPos.current = { x: e.clientX, y: e.clientY }
+                        isPanningRef.current = false
 
-                        // 鎷︽埅: 濡傛灉鐐瑰嚮鐨勬槸鍥惧舰鍐呴儴锛岀姝㈡嫋鍔ㄧ敾甯?
                         const target = e.target as HTMLElement
+                        if (target.closest('#selection-box-overlay')) return;
                         const el = pickElementAtPoint(e.clientX, e.clientY, target);
                         
                         if (el) {
@@ -1318,7 +1330,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             state.el.setAttribute('transform', buildTransform(t))
                           }
 
-                          // 鍚屾绉诲姩鏍囨敞妗?
+                          // Sync selection box 1:1 with exact bounding rect (no double stroke inflation)
                           const boxEl = document.getElementById('selection-box-overlay')
                           if (boxEl && workspaceRef.current) {
                             const rect = state.el.getBoundingClientRect()
@@ -1329,20 +1341,8 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             let x = rect.left - workspaceRect.left
                             let y = rect.top - workspaceRect.top
 
-                            const strokeW = parseFloat(getComputedStyle(state.el).strokeWidth) || 0
-                            if (strokeW > 0) {
-                              const ctm = (state.el as unknown as SVGGraphicsElement).getScreenCTM()
-                              if (ctm) {
-                                const scaleX = Math.sqrt(ctm.a * ctm.a + ctm.b * ctm.b)
-                                const scaleY = Math.sqrt(ctm.c * ctm.c + ctm.d * ctm.d)
-                                const px = (strokeW * scaleX) / 2
-                                const py = (strokeW * scaleY) / 2
-                                x -= px; y -= py;
-                                w += px * 2; h += py * 2;
-                              }
-                            }
-                            if (w < 24) { x -= (24 - w) / 2; w = 24; }
-                            if (h < 24) { y -= (24 - h) / 2; h = 24; }
+                            if (w < 20) { x -= (20 - w) / 2; w = 20; }
+                            if (h < 20) { y -= (20 - h) / 2; h = 20; }
 
                             boxEl.style.left = `${x}px`
                             boxEl.style.top = `${y}px`
@@ -1352,22 +1352,27 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                           return;
                         }
 
-                        // 姝ｅ父鐨勭敾甯冩嫋鎷?(Pan)
+                        // Synchronous 1:1 canvas panning (4px hysteresis, zero React state lag)
                         if (!lastPanPos.current) return
-                        const dx = e.clientX - lastPanPos.current.x
-                        const dy = e.clientY - lastPanPos.current.y
-                        // 绉诲姩瓒呰繃 10px 鎵嶇畻鎷栨嫿
-                        if (!isDragging && mouseDownPos.current &&
-                          (Math.abs(e.clientX - mouseDownPos.current.x) > 10 ||
-                            Math.abs(e.clientY - mouseDownPos.current.y) > 10)) {
+                        if (!isPanningRef.current && mouseDownPos.current) {
+                          if (Math.hypot(e.clientX - mouseDownPos.current.x, e.clientY - mouseDownPos.current.y) < 4) {
+                            return
+                          }
+                          isPanningRef.current = true
                           setIsDragging(true)
+                          lastPanPos.current = { x: e.clientX, y: e.clientY }
+                          return
                         }
-                        if (isDragging) {
-                          setPan(prev => ({ x: prev.x + dx, y: prev.y + dy }));
-                          lastPanPos.current = { x: e.clientX, y: e.clientY };
+                        if (isPanningRef.current) {
+                          const dx = e.clientX - lastPanPos.current.x
+                          const dy = e.clientY - lastPanPos.current.y
+                          lastPanPos.current = { x: e.clientX, y: e.clientY }
+                          setPan(prev => ({ x: prev.x + dx, y: prev.y + dy }))
                         }
                       }}
-                      onPointerUp={() => {
+                      onPointerUp={(e) => {
+                        try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+                        isPanningRef.current = false
                         if (isPinching.current) return;
                         if (elementDragState.current) {
                           const state = elementDragState.current;
@@ -1403,7 +1408,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
 
                         setIsDragging(false); lastPanPos.current = null;
                       }}
-                      onPointerLeave={() => { setIsDragging(false); lastPanPos.current = null; elementDragState.current = null; }}
+                      onPointerCancel={() => { isPanningRef.current = false; setIsDragging(false); lastPanPos.current = null; elementDragState.current = null; }}
 
                       onClick={(e) => {
                         // 闃叉鐪熸鐨勬嫋鎷界粨鏉熷悗璇Е onClick 瀵艰嚧鍙栨秷閫夋嫨
@@ -1431,9 +1436,9 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     >
                       <div
                         ref={previewRef}
-                        className="svg-preview-container flex items-center justify-center origin-center transition-transform duration-200 [&>svg]:overflow-visible [&_svg_*]:cursor-pointer"
+                        className="svg-preview-container flex items-center justify-center origin-center [&>svg]:overflow-visible [&_svg_*]:cursor-pointer"
                         style={{
-                          transform: `translate(${pan.x}px, ${pan.y + (mobileTab !== null && typeof window !== 'undefined' && window.innerWidth < 768 ? -110 : 0)}px) scale(${zoom / 100})`,
+                          transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom / 100})`,
                         }}
                         dangerouslySetInnerHTML={{ __html: processedSVG.html || sanitizedSVG }}
                       />
@@ -1714,6 +1719,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                             element={selectedElement}
                             svgCode={svgCode}
                             onUpdateSvg={handleUpdateSvg}
+                            compact
                           />
                         </div>
                       ) : (
