@@ -59,7 +59,7 @@ export default async function PrivacyPage({
           {privacy.back}
         </Link>
 
-        <header className="pb-6 mb-8 border-b border-border-default/60 space-y-2">
+        <header className="pb-6 mb-8 border-b border-border space-y-2">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-primary">
             {privacy.title}
           </h1>

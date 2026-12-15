@@ -32,7 +32,7 @@ export function ToolArticleBody({ toolKey }: { toolKey: string }) {
           {Array.isArray(badges) && badges.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-1">
               {badges.map((badge, idx) => (
-                <span key={idx} className="px-3 py-1 bg-orange/10 text-orange border border-orange/20 text-xs font-semibold rounded-full">
+                <span key={idx} className="px-3 py-1 bg-orange-muted text-orange border border-[#f97316]/25 text-xs font-semibold rounded-full">
                   {badge}
                 </span>
               ))}
@@ -55,7 +55,7 @@ export function ToolArticleBody({ toolKey }: { toolKey: string }) {
           {Array.isArray(steps) && steps.map((step, idx) => (
             <div key={idx} className="p-5 bg-bg-surface border border-border-default rounded-xl shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-center gap-3 mb-2">
-                <div className="w-6 h-6 rounded-full bg-orange/10 text-orange flex items-center justify-center font-bold text-sm shrink-0">
+                <div className="w-6 h-6 rounded-full bg-orange-muted text-orange flex items-center justify-center font-bold text-sm shrink-0">
                   {idx + 1}
                 </div>
                 <h4 className="font-bold text-primary">{step.title}</h4>

@@ -78,11 +78,11 @@ export default async function AboutPage({
         </header>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-6 space-y-2.5 shadow-sm">
+          <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-6 space-y-2.5 shadow-sm">
             <h2 className="text-[18px] font-semibold text-primary">{about.intent.title}</h2>
             <p className="text-[14px] text-secondary leading-relaxed">{about.intent.desc}</p>
           </div>
-          <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-6 space-y-2.5 shadow-sm">
+          <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-6 space-y-2.5 shadow-sm">
             <h2 className="text-[18px] font-semibold text-primary">{about.process.title}</h2>
             <p className="text-[14px] text-secondary leading-relaxed">{about.process.desc}</p>
           </div>
@@ -95,22 +95,22 @@ export default async function AboutPage({
           </div>
 
           {/* Restored Original Interactive Tech Constellation */}
-          <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-4 shadow-sm overflow-hidden">
+          <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-4 shadow-sm overflow-hidden">
             <TechConstellation />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-5 space-y-2 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-5 space-y-2 shadow-sm">
               <Shield size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.privacy}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.privacyDesc}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-5 space-y-2 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-5 space-y-2 shadow-sm">
               <Zap size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.performance}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.performanceDesc}</p>
             </div>
-            <div className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-5 space-y-2 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-5 space-y-2 shadow-sm">
               <Sparkles size={20} className="text-orange" />
               <h3 className="text-[15px] font-semibold text-primary">{about.features.design}</h3>
               <p className="text-[13px] text-secondary leading-relaxed">{about.features.designDesc}</p>
@@ -118,7 +118,7 @@ export default async function AboutPage({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-bg- backdrop-blur-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+        <section className="rounded-2xl border border-border bg-white dark:bg-[#1c1c1e] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
           <div className="space-y-1.5">
             <h2 className="text-[18px] font-semibold text-primary">{about.contact.title}</h2>
             <p className="text-[13.5px] text-secondary max-w-xl leading-relaxed">

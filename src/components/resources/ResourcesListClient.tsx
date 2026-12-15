@@ -62,7 +62,7 @@ export function ResourcesListClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg- text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-orange transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-full border border-border-default bg-bg-subtle text-[14px] text-primary placeholder:text-secondary focus:outline-none focus:border-orange transition-colors"
           />
         </div>
 
@@ -109,7 +109,7 @@ export function ResourcesListClient({
               key={item.slug}
               href={localizePath(lang, `/resources/${item.slug}`)}
               prefetch={false}
-              className="emil-tile group flex flex-col justify-between rounded-2xl border border-border-default/70 bg-bg-surface p-6 hover:border-orange/50 transition-all"
+              className="emil-tile group flex flex-col justify-between rounded-2xl border border-border bg-bg-surface p-6 hover:border-orange/50 transition-all"
             >
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
@@ -136,7 +136,7 @@ export function ResourcesListClient({
                 </p>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-border-default/50 flex items-center justify-between text-[13px] font-medium text-orange">
+              <div className="pt-4 mt-4 border-t border-border flex items-center justify-between text-[13px] font-medium text-orange">
                 <span>{labels.read}</span>
                 <ChevronRight
                   size={15}

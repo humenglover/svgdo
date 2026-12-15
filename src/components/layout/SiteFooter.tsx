@@ -19,9 +19,10 @@ interface SiteFooterProps {
 export function SiteFooter({ lang, labels }: SiteFooterProps) {
   const lp = (p: string) => localizePath(lang, p);
   const ui = getUiStrings(lang);
+  const editorName = TOOL_CATALOG[0].copy[lang].name;
 
   return (
-    <footer className="w-full border-t border-border bg-bg-base py-7 px-4">
+    <footer className="w-full border-t border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-black py-7 px-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-secondary">
         <div className="flex items-center gap-3">
           <span className="font-semibold text-primary">{`© 2026 ${SITE_NAME}`}</span>
@@ -33,17 +34,9 @@ export function SiteFooter({ lang, labels }: SiteFooterProps) {
         </div>
 
         <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          {TOOL_CATALOG.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={lp(tool.path)}
-              prefetch={false}
-              className="hover:text-orange transition-colors"
-            >
-              {tool.copy[lang].name}
-            </Link>
-          ))}
-          <span className="hidden sm:inline text-border-strong">·</span>
+          <Link href={lp("")} prefetch={false} className="hover:text-orange transition-colors">
+            {editorName}
+          </Link>
           <Link href={lp("/resources")} prefetch={false} className="hover:text-orange transition-colors">
             {labels.resources}
           </Link>

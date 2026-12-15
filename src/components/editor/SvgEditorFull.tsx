@@ -12,11 +12,19 @@ import { sanitizeSVG, loadRemoteSVG, getSVGDimensions } from '@/utils/svgSecurit
 import { injectEditorIds, resetIdCounter, describeElement, parseTransform, buildTransform, updateElementAttribute, removeSvgElement, getSvgScaleRatio, getMousePositionInSVG, type ElementInfo } from '@/utils/svgDom'
 import { optimizeSVG } from '@/utils/svgOptimize'
 import {
+  insertSvgShape,
+  duplicateSvgElement,
+  autoFitSvgViewBox,
+  formatSvgXml,
+  extractAllSvgColors,
+} from '@/utils/svgTools'
+import {
   Upload, Link as LinkIcon, Library, Maximize2, SplitSquareHorizontal,
   Code2, Eye, Undo2, Redo2, ZoomIn, ZoomOut, Maximize,
   Grid, Sun, Moon, Settings, RotateCw, FlipHorizontal, FlipVertical,
   CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download,
-  Palette, Layers, FolderOpen, Trash2, ChevronLeft, ChevronRight
+  Palette, Layers, FolderOpen, Trash2, ChevronLeft, ChevronRight,
+  Square, Circle, Minus, Type, CopyPlus, Crop, AlignLeft
 } from 'lucide-react'
 import { cn } from '@/utils'
 import toast from 'react-hot-toast'
@@ -95,27 +103,20 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     return candidates[0];
   };
 
-  // Extract unique hex colors in current SVG for 1-tap Global Recolor
-  const svgColors = useMemo(() => {
-    if (!svgCode) return [] as string[]
-    const matches = svgCode.match(/#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g) || []
-    const normalized = matches.map((c) => {
-      const lower = c.toLowerCase()
-      if (lower.length === 4) {
-        return `#${lower[1]}${lower[1]}${lower[2]}${lower[2]}${lower[3]}${lower[3]}`
-      }
-      return lower
-    })
-    return Array.from(new Set(normalized)).slice(0, 12)
-  }, [svgCode])
+  // Extract unique hex + rgb() colors in current SVG for 1-tap Global Recolor
+  const svgColors = useMemo(() => extractAllSvgColors(svgCode), [svgCode])
 
-  const handleReplaceColor = (oldHex: string, newHex: string) => {
+  const handleReplaceColor = (oldRaw: string, oldHex: string, newHex: string) => {
     if (!svgCode || oldHex.toLowerCase() === newHex.toLowerCase()) return
+    const escapedRaw = oldRaw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    let next = svgCode.replace(new RegExp(escapedRaw, 'gi'), newHex)
+    if (oldRaw.toLowerCase() !== oldHex.toLowerCase()) {
+      next = next.replace(new RegExp(oldHex, 'gi'), newHex)
+    }
     const shortHex =
       oldHex[1] === oldHex[2] && oldHex[3] === oldHex[4] && oldHex[5] === oldHex[6]
         ? `#${oldHex[1]}${oldHex[3]}${oldHex[5]}`
         : null
-    let next = svgCode.replace(new RegExp(oldHex, 'gi'), newHex)
     if (shortHex) {
       next = next.replace(new RegExp(`${shortHex}\\b`, 'gi'), newHex)
     }
@@ -125,15 +126,50 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
   const handleApplyPaletteTheme = (palette: string[]) => {
     if (!svgCode || svgColors.length === 0) return
     let next = svgCode
-    svgColors.forEach((oldHex, idx) => {
-      const targetHex = palette[idx % palette.length]
-      next = next.replace(new RegExp(oldHex, 'gi'), `__TMP_C_${idx}__`)
+    svgColors.forEach((c, idx) => {
+      const escapedRaw = c.raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      next = next.replace(new RegExp(escapedRaw, 'gi'), `__TMP_C_${idx}__`)
+      if (c.raw.toLowerCase() !== c.hex.toLowerCase()) {
+        next = next.replace(new RegExp(c.hex, 'gi'), `__TMP_C_${idx}__`)
+      }
     })
     svgColors.forEach((_, idx) => {
       const targetHex = palette[idx % palette.length]
       next = next.replace(new RegExp(`__TMP_C_${idx}__`, 'g'), targetHex)
     })
     handleUpdateSvg(next)
+  }
+
+  const handleInsertShape = (shape: 'rect' | 'circle' | 'line' | 'text') => {
+    if (!svgCode) return
+    const res = insertSvgShape(svgCode, shape)
+    if (res.newIndex >= 0) {
+      handleUpdateSvg(res.svgCode, res.newIndex)
+    }
+  }
+
+  const handleDuplicateSelected = () => {
+    if (!svgCode || !selectedElement) return
+    const res = duplicateSvgElement(svgCode, selectedElement.index)
+    handleUpdateSvg(res.svgCode, res.newIndex)
+  }
+
+  const handleAutoFitViewBox = () => {
+    if (!svgCode) return
+    const liveSvg = previewRef.current?.querySelector('svg') as SVGSVGElement | null
+    const fitted = autoFitSvgViewBox(svgCode, liveSvg)
+    if (fitted) {
+      handleUpdateSvg(fitted)
+      setPan({ x: 0, y: 0 })
+      toast.success(ui.fitSuccess)
+    }
+  }
+
+  const handleBeautifyCode = () => {
+    if (!svgCode) return
+    const pretty = formatSvgXml(svgCode)
+    handleUpdateSvg(pretty)
+    toast.success(ui.beautified)
   }
   const [activePanels, setActivePanels] = useState<string[]>(['transform', 'optimize', 'export'])
   const [nextSelectedIndex, setNextSelectedIndex] = useState<number | null>(null)
@@ -757,12 +793,12 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
           </div>
           <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             {(['grid', 'light', 'dark'] as const).map(m => (
-              <button key={m} disabled={!svgCode} onClick={() => setBgMode(m)} className={cn("p-1 md:p-1.5 rounded-md", !svgCode && "opacity-30", bgMode === m ? "text-orange bg-orange/10" : "hover:bg-bg-subtle")}>
+              <button key={m} disabled={!svgCode} onClick={() => setBgMode(m)} className={cn("p-1 md:p-1.5 rounded-md", !svgCode && "opacity-30", bgMode === m ? "text-orange bg-orange-muted" : "hover:bg-bg-subtle")}>
                 {m === 'grid' ? <Grid size={14} /> : m === 'light' ? <Sun size={14} /> : <Moon size={14} />}
               </button>
             ))}
             <div className="w-px h-4 bg-border mx-1"></div>
-            <button disabled={!svgCode} onClick={handleDownloadSVG} title="Download SVG" className={cn("p-1 md:p-1.5 rounded-md text-secondary hover:text-orange hover:bg-orange/10 transition-colors", !svgCode && "opacity-30")}>
+            <button disabled={!svgCode} onClick={handleDownloadSVG} title="Download SVG" className={cn("p-1 md:p-1.5 rounded-md text-secondary hover:text-orange hover:bg-orange-muted transition-colors", !svgCode && "opacity-30")}>
               <Download size={14} />
             </button>
           </div>
@@ -775,7 +811,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     <div className="flex-1 flex flex-col h-full bg-[#FAFAFA] dark:bg-bg-surface">
       {/* 瀵煎叆鎿嶄綔鍥涘鏍?*/}
       <div className="p-4 grid grid-cols-2 gap-2 border-b border-border bg-white dark:bg-bg-surface shrink-0">
-        <button onClick={() => fileInputRef.current?.click()} className="py-2.5 px-2 bg-orange/10 text-orange hover:bg-orange hover:text-white font-bold rounded-xl border border-orange/20 transition-colors shadow-sm text-xs truncate">
+        <button onClick={() => fileInputRef.current?.click()} className="py-2.5 px-2 bg-orange-muted text-orange hover:bg-orange hover:text-white font-bold rounded-xl border border-[#f97316]/25 transition-colors shadow-sm text-xs truncate">
           {t('pages.svgConverter.upload')}
         </button>
         <button onClick={() => setShowCodePrompt(true)} className="py-2.5 px-2 bg-white dark:bg-bg-surface text-primary hover:text-orange hover:border-orange font-bold rounded-xl border border-border transition-colors shadow-sm text-xs truncate">
@@ -804,7 +840,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                 <label className="text-xs text-secondary">{t('pages.svgConverter.transform.rotate')}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {([90, 180, 270] as const).map(deg => (
-                    <button key={deg} disabled={!svgCode} onClick={() => handleTransform(`rotate${deg}` as any)} className={cn("py-1.5 bg-white dark:bg-bg-base border rounded-lg text-xs flex items-center justify-center gap-1", !svgCode ? "opacity-50 cursor-not-allowed" : "hover:border-orange hover:text-orange")}><RotateCw size={12} /> {deg}掳</button>
+                    <button key={deg} disabled={!svgCode} onClick={() => handleTransform(`rotate${deg}` as any)} className={cn("py-1.5 bg-white dark:bg-bg-base border rounded-lg text-xs flex items-center justify-center gap-1", !svgCode ? "opacity-50 cursor-not-allowed" : "hover:border-orange hover:text-orange")}><RotateCw size={12} /> {deg}°</button>
                   ))}
                 </div>
               </div>
@@ -931,28 +967,64 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
           <div className="hidden md:flex flex-col w-[260px] lg:w-[280px] shrink-0 bg-white dark:bg-[#1c1c1e] border-r border-black/[0.06] dark:border-white/[0.08] z-10">
             <div className="flex-1 overflow-y-auto custom-scrollbar">
               {renderSidebar()}
-              {svgCode && svgColors.length > 0 && (
-                <div className="px-4 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-3">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
-                    {ui.palette} ({svgColors.length})
+              {svgCode && (
+                <div className="px-4 pb-5 pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-4">
+                  {/* Insert Shapes */}
+                  <div className="space-y-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
+                      {ui.insertShape}
+                    </div>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      <button type="button" onClick={() => handleInsertShape('rect')} className="emil-press flex flex-col items-center gap-1 py-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[10.5px] font-medium text-primary hover:text-orange">
+                        <Square size={14} /><span>{ui.shapeRect}</span>
+                      </button>
+                      <button type="button" onClick={() => handleInsertShape('circle')} className="emil-press flex flex-col items-center gap-1 py-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[10.5px] font-medium text-primary hover:text-orange">
+                        <Circle size={14} /><span>{ui.shapeCircle}</span>
+                      </button>
+                      <button type="button" onClick={() => handleInsertShape('line')} className="emil-press flex flex-col items-center gap-1 py-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[10.5px] font-medium text-primary hover:text-orange">
+                        <Minus size={14} /><span>{ui.shapeLine}</span>
+                      </button>
+                      <button type="button" onClick={() => handleInsertShape('text')} className="emil-press flex flex-col items-center gap-1 py-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[10.5px] font-medium text-primary hover:text-orange">
+                        <Type size={14} /><span>{ui.shapeText}</span>
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {svgColors.map((hex) => (
-                      <label
-                        key={hex}
-                        title={hex}
-                        className="emil-press flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] cursor-pointer"
-                      >
-                        <input
-                          type="color"
-                          value={hex}
-                          onChange={(e) => handleReplaceColor(hex, e.target.value)}
-                          className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
-                        />
-                        <span className="text-[10.5px] font-mono text-primary uppercase">{hex}</span>
-                      </label>
-                    ))}
+
+                  {/* Auto-Fit ViewBox & Format XML */}
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <button type="button" onClick={handleAutoFitViewBox} className="emil-press flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary hover:text-orange">
+                      <Crop size={13} /><span className="truncate">{ui.fitViewBox}</span>
+                    </button>
+                    <button type="button" onClick={handleBeautifyCode} className="emil-press flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary hover:text-orange">
+                      <AlignLeft size={13} /><span className="truncate">{ui.beautifyCode}</span>
+                    </button>
                   </div>
+
+                  {/* Global Palette */}
+                  {svgColors.length > 0 && (
+                    <div className="space-y-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.08]">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-secondary">
+                        {ui.palette} ({svgColors.length})
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {svgColors.map((c) => (
+                          <label
+                            key={c.hex}
+                            title={c.hex}
+                            className="emil-press flex items-center gap-1.5 px-2 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] cursor-pointer"
+                          >
+                            <input
+                              type="color"
+                              value={c.hex}
+                              onChange={(e) => handleReplaceColor(c.raw, c.hex, e.target.value)}
+                              className="w-4 h-4 rounded-full border-0 p-0 bg-transparent cursor-pointer"
+                            />
+                            <span className="text-[10.5px] font-mono text-primary uppercase">{c.hex}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -1330,14 +1402,14 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               />
             ) : (
               <div className="flex flex-col items-center justify-center h-full p-5 bg-bg-base">
-                <div className="w-full h-full border-[1.5px] border-dashed border-border/80 rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-sm bg-white/30 dark:bg-black/10">
-                  <div className="w-12 h-12 mb-4 rounded-full bg-bg-subtle flex items-center justify-center text-secondary/40 shadow-inner">
+                <div className="w-full h-full border-[1.5px] border-dashed border-border rounded-2xl flex flex-col items-center justify-center p-6 text-center shadow-sm bg-white/30 dark:bg-black/10">
+                  <div className="w-12 h-12 mb-4 rounded-full bg-bg-subtle flex items-center justify-center text-secondary shadow-inner">
                     <MousePointer2 size={22} />
                   </div>
                   <h3 className="text-xs font-bold text-primary mb-2 uppercase tracking-widest">
                     {t('common.panel.noSelection')}
                   </h3>
-                  <p className="text-[11px] text-secondary/70 leading-relaxed max-w-[160px]">
+                  <p className="text-[11px] text-secondary leading-relaxed max-w-[160px]">
                     {t('common.panel.noSelectionHint')}
                   </p>
                 </div>
@@ -1382,6 +1454,15 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={handleDuplicateSelected}
+                      className="emil-press w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-primary flex items-center justify-center"
+                      aria-label={ui.duplicate}
+                      title={ui.duplicate}
+                    >
+                      <CopyPlus size={14} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => setMobileTab(mobileTab === 'properties' ? null : 'properties')}
@@ -1447,7 +1528,7 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                 {/* iOS Grab Handle + Sheet Header */}
                 <div
                   onClick={() => setMobileTab(null)}
-                  className="flex flex-col items-center pt-2 pb-2 px-4 border-b border-border/60 shrink-0 cursor-pointer"
+                  className="flex flex-col items-center pt-2 pb-2 px-4 border-b border-border shrink-0 cursor-pointer"
                 >
                   <div className="w-9 h-1 rounded-full bg-gray-300 dark:bg-gray-600 mb-2" />
                   <div className="w-full flex items-center justify-between gap-2">
@@ -1572,18 +1653,18 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                         </div>
                         {svgColors.length > 0 ? (
                           <div className="flex flex-wrap gap-2.5">
-                            {svgColors.map((hex) => (
+                            {svgColors.map((c) => (
                               <label
-                                key={hex}
+                                key={c.hex}
                                 className="emil-press flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-bg-subtle border border-border cursor-pointer"
                               >
                                 <input
                                   type="color"
-                                  value={hex}
-                                  onChange={(e) => handleReplaceColor(hex, e.target.value)}
+                                  value={c.hex}
+                                  onChange={(e) => handleReplaceColor(c.raw, c.hex, e.target.value)}
                                   className="w-5 h-5 rounded-full border-0 p-0 bg-transparent cursor-pointer"
                                 />
-                                <span className="text-[12px] font-mono text-primary uppercase">{hex}</span>
+                                <span className="text-[12px] font-mono text-primary uppercase">{c.hex}</span>
                               </label>
                             ))}
                           </div>
@@ -1627,6 +1708,35 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
 
                   {mobileTab === 'transform' && (
                     <div className="p-4 space-y-4">
+                      {/* Insert Shapes on Mobile */}
+                      <div className="space-y-2">
+                        <div className="text-[12px] font-semibold text-secondary">{ui.insertShape}</div>
+                        <div className="grid grid-cols-4 gap-2">
+                          <button type="button" onClick={() => { handleInsertShape('rect'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
+                            <Square size={15} className="text-orange" /><span>{ui.shapeRect}</span>
+                          </button>
+                          <button type="button" onClick={() => { handleInsertShape('circle'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
+                            <Circle size={15} className="text-orange" /><span>{ui.shapeCircle}</span>
+                          </button>
+                          <button type="button" onClick={() => { handleInsertShape('line'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
+                            <Minus size={15} className="text-orange" /><span>{ui.shapeLine}</span>
+                          </button>
+                          <button type="button" onClick={() => { handleInsertShape('text'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
+                            <Type size={15} className="text-orange" /><span>{ui.shapeText}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Auto-Fit Canvas & Format XML */}
+                      <div className="grid grid-cols-2 gap-2">
+                        <button type="button" onClick={handleAutoFitViewBox} className="emil-press py-2.5 border border-border rounded-xl text-[12.5px] font-medium flex items-center justify-center gap-1.5 bg-bg-base text-primary">
+                          <Crop size={14} className="text-orange" /> {ui.fitViewBox}
+                        </button>
+                        <button type="button" onClick={handleBeautifyCode} className="emil-press py-2.5 border border-border rounded-xl text-[12.5px] font-medium flex items-center justify-center gap-1.5 bg-bg-base text-primary">
+                          <AlignLeft size={14} className="text-orange" /> {ui.beautifyCode}
+                        </button>
+                      </div>
+
                       <div className="grid grid-cols-3 gap-2">
                         {([90, 180, 270] as const).map(d => (
                           <button key={d} onClick={() => handleTransform(`rotate${d}` as any)} className="emil-press py-2.5 border border-border rounded-xl text-[13px] font-medium flex items-center justify-center gap-1 bg-bg-base text-primary">

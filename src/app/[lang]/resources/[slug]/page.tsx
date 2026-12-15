@@ -95,7 +95,7 @@ export default async function ArticleDetailPage({
     .map((x) => x.article);
 
   return (
-    <div className="flex-1 flex flex-col bg-bg-base text-primary selection:bg-orange/20">
+    <div className="flex-1 flex flex-col bg-bg-base text-primary selection:bg-orange-muted">
       <JsonLd
         id="json-ld-article"
         data={buildArticleJsonLd({
@@ -130,10 +130,10 @@ export default async function ArticleDetailPage({
               aria-label="Table of contents"
               className="sticky top-20 max-h-[calc(100vh-110px)] overflow-y-auto"
             >
-              <h2 className="text-[11px] font-semibold text-secondary/70 mb-3 uppercase tracking-wider">
+              <h2 className="text-[11px] font-semibold text-secondary mb-3 uppercase tracking-wider">
                 {ui.tocTitle}
               </h2>
-              <ul className="space-y-2.5 text-[13px] pb-10 pr-3 border-l border-border-default/60 pl-3.5">
+              <ul className="space-y-2.5 text-[13px] pb-10 pr-3 border-l border-border pl-3.5">
                 {headings.map((h) => (
                   <li
                     key={h.id}
@@ -166,11 +166,11 @@ export default async function ArticleDetailPage({
             {dict.common.resources.back}
           </Link>
 
-          <header className="pb-6 mb-8 border-b border-border-default/60">
+          <header className="pb-6 mb-8 border-b border-border">
             <h1 className="text-2xl sm:text-3xl md:text-[34px] font-semibold text-primary mb-3.5 tracking-[-0.025em] leading-tight">
               {articleTitle}
             </h1>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-secondary/80">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12.5px] text-secondary">
               <Link
                 href={lp("/about")}
                 prefetch={false}
@@ -226,9 +226,9 @@ export default async function ArticleDetailPage({
 
           {/* Topic-Cluster Related Articles */}
           {relatedArticles.length > 0 && (
-            <section className="pt-8 border-t border-border-default/60">
+            <section className="pt-8 border-t border-border">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-[13px] font-semibold uppercase tracking-wider text-secondary/80">
+                <h2 className="text-[13px] font-semibold uppercase tracking-wider text-secondary">
                   {ui.relatedGuides}
                 </h2>
                 <Link
@@ -239,7 +239,7 @@ export default async function ArticleDetailPage({
                   {dict.common.resources.browse}
                 </Link>
               </div>
-              <div className="divide-y divide-border-default/60 border-y border-border-default/60">
+              <div className="divide-y divide-border-default/60 border-y border-border">
                 {relatedArticles.map((rel) => (
                   <Link
                     key={rel.slug}
