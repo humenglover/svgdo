@@ -1,38 +1,66 @@
-import { createContext, useContext, useEffect, useState } from "react"
+"use client";
 
-type Theme = "light" | "dark"
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
 
-interface ThemeCtx {
-  theme: Theme
-  toggle: () => void
+type Theme = "light" | "dark";
+
+interface ThemeContextValue {
+  theme: Theme;
+  toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
-const ThemeContext = createContext<ThemeCtx>({ theme: "light", toggle: () => {} })
+const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem("theme") as Theme | null
-    if (saved) return saved
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
-  })
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === "dark") {
-      root.classList.add("dark")
-    } else {
-      root.classList.remove("dark")
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        setThemeState(saved);
+        document.documentElement.classList.toggle("dark", saved === "dark");
+      } else {
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initial: Theme = prefersDark ? "dark" : "light";
+        setThemeState(initial);
+        document.documentElement.classList.toggle("dark", initial === "dark");
+      }
+    } catch {
+      // ignore storage errors
     }
-    localStorage.setItem("theme", theme)
-  }, [theme])
+  }, []);
 
-  const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"))
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme, setTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
-  )
+  );
 }
 
-export const useTheme = () => useContext(ThemeContext)
+export function useTheme(): ThemeContextValue {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) {
+    return {
+      theme: "light",
+      toggleTheme: () => {},
+      setTheme: () => {},
+    };
+  }
+  return ctx;
+}

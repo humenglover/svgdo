@@ -1,2 +1,22 @@
-/assets/* /assets/:splat 200
-/* /index.html 200
+# ==============================================================================
+# SVGDO 301 Redirects (Cloudflare Pages)
+# Legacy unprefixed URLs -> canonical /en/... URLs
+# Unknown paths return true HTTP 404 via 404.html (no SPA 200 fallback)
+# ==============================================================================
+
+/svg-to-png /en/svg-to-png 301
+/svg-to-png/ /en/svg-to-png 301
+/svg-optimizer /en/svg-optimizer 301
+/svg-optimizer/ /en/svg-optimizer 301
+/svg-viewer /en/svg-viewer 301
+/svg-viewer/ /en/svg-viewer 301
+
+/about /en/about 301
+/about/ /en/about 301
+/privacy /en/privacy 301
+/privacy/ /en/privacy 301
+/terms /en/terms 301
+/terms/ /en/terms 301
+/resources /en/resources 301
+/resources/ /en/resources 301
+/resources/* /en/resources/:splat 301

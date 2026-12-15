@@ -1,93 +1,99 @@
 /**
- * SVGDO Sitemap Generator
- * 用法: node scripts/generate-sitemap.cjs
- * 在 npm run build 后自动运行 (postbuild)
+ * Generates public/sitemap.xml with all pages & articles in en, zh-CN, ja, ko, es.
+ * - Real lastmod dates (article.date for articles, git log date for pages)
+ * - Strictly non-trailing-slash URLs with reciprocal hreflang + x-default (-> /en)
  */
 
-const fs = require('fs')
-const path = require('path')
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require("child_process");
 
-const SITE_URL = process.env.SITE_URL || 'https://svgdo.com'
-const TODAY = new Date().toISOString().split('T')[0]
-
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://svgdo.com").replace(/\/+$/, "");
 const LANGS = [
-  { code: 'en', hreflang: 'en' },
-  { code: 'zh', hreflang: 'zh' },
-  { code: 'ja', hreflang: 'ja' },
-  { code: 'ko', hreflang: 'ko' },
-  { code: 'es', hreflang: 'es' },
-]
-const DEFAULT_LANG = 'en'
+  { code: "en", hreflang: "en" },
+  { code: "zh", hreflang: "zh-CN" },
+  { code: "ja", hreflang: "ja" },
+  { code: "ko", hreflang: "ko" },
+  { code: "es", hreflang: "es" },
+];
+const DEFAULT_LANG = "en";
+const FALLBACK_DATE = new Date().toISOString().slice(0, 10);
+
+function getGitLastMod(relPath) {
+  try {
+    const out = execSync(`git log -1 --format=%cs -- "${relPath}"`, {
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString()
+      .trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch {
+    // ignore
+  }
+  return FALLBACK_DATE;
+}
 
 const PAGES = [
-  { path: '/',              priority: '1.0', changefreq: 'weekly' },
-  { path: '/about',          priority: '0.6', changefreq: 'monthly' },
-  { path: '/privacy',       priority: '0.3', changefreq: 'monthly' },
-  { path: '/resources',     priority: '0.8', changefreq: 'weekly' },
-]
+  { path: "", priority: "1.0", file: "src/app/[lang]/page.tsx" },
+  { path: "svg-to-png", priority: "0.95", file: "src/app/[lang]/svg-to-png/page.tsx" },
+  { path: "svg-optimizer", priority: "0.95", file: "src/app/[lang]/svg-optimizer/page.tsx" },
+  { path: "svg-viewer", priority: "0.9", file: "src/app/[lang]/svg-viewer/page.tsx" },
+  { path: "resources", priority: "0.85", file: "src/data/articles.ts" },
+  { path: "about", priority: "0.6", file: "src/app/[lang]/about/page.tsx" },
+  { path: "privacy", priority: "0.4", file: "src/app/[lang]/privacy/page.tsx" },
+  { path: "terms", priority: "0.4", file: "src/app/[lang]/terms/page.tsx" },
+];
 
-// Dynamically extract article slugs from articles.ts
-try {
-  const articlesPath = path.resolve(__dirname, '..', 'src', 'data', 'articles.ts');
-  const articlesContent = fs.readFileSync(articlesPath, 'utf-8');
-  
-  // Use regex to find all slug: 'some-slug' or slug: "some-slug"
-  const slugRegex = /slug:\s*['"]([^'"]+)['"]/g;
-  let match;
-  while ((match = slugRegex.exec(articlesContent)) !== null) {
-    const slug = match[1];
-    PAGES.push({ path: `/resources/${slug}`, priority: '0.7', changefreq: 'monthly' });
-  }
-} catch (error) {
-  console.warn("Could not read articles.ts to dynamically add articles to sitemap:", error.message);
+// Extract article slugs + real dates from src/data/articles.ts
+const articlesPath = path.resolve(__dirname, "..", "src", "data", "articles.ts");
+const articlesContent = fs.readFileSync(articlesPath, "utf-8");
+const articleRegex = /slug:\s*['"]([^'"]+)['"][\s\S]*?date:\s*['"](\d{4}-\d{2}-\d{2})['"]/g;
+let match;
+while ((match = articleRegex.exec(articlesContent)) !== null) {
+  PAGES.push({
+    path: `resources/${match[1]}`,
+    priority: "0.75",
+    lastmod: match[2],
+  });
 }
 
 function generate() {
-  const allUrls = []
-  
-  PAGES.forEach(p => {
-    LANGS.forEach(lang => {
-      // The actual path for this language variant
-      const localizedPath = lang.code === DEFAULT_LANG 
-        ? p.path 
-        : (p.path === '/' ? `/${lang.code}/` : `/${lang.code}${p.path}`)
-      
-      const locUrl = `${SITE_URL}${localizedPath}`
+  const urls = [];
 
-      // Generate alternates for this URL block (must include self)
-      const alternates = LANGS.map(l => {
-        const altPath = l.code === DEFAULT_LANG 
-          ? p.path 
-          : (p.path === '/' ? `/${l.code}/` : `/${l.code}${p.path}`)
-        return `    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${SITE_URL}${altPath}"/>`
-      }).join('\n')
+  for (const page of PAGES) {
+    const pagePath = page.path ? `/${page.path}` : "";
+    const lastmod = page.lastmod || getGitLastMod(page.file);
 
-      const urlBlock = `  <url>
+    for (const currentLang of LANGS) {
+      const locUrl = `${SITE_URL}/${currentLang.code}${pagePath}`;
+      const alternates = LANGS.map(
+        (lang) =>
+          `    <xhtml:link rel="alternate" hreflang="${lang.hreflang}" href="${SITE_URL}/${lang.code}${pagePath}"/>`
+      );
+      alternates.push(
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/${DEFAULT_LANG}${pagePath}"/>`
+      );
+
+      urls.push(`  <url>
     <loc>${locUrl}</loc>
-${alternates}
-    <changefreq>${p.changefreq}</changefreq>
-    <priority>${p.priority}</priority>
-    <lastmod>${TODAY}</lastmod>
-  </url>`
-      
-      allUrls.push(urlBlock)
-    })
-  })
+${alternates.join("\n")}
+    <changefreq>weekly</changefreq>
+    <priority>${page.priority}</priority>
+    <lastmod>${lastmod}</lastmod>
+  </url>`);
+    }
+  }
 
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${allUrls.join('\n')}
+${urls.join("\n")}
 </urlset>
-`
+`;
 
-  const baseDir = path.resolve(__dirname, '..')
-  for (const target of ['public', 'dist']) {
-    const outPath = path.resolve(baseDir, target, 'sitemap.xml')
-    fs.writeFileSync(outPath, sitemap, 'utf-8')
-    console.log(`✓ sitemap.xml → ${outPath}`)
-  }
-  console.log(`  ${allUrls.length} URLs generated`)
+  const outPath = path.resolve(__dirname, "..", "public", "sitemap.xml");
+  fs.writeFileSync(outPath, xml, "utf-8");
+  console.log(`✓ Generated sitemap.xml with ${urls.length} URLs (${PAGES.length} routes × ${LANGS.length} locales)`);
 }
 
-generate()
+generate();

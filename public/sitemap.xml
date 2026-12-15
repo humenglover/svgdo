@@ -2,1158 +2,1503 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://svgdo.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/"/>
+    <loc>https://svgdo.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/zh/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/"/>
+    <loc>https://svgdo.com/zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ja/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/"/>
+    <loc>https://svgdo.com/ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ko/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/"/>
+    <loc>https://svgdo.com/ko</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/es/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/"/>
+    <loc>https://svgdo.com/es</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-08-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/about"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/about"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/en/svg-to-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/zh/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/about"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/about"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/zh/svg-to-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ja/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/about"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/about"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/ja/svg-to-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ko/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/about"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/about"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/ko/svg-to-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/es/about</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/about"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/about"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/es/svg-to-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/en/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/zh/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/zh/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ja/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/ja/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/ko/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/ko/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/es/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/privacy"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-    <lastmod>2026-08-26</lastmod>
+    <loc>https://svgdo.com/es/svg-optimizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources"/>
+    <loc>https://svgdo.com/en/svg-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-viewer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-viewer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/resources</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources"/>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources"/>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources"/>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources"/>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <lastmod>2026-08-26</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources"/>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
     <lastmod>2026-08-26</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-advanced-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-advanced-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
+    <loc>https://svgdo.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/about"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/about"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/about"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/about"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/privacy"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/terms"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/terms"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/terms"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/terms"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/terms"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/terms"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/terms"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/terms"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/resources/svg-advanced-animation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-advanced-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-advanced-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-advanced-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-advanced-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-advanced-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-advanced-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-advanced-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-advanced-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-advanced-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-advanced-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-advanced-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-advanced-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-advanced-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-advanced-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-advanced-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-31</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/pictkit-architecture</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/pictkit-architecture"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
+    <loc>https://svgdo.com/en/resources/pictkit-architecture</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/pictkit-architecture"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/pictkit-architecture</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/pictkit-architecture"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/pictkit-architecture"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/pictkit-architecture</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/pictkit-architecture"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/pictkit-architecture"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/pictkit-architecture</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/pictkit-architecture"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/pictkit-architecture"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/pictkit-architecture</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/pictkit-architecture"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/pictkit-architecture"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/pictkit-architecture"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/pictkit-architecture"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-22</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-learning-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-learning-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
+    <loc>https://svgdo.com/en/resources/svg-learning-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-learning-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-learning-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-learning-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-learning-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-learning-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-learning-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-learning-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-learning-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-learning-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-learning-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-learning-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-learning-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-learning-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-learning-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-learning-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/claude-svg-design-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/claude-svg-design-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
+    <loc>https://svgdo.com/en/resources/claude-svg-design-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/claude-svg-design-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/claude-svg-design-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/claude-svg-design-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/claude-svg-design-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/claude-svg-design-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/claude-svg-design-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/claude-svg-design-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/claude-svg-design-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/claude-svg-design-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/claude-svg-design-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/claude-svg-design-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/claude-svg-design-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/claude-svg-design-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/claude-svg-design-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/claude-svg-design-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/ai-svg-generation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/ai-svg-generation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
+    <loc>https://svgdo.com/en/resources/ai-svg-generation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/ai-svg-generation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/ai-svg-generation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/ai-svg-generation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/ai-svg-generation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/ai-svg-generation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/ai-svg-generation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/ai-svg-generation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/ai-svg-generation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/ai-svg-generation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/ai-svg-generation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/ai-svg-generation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/ai-svg-generation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/ai-svg-generation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/ai-svg-generation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/ai-svg-generation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-basics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-basics"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-basics"/>
+    <loc>https://svgdo.com/en/resources/svg-basics</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-basics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-basics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-05</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-basics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-basics"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-basics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-basics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-05</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-basics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-basics"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-basics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-basics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-05</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-basics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-basics"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-basics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-basics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-05</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-basics</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-basics"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-basics"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-basics"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-basics"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-basics"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-05</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-vs-png</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-vs-png"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-vs-png"/>
+    <loc>https://svgdo.com/en/resources/svg-vs-png</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-vs-png"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-vs-png</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-vs-png"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-vs-png"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-vs-png</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-vs-png"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-vs-png"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-vs-png</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-vs-png"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-vs-png"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-20</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-vs-png</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-vs-png"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-vs-png"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-vs-png"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-vs-png"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-01-20</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-optimization</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-optimization"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-optimization"/>
+    <loc>https://svgdo.com/en/resources/svg-optimization</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-optimization"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-optimization</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-optimization"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-optimization"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-optimization</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-optimization"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-optimization"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-optimization</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-optimization"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-optimization"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-optimization</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-optimization"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-optimization"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-optimization"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-optimization"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-08</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-animation"/>
+    <loc>https://svgdo.com/en/resources/svg-animation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-animation</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-animation"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-animation"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-animation"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-animation"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-animation"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-02-22</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-icons-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-icons-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
+    <loc>https://svgdo.com/en/resources/svg-icons-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-icons-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-icons-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-icons-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-icons-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-icons-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-icons-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-icons-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-icons-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-icons-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-icons-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-icons-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-icons-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-icons-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-icons-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-icons-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-in-web</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-in-web"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-in-web"/>
+    <loc>https://svgdo.com/en/resources/svg-in-web</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-in-web"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-25</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-in-web</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-in-web"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-in-web"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-25</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-in-web</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-in-web"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-in-web"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-25</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-in-web</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-in-web"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-in-web"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-25</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-in-web</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-in-web"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-in-web"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-in-web"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-in-web"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-03-25</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-editor-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-editor-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
+    <loc>https://svgdo.com/en/resources/svg-editor-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-editor-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-editor-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-editor-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-editor-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-editor-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-editor-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-editor-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-editor-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-editor-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-editor-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-08</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-editor-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-editor-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-editor-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-editor-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-editor-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-08</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-to-png-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-to-png-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
+    <loc>https://svgdo.com/en/resources/svg-to-png-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-to-png-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-to-png-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-to-png-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-to-png-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-to-png-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-to-png-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-to-png-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-to-png-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-to-png-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-to-png-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-22</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-to-png-guide</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-to-png-guide"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-to-png-guide"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-to-png-guide"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-to-png-guide"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-04-22</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-js-interaction</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-js-interaction"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
+    <loc>https://svgdo.com/en/resources/svg-js-interaction</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-js-interaction"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-js-interaction</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-js-interaction"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-js-interaction"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-js-interaction</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-js-interaction"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-js-interaction"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-js-interaction</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-js-interaction"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-js-interaction"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-js-interaction</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-js-interaction"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-js-interaction"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-js-interaction"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-js-interaction"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-17</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/future-of-svg</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/future-of-svg"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/future-of-svg"/>
+    <loc>https://svgdo.com/en/resources/future-of-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/future-of-svg"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/future-of-svg</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/future-of-svg"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/future-of-svg"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/future-of-svg</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/future-of-svg"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/future-of-svg"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/future-of-svg</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/future-of-svg"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/future-of-svg"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/future-of-svg</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/future-of-svg"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/future-of-svg"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/future-of-svg"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/future-of-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-18</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-filters-and-effects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-filters-and-effects"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
+    <loc>https://svgdo.com/en/resources/svg-filters-and-effects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-filters-and-effects"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-filters-and-effects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-filters-and-effects"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-filters-and-effects"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-filters-and-effects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-filters-and-effects"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-filters-and-effects"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-filters-and-effects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-filters-and-effects"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-filters-and-effects"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-filters-and-effects</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-filters-and-effects"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-filters-and-effects"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-filters-and-effects"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-filters-and-effects"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-07-19</lastmod>
   </url>
   <url>
-    <loc>https://svgdo.com/resources/svg-performance-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-performance-engineering"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
+    <loc>https://svgdo.com/en/resources/svg-performance-engineering</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-performance-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-08-06</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/resources/svg-performance-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-performance-engineering"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-performance-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-08-06</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/resources/svg-performance-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-performance-engineering"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-performance-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-08-06</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/resources/svg-performance-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-performance-engineering"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-performance-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-08-06</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/resources/svg-performance-engineering</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/resources/svg-performance-engineering"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/resources/svg-performance-engineering"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/resources/svg-performance-engineering"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <lastmod>2026-08-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/resources/svg-performance-engineering"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+    <lastmod>2026-08-06</lastmod>
   </url>
 </urlset>
