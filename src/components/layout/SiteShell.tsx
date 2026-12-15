@@ -12,9 +12,8 @@ import {
   Languages,
   Check,
   Sparkles,
-  Image as ImageIcon,
-  Zap,
-  Eye,
+  BookOpen,
+  Info,
 } from "lucide-react";
 import { cn } from "@/utils";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -51,19 +50,6 @@ export interface SiteShellProps {
   children: React.ReactNode;
 }
 
-function getToolIcon(slug: string) {
-  switch (slug) {
-    case "svg-to-png":
-      return ImageIcon;
-    case "svg-optimizer":
-      return Zap;
-    case "svg-viewer":
-      return Eye;
-    default:
-      return Sparkles;
-  }
-}
-
 function getLangHref(pathname: string, targetLang: Locale): string {
   const stripped = pathname
     .replace(/^\/(en|zh|ja|ko|es)(?=\/|$)/, "")
@@ -74,16 +60,13 @@ function getLangHref(pathname: string, targetLang: Locale): string {
 export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
   const pathname = usePathname() || `/${lang}`;
   const { theme, toggleTheme } = useTheme();
-  const [toolsOpen, setToolsOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showCookie, setShowCookie] = useState(false);
 
-  const toolsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const langRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setToolsOpen(false);
     setLangOpen(false);
     setMobileOpen(false);
   }, [pathname]);
@@ -117,22 +100,19 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
   };
 
   const lp = (p: string) => localizePath(lang, p);
-  const isToolActive = tools.some((t) => pathname === lp(t.path));
-
-  const openToolsMenu = () => {
-    if (toolsTimer.current) clearTimeout(toolsTimer.current);
-    setToolsOpen(true);
-  };
-  const closeToolsMenu = () => {
-    toolsTimer.current = setTimeout(() => setToolsOpen(false), 180);
-  };
+  const primaryToolName = tools[0]?.name || labels.tools;
+  const isEditorActive =
+    pathname === lp("") ||
+    pathname === lp("/svg-to-png") ||
+    pathname === lp("/svg-optimizer") ||
+    pathname === lp("/svg-viewer");
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-white dark:bg-black text-[#1d1d1f] dark:text-[#f5f5f7] font-sans">
-      {/* Apple Translucent Frosted Glass Header — exact PictKit spec */}
+      {/* Apple Translucent Frosted Glass Header */}
       <header className="sticky top-0 z-40 h-[56px] md:h-[60px] w-full bg-white/80 dark:bg-black/80 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-black/[0.06] dark:border-white/[0.08] shrink-0">
         <div className="max-w-7xl mx-auto h-full px-4 md:px-6 flex items-center justify-between gap-4">
-          {/* Left: Brand + Desktop Nav */}
+          {/* Left: Brand + Clean 3-Item Nav */}
           <div className="flex items-center gap-3 md:gap-8 h-full">
             <Link
               href={lp("")}
@@ -144,77 +124,18 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             </Link>
 
             <nav className="hidden md:flex items-center gap-1.5 h-full" aria-label="Main navigation">
-              {/* Tools Dropdown */}
-              <div
-                className="relative h-full flex items-center"
-                onMouseEnter={openToolsMenu}
-                onMouseLeave={closeToolsMenu}
-              >
-                <button
-                  type="button"
-                  onClick={() => setToolsOpen((v) => !v)}
-                  className={cn(
-                    "flex items-center gap-1.5 px-3.5 py-1.5 text-[14px] font-semibold rounded-full transition-colors",
-                    toolsOpen || isToolActive
-                      ? "text-[#1d1d1f] dark:text-white bg-[#f5f5f7] dark:bg-white/[0.08]"
-                      : "text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-                  )}
-                >
-                  {labels.tools}
-                  <ChevronDown
-                    size={14}
-                    className={cn("transition-transform duration-200", toolsOpen && "rotate-180")}
-                  />
-                </button>
-
-                {toolsOpen && (
-                  <div
-                    onMouseEnter={openToolsMenu}
-                    onMouseLeave={closeToolsMenu}
-                    className="absolute left-0 top-full pt-2 w-[340px] z-50"
-                  >
-                    <div className="rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-[#1c1c1e] shadow-[0_16px_48px_rgba(0,0,0,0.14)] p-2 space-y-1">
-                      {tools.map((tool) => {
-                        const Icon = getToolIcon(tool.slug);
-                        const href = lp(tool.path);
-                        const active = pathname === href;
-                        return (
-                          <Link
-                            key={tool.slug}
-                            href={href}
-                            prefetch={false}
-                            className={cn(
-                              "flex items-start gap-3 p-2.5 rounded-xl transition-colors",
-                              active
-                                ? "bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white"
-                                : "hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06] text-[#1d1d1f] dark:text-white"
-                            )}
-                          >
-                            <div
-                              className={cn(
-                                "w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 mt-0.5",
-                                active
-                                  ? "bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]"
-                                  : "bg-[#f5f5f7] dark:bg-white/[0.08] text-orange"
-                              )}
-                            >
-                              <Icon size={16} />
-                            </div>
-                            <div className="min-w-0">
-                              <div className="text-[13.5px] font-semibold leading-snug">
-                                {tool.name}
-                              </div>
-                              <div className="text-[12px] text-secondary line-clamp-1 mt-0.5">
-                                {tool.shortDesc}
-                              </div>
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
+              <Link
+                href={lp("")}
+                prefetch={false}
+                className={cn(
+                  "px-3.5 py-1.5 text-[14px] font-semibold rounded-full transition-colors",
+                  isEditorActive
+                    ? "text-[#1d1d1f] dark:text-white bg-[#f5f5f7] dark:bg-white/[0.08]"
+                    : "text-secondary hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
                 )}
-              </div>
+              >
+                {primaryToolName}
+              </Link>
 
               <Link
                 href={lp("/resources")}
@@ -244,7 +165,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
             </nav>
           </div>
 
-          {/* Right: Language Switcher + Theme Toggle + Mobile Menu (PictKit right-aligned mobile hamburger) */}
+          {/* Right: Language Switcher + Theme Toggle + Mobile Menu */}
           <div className="flex items-center gap-1.5">
             <div className="relative" ref={langRef}>
               <button
@@ -313,7 +234,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
         </div>
       </header>
 
-      {/* Apple Slide-In Mobile Drawer (exact PictKit physics + solid opaque surface) */}
+      {/* Clean Minimal Apple Slide-In Mobile Drawer */}
       <div
         style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
         className={cn(
@@ -325,7 +246,7 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
       <aside
         style={{ transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)" }}
         className={cn(
-          "fixed top-0 left-0 h-[100dvh] w-[300px] max-w-[82vw] bg-white dark:bg-[#1c1c1e] z-50 shadow-2xl flex flex-col transition-transform md:hidden",
+          "fixed top-0 left-0 h-[100dvh] w-[270px] max-w-[80vw] bg-white dark:bg-[#1c1c1e] z-50 shadow-2xl flex flex-col transition-transform md:hidden",
           mobileOpen ? "duration-300 translate-x-0" : "duration-200 -translate-x-full"
         )}
       >
@@ -343,75 +264,71 @@ export function SiteShell({ lang, tools, labels, children }: SiteShellProps) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-5">
-          <div className="space-y-1">
-            <div className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-secondary">
-              {labels.tools}
-            </div>
-            {tools.map((tool) => {
-              const Icon = getToolIcon(tool.slug);
-              const href = lp(tool.path);
-              const active = pathname === href;
-              return (
-                <Link
-                  key={tool.slug}
-                  href={href}
-                  prefetch={false}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "emil-press flex items-center gap-3 px-3 py-2.5 rounded-2xl text-[14.5px] font-medium transition-colors",
-                    active
-                      ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
-                      : "text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-                  )}
-                >
-                  <div className="w-8 h-8 rounded-[10px] bg-[#f5f5f7] dark:bg-white/[0.08] flex items-center justify-center text-orange shrink-0">
-                    <Icon size={16} />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="truncate">{tool.name}</div>
-                    <div className="text-[11.5px] text-secondary truncate">{tool.shortDesc}</div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+        <nav className="flex-1 overflow-y-auto px-3.5 py-4 space-y-1">
+          <Link
+            href={lp("")}
+            prefetch={false}
+            onClick={() => setMobileOpen(false)}
+            className={cn(
+              "emil-press flex items-center gap-3 px-3.5 py-3 rounded-xl text-[15px] font-medium transition-colors",
+              isEditorActive
+                ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
+                : "text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+            )}
+          >
+            <Sparkles size={17} className="text-orange shrink-0" />
+            <span>{primaryToolName}</span>
+          </Link>
 
-          <div className="border-t border-black/[0.06] dark:border-white/[0.08] pt-4 space-y-1">
-            <Link
-              href={lp("/resources")}
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-            >
-              {labels.resources}
-            </Link>
-            <Link
-              href={lp("/about")}
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14.5px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-            >
-              {labels.about}
-            </Link>
-            <Link
-              href={lp("/privacy")}
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-            >
-              {labels.privacy}
-            </Link>
-            <Link
-              href={lp("/terms")}
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className="emil-press block px-3 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
-            >
-              {labels.terms}
-            </Link>
-          </div>
-        </div>
+          <Link
+            href={lp("/resources")}
+            prefetch={false}
+            onClick={() => setMobileOpen(false)}
+            className={cn(
+              "emil-press flex items-center gap-3 px-3.5 py-3 rounded-xl text-[15px] font-medium transition-colors",
+              pathname.startsWith(lp("/resources"))
+                ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
+                : "text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+            )}
+          >
+            <BookOpen size={17} className="text-secondary shrink-0" />
+            <span>{labels.resources}</span>
+          </Link>
+
+          <Link
+            href={lp("/about")}
+            prefetch={false}
+            onClick={() => setMobileOpen(false)}
+            className={cn(
+              "emil-press flex items-center gap-3 px-3.5 py-3 rounded-xl text-[15px] font-medium transition-colors",
+              pathname === lp("/about")
+                ? "bg-[#f5f5f7] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white font-semibold"
+                : "text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+            )}
+          >
+            <Info size={17} className="text-secondary shrink-0" />
+            <span>{labels.about}</span>
+          </Link>
+
+          <div className="my-3 border-t border-black/[0.06] dark:border-white/[0.08]" />
+
+          <Link
+            href={lp("/privacy")}
+            prefetch={false}
+            onClick={() => setMobileOpen(false)}
+            className="emil-press block px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+          >
+            {labels.privacy}
+          </Link>
+          <Link
+            href={lp("/terms")}
+            prefetch={false}
+            onClick={() => setMobileOpen(false)}
+            className="emil-press block px-3.5 py-2.5 rounded-xl text-[14px] font-medium text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.06]"
+          >
+            {labels.terms}
+          </Link>
+        </nav>
 
         <div className="border-t border-black/[0.06] dark:border-white/[0.08] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] flex items-center justify-between">
           <span className="text-[12.5px] text-secondary">{labels.theme}</span>
