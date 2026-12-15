@@ -240,13 +240,17 @@ export function parseTransform(str: string) {
 }
 
 export function buildTransform(t: { tx: number, ty: number, rotate: number, scale?: number, scaleX?: number, scaleY?: number }) {
+  const r = (n: number) => Number(n.toFixed(2))
   const parts: string[] = []
-  if (t.tx !== 0 || t.ty !== 0) parts.push(`translate(${t.tx}, ${t.ty})`)
-  if (t.rotate !== 0) parts.push(`rotate(${t.rotate})`)
-  
-  const sx = t.scaleX !== undefined ? t.scaleX : (t.scale !== undefined ? t.scale : 1)
-  const sy = t.scaleY !== undefined ? t.scaleY : (t.scale !== undefined ? t.scale : 1)
-  
+  const tx = r(t.tx)
+  const ty = r(t.ty)
+  const rot = r(t.rotate)
+  if (tx !== 0 || ty !== 0) parts.push(`translate(${tx}, ${ty})`)
+  if (rot !== 0) parts.push(`rotate(${rot})`)
+
+  const sx = r(t.scaleX !== undefined ? t.scaleX : (t.scale !== undefined ? t.scale : 1))
+  const sy = r(t.scaleY !== undefined ? t.scaleY : (t.scale !== undefined ? t.scale : 1))
+
   if (sx !== 1 || sy !== 1) {
     if (sx === sy) {
       parts.push(`scale(${sx})`)

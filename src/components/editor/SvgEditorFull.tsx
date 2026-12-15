@@ -24,7 +24,7 @@ import {
   Grid, Sun, Moon, Settings, RotateCw, FlipHorizontal, FlipVertical,
   CheckCircle, X, Search, ChevronDown, ChevronUp, Menu, MousePointer2, Sliders, AlertTriangle, Download,
   Palette, Layers, FolderOpen, Trash2, ChevronLeft, ChevronRight,
-  Square, Circle, Minus, Type, CopyPlus, Crop, AlignLeft
+  Square, Circle, Minus, Type, CopyPlus, Crop, AlignLeft, PlusSquare, Wand2, Copy
 } from 'lucide-react'
 import { cn } from '@/utils'
 import toast from 'react-hot-toast'
@@ -35,7 +35,7 @@ import PropertiesPanel from '@/components/PropertiesPanel'
 import { FALLBACK_ICONS } from '@/constants/icons'
 import { getUiStrings } from '@/lib/uiStrings'
 
-type MobileTab = 'import' | 'transform' | 'export' | 'properties' | 'recolor' | null
+type MobileTab = 'insert' | 'transform' | 'export' | 'properties' | 'recolor' | 'import' | null
 type ViewMode = 'split' | 'preview' | 'code'
 export interface SvgEditorFullProps { presetMode?: 'editor' | 'export' | 'optimize' | 'viewer' }
 export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullProps) {
@@ -767,45 +767,143 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
     setActivePanels(prev => prev.includes(panel) ? prev.filter(p => p !== panel) : [...prev, panel])
   }
 
-  const renderToolbar = () => (
-    <div className="flex flex-wrap items-center justify-between p-2 border-b border-border bg-white dark:bg-bg-surface shrink-0 gap-2">
-      <div className="hidden md:flex items-center bg-bg-muted rounded-lg p-1 shrink-0">
-        {(['preview', 'split', 'code'] as ViewMode[]).map(m => (
-          <button key={m} disabled={!svgCode} onClick={() => setViewMode(m)}
-            className={cn("flex items-center justify-center gap-1.5 py-1.5 px-3 text-xs font-bold rounded-md transition-all",
-              !svgCode ? "opacity-30 cursor-not-allowed" : viewMode === m ? "bg-white shadow-sm text-slate-900" : "text-secondary hover:text-primary")}>
-            {m === 'preview' ? <Eye size={14} /> : m === 'split' ? <SplitSquareHorizontal size={14} /> : <Code2 size={14} />}
-            {t(`pages.svgConverter.toolbar.${m}`)}
-          </button>
-        ))}
-      </div>
-      <div className="flex items-center justify-between w-full md:w-auto shrink-0 ml-auto gap-0.5 sm:gap-1 md:gap-2 overflow-x-auto custom-scrollbar">
+  const renderToolbar = () => {
+    if (!svgCode) return null
+    const nextBgMode = bgMode === 'grid' ? 'light' : bgMode === 'light' ? 'dark' : 'grid'
+
+    return (
+      <div className="flex items-center justify-between gap-2 px-2.5 py-2 border-b border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-[#1c1c1e] shrink-0">
+        {/* Left: Mobile Open/New + Undo/Redo */}
         <div className="flex items-center gap-0.5 shrink-0">
-          <button onClick={handleUndo} disabled={historyIndex <= 0} className={cn("p-1 md:p-1.5 rounded-md", historyIndex <= 0 ? "opacity-30" : "hover:bg-bg-subtle")}><Undo2 size={14} /></button>
-          <button onClick={handleRedo} disabled={historyIndex >= history.length - 1} className={cn("p-1 md:p-1.5 rounded-md", historyIndex >= history.length - 1 ? "opacity-30" : "hover:bg-bg-subtle")}><Redo2 size={14} /></button>
+          <button
+            type="button"
+            onClick={() => setMobileTab(mobileTab === 'import' ? null : 'import')}
+            title={t('pages.svgConverter.upload')}
+            aria-label={t('pages.svgConverter.upload')}
+            className={cn(
+              "md:hidden emil-press p-1.5 rounded-lg transition-colors",
+              mobileTab === 'import' ? "bg-orange-muted text-orange" : "text-secondary hover:text-primary"
+            )}
+          >
+            <FolderOpen size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={handleUndo}
+            disabled={historyIndex <= 0}
+            title={t('common.undo')}
+            className={cn("emil-press p-1.5 rounded-lg text-primary", historyIndex <= 0 ? "opacity-30" : "hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]")}
+          >
+            <Undo2 size={15} />
+          </button>
+          <button
+            type="button"
+            onClick={handleRedo}
+            disabled={historyIndex >= history.length - 1}
+            title={t('common.redo')}
+            className={cn("emil-press p-1.5 rounded-lg text-primary", historyIndex >= history.length - 1 ? "opacity-30" : "hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]")}
+          >
+            <Redo2 size={15} />
+          </button>
         </div>
-        <div className="flex items-center gap-2 md:gap-4 ml-auto">
-          <div className="flex items-center gap-0.5 shrink-0">
-            <button disabled={!svgCode} onClick={handleZoomOut} className={cn("p-1 md:p-1.5 rounded-md", !svgCode && "opacity-30")}><ZoomOut size={14} /></button>
-            <span className={cn("text-[10px] md:text-xs font-medium w-8 md:w-10 text-center", !svgCode && "opacity-30")}>{zoom}%</span>
-            <button disabled={!svgCode} onClick={handleZoomIn} className={cn("p-1 md:p-1.5 rounded-md", !svgCode && "opacity-30")}><ZoomIn size={14} /></button>
-            <button disabled={!svgCode} onClick={handleZoomReset} className={cn("p-1 md:p-1.5 rounded-md", !svgCode ? "opacity-30" : "hover:bg-bg-subtle")}><Maximize size={14} /></button>
-          </div>
-          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
-            {(['grid', 'light', 'dark'] as const).map(m => (
-              <button key={m} disabled={!svgCode} onClick={() => setBgMode(m)} className={cn("p-1 md:p-1.5 rounded-md", !svgCode && "opacity-30", bgMode === m ? "text-orange bg-orange-muted" : "hover:bg-bg-subtle")}>
-                {m === 'grid' ? <Grid size={14} /> : m === 'light' ? <Sun size={14} /> : <Moon size={14} />}
-              </button>
-            ))}
-            <div className="w-px h-4 bg-border mx-1"></div>
-            <button disabled={!svgCode} onClick={handleDownloadSVG} title="Download SVG" className={cn("p-1 md:p-1.5 rounded-md text-secondary hover:text-orange hover:bg-orange-muted transition-colors", !svgCode && "opacity-30")}>
-              <Download size={14} />
+
+        {/* Center: Primary View Mode Segmented Control (1-tap Canvas <-> Code on Mobile & Desktop!) */}
+        <div className="flex items-center bg-[#f5f5f7] dark:bg-white/[0.08] rounded-full p-0.5 shrink-0">
+          {(['preview', 'split', 'code'] as ViewMode[]).map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => {
+                setViewMode(m)
+                if (m === 'code') setMobileTab(null)
+              }}
+              className={cn(
+                "emil-press flex items-center justify-center gap-1 py-1 px-2.5 md:px-3 text-[12px] font-semibold rounded-full transition-all whitespace-nowrap",
+                m === 'split' && "hidden md:flex",
+                viewMode === m
+                  ? "bg-white dark:bg-[#2c2c2e] shadow-sm text-[#1d1d1f] dark:text-white"
+                  : "text-secondary hover:text-primary"
+              )}
+            >
+              {m === 'preview' ? <Eye size={13} /> : m === 'split' ? <SplitSquareHorizontal size={13} /> : <Code2 size={13} />}
+              <span>{t(`pages.svgConverter.toolbar.${m}`)}</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Right: Context-Aware Controls (Code mode -> Format + Copy | Canvas mode -> Zoom + BG) */}
+        {viewMode === 'code' ? (
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={handleBeautifyCode}
+              title={ui.beautifyCode}
+              className="emil-press flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[12px] font-medium text-primary whitespace-nowrap"
+            >
+              <AlignLeft size={13} />
+              <span className="hidden sm:inline">{ui.beautifyCode}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopySVG}
+              title={ui.copySvg}
+              className="emil-press flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] text-[12px] font-semibold whitespace-nowrap"
+            >
+              <Copy size={13} />
+              <span className="hidden sm:inline">{ui.copySvg}</span>
             </button>
           </div>
-        </div>
+        ) : (
+          <div className="flex items-center gap-1 md:gap-2 shrink-0">
+            {/* Desktop full zoom controls */}
+            <div className="hidden sm:flex items-center gap-0.5">
+              <button type="button" onClick={handleZoomOut} className="emil-press p-1.5 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]"><ZoomOut size={14} /></button>
+              <span className="text-[11.5px] font-mono font-medium w-10 text-center tabular-nums text-secondary">{zoom}%</span>
+              <button type="button" onClick={handleZoomIn} className="emil-press p-1.5 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]"><ZoomIn size={14} /></button>
+            </div>
+            <button
+              type="button"
+              onClick={handleZoomReset}
+              title="Reset zoom"
+              className="emil-press p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]"
+            >
+              <Maximize size={15} />
+            </button>
+            {/* Mobile single-button BG cycle, Desktop 3-button BG switcher */}
+            <button
+              type="button"
+              onClick={() => setBgMode(nextBgMode)}
+              className="md:hidden emil-press p-1.5 rounded-lg text-orange bg-orange-muted"
+              aria-label="Toggle canvas background"
+            >
+              {bgMode === 'grid' ? <Grid size={15} /> : bgMode === 'light' ? <Sun size={15} /> : <Moon size={15} />}
+            </button>
+            <div className="hidden md:flex items-center gap-0.5">
+              {(['grid', 'light', 'dark'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setBgMode(m)}
+                  className={cn("emil-press p-1.5 rounded-lg", bgMode === m ? "text-orange bg-orange-muted" : "text-secondary hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08]")}
+                >
+                  {m === 'grid' ? <Grid size={14} /> : m === 'light' ? <Sun size={14} /> : <Moon size={14} />}
+                </button>
+              ))}
+              <div className="w-px h-4 bg-border mx-1" />
+              <button
+                type="button"
+                onClick={handleDownloadSVG}
+                title="Download SVG"
+                className="emil-press p-1.5 rounded-lg text-secondary hover:text-orange hover:bg-orange-muted transition-colors"
+              >
+                <Download size={14} />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
-    </div>
-  )
+    )
+  }
 
   const renderSidebar = () => (
     <div className="flex-1 flex flex-col h-full bg-[#FAFAFA] dark:bg-bg-surface">
@@ -1418,11 +1516,12 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
           </div>
         </div>
 
-        {/* Native iOS-Style Floating Element Pill + Collapsible Bottom Sheet + Labeled Tab Bar */}
+        {/* Native iOS-Style Editor Controls (Hidden in pure Code view so user gets 100% full-height code editor!) */}
         {svgCode && (
           <div className="md:hidden relative flex flex-col shrink-0 z-30">
-            {/* Fixed-Height (48px) Contextual Bar — ZERO layout shift when selecting/deselecting */}
-            <div className="h-[48px] shrink-0 px-3 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2 overflow-hidden">
+            {/* Fixed-Height (48px) Contextual Bar — ONLY in Canvas view */}
+            {viewMode !== 'code' && (
+              <div className="h-[48px] shrink-0 px-3 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2 overflow-hidden">
               {selectedElement ? (
                 <>
                   <div className="flex items-center gap-2 min-w-0">
@@ -1518,12 +1617,13 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                 </div>
               )}
             </div>
+            )}
 
             {/* Overlay iOS Bottom Sheet — position: fixed z-50 so it cleanly sits above canvas & selection box */}
             {mobileTab !== null && (
               <div
                 className="fixed left-0 right-0 z-50 bg-white dark:bg-[#1c1c1e] border-t border-black/[0.08] dark:border-white/[0.1] rounded-t-3xl shadow-[0_-12px_36px_rgba(0,0,0,0.18)] flex flex-col max-h-[46dvh]"
-                style={{ bottom: 'calc(54px + env(safe-area-inset-bottom))' }}
+                style={{ bottom: viewMode === 'code' ? '0px' : 'calc(54px + env(safe-area-inset-bottom))' }}
               >
                 {/* iOS Grab Handle + Sheet Header */}
                 <div
@@ -1562,10 +1662,11 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     ) : (
                       <span className="text-[13.5px] font-semibold text-primary">
                         {mobileTab === 'properties' && (selectedElement ? `<${selectedElement.tagName}>` : t('common.panel.selectedElement', 'Properties'))}
+                        {mobileTab === 'insert' && ui.insertShape}
                         {mobileTab === 'recolor' && ui.recolorTitle}
                         {mobileTab === 'transform' && ui.transformTitle}
                         {mobileTab === 'export' && t('common.export', 'Export')}
-                        {mobileTab === 'import' && t('common.viewMode', 'Workspace')}
+                        {mobileTab === 'import' && t('pages.svgConverter.upload')}
                       </span>
                     )}
                     <button
@@ -1706,27 +1807,31 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                     </div>
                   )}
 
+                  {mobileTab === 'insert' && (
+                    <div className="p-4 space-y-3">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button type="button" onClick={() => { handleInsertShape('rect'); setMobileTab(null); }} className="emil-press flex items-center gap-3 p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[13.5px] font-semibold text-primary">
+                          <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#2c2c2e] flex items-center justify-center text-orange shadow-sm"><Square size={18} /></div>
+                          <span>{ui.shapeRect}</span>
+                        </button>
+                        <button type="button" onClick={() => { handleInsertShape('circle'); setMobileTab(null); }} className="emil-press flex items-center gap-3 p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[13.5px] font-semibold text-primary">
+                          <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#2c2c2e] flex items-center justify-center text-orange shadow-sm"><Circle size={18} /></div>
+                          <span>{ui.shapeCircle}</span>
+                        </button>
+                        <button type="button" onClick={() => { handleInsertShape('line'); setMobileTab(null); }} className="emil-press flex items-center gap-3 p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[13.5px] font-semibold text-primary">
+                          <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#2c2c2e] flex items-center justify-center text-orange shadow-sm"><Minus size={18} /></div>
+                          <span>{ui.shapeLine}</span>
+                        </button>
+                        <button type="button" onClick={() => { handleInsertShape('text'); setMobileTab(null); }} className="emil-press flex items-center gap-3 p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[13.5px] font-semibold text-primary">
+                          <div className="w-9 h-9 rounded-xl bg-white dark:bg-[#2c2c2e] flex items-center justify-center text-orange shadow-sm"><Type size={18} /></div>
+                          <span>{ui.shapeText}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {mobileTab === 'transform' && (
                     <div className="p-4 space-y-4">
-                      {/* Insert Shapes on Mobile */}
-                      <div className="space-y-2">
-                        <div className="text-[12px] font-semibold text-secondary">{ui.insertShape}</div>
-                        <div className="grid grid-cols-4 gap-2">
-                          <button type="button" onClick={() => { handleInsertShape('rect'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
-                            <Square size={15} className="text-orange" /><span>{ui.shapeRect}</span>
-                          </button>
-                          <button type="button" onClick={() => { handleInsertShape('circle'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
-                            <Circle size={15} className="text-orange" /><span>{ui.shapeCircle}</span>
-                          </button>
-                          <button type="button" onClick={() => { handleInsertShape('line'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
-                            <Minus size={15} className="text-orange" /><span>{ui.shapeLine}</span>
-                          </button>
-                          <button type="button" onClick={() => { handleInsertShape('text'); setMobileTab(null); }} className="emil-press flex flex-col items-center gap-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[11.5px] font-medium text-primary">
-                            <Type size={15} className="text-orange" /><span>{ui.shapeText}</span>
-                          </button>
-                        </div>
-                      </div>
-
                       {/* Auto-Fit Canvas & Format XML */}
                       <div className="grid grid-cols-2 gap-2">
                         <button type="button" onClick={handleAutoFitViewBox} className="emil-press py-2.5 border border-border rounded-xl text-[12.5px] font-medium flex items-center justify-center gap-1.5 bg-bg-base text-primary">
@@ -1785,36 +1890,12 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
                   )}
 
                   {mobileTab === 'import' && (
-                    <div className="p-4 space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[12px] text-secondary font-semibold">{t('common.viewMode')}</label>
-                        <div className="flex bg-bg-subtle rounded-xl p-1 border border-border">
-                          <button
-                            onClick={() => setViewMode('preview')}
-                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'preview' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
-                          >
-                            <Eye size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.preview')}
-                          </button>
-                          <button
-                            onClick={() => setViewMode('split')}
-                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'split' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
-                          >
-                            <SplitSquareHorizontal size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.split')}
-                          </button>
-                          <button
-                            onClick={() => setViewMode('code')}
-                            className={cn("flex-1 flex items-center justify-center py-2 rounded-lg text-[12.5px] font-semibold transition-all", viewMode === 'code' ? "bg-bg-raised shadow-sm text-orange" : "text-secondary")}
-                          >
-                            <Code2 size={14} className="mr-1.5" /> {t('pages.svgConverter.toolbar.code')}
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <button onClick={() => { setMobileTab(null); fileInputRef.current?.click(); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-orange text-white font-semibold rounded-xl text-[13px]"><Upload size={15} /> {t('pages.svgConverter.upload')}</button>
-                        <button onClick={() => { setMobileTab(null); setShowCodePrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><Code2 size={15} /> {t('pages.svgConverter.pasteCode')}</button>
-                        <button onClick={() => { setMobileTab(null); setShowUrlPrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><LinkIcon size={15} /> URL</button>
-                        <button onClick={() => { setMobileTab(null); setShowLibrary(true); }} className="emil-press flex items-center justify-center gap-2 py-2.5 px-3 bg-bg-subtle text-primary font-semibold rounded-xl border border-border text-[13px]"><Library size={15} /> {t('pages.svgConverter.library')}</button>
+                    <div className="p-4">
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button onClick={() => { setMobileTab(null); fileInputRef.current?.click(); }} className="emil-press flex items-center justify-center gap-2 py-3 px-3 bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] font-semibold rounded-2xl text-[13px]"><Upload size={15} /> {t('pages.svgConverter.upload')}</button>
+                        <button onClick={() => { setMobileTab(null); setShowCodePrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-3 px-3 bg-[#f5f5f7] dark:bg-white/[0.08] text-primary font-semibold rounded-2xl text-[13px]"><Code2 size={15} /> {t('pages.svgConverter.pasteCode')}</button>
+                        <button onClick={() => { setMobileTab(null); setShowUrlPrompt(true); }} className="emil-press flex items-center justify-center gap-2 py-3 px-3 bg-[#f5f5f7] dark:bg-white/[0.08] text-primary font-semibold rounded-2xl text-[13px]"><LinkIcon size={15} /> URL</button>
+                        <button onClick={() => { setMobileTab(null); setShowLibrary(true); }} className="emil-press flex items-center justify-center gap-2 py-3 px-3 bg-[#f5f5f7] dark:bg-white/[0.08] text-primary font-semibold rounded-2xl text-[13px]"><Library size={15} /> {t('pages.svgConverter.library')}</button>
                       </div>
                     </div>
                   )}
@@ -1822,38 +1903,40 @@ export default function SvgEditorFull({ presetMode = 'editor' }: SvgEditorFullPr
               </div>
             )}
 
-            {/* Native iOS Frosted Glass Bottom Tab Bar — 5 Clear Labeled Tabs */}
-            <nav
-              aria-label="Editor tools"
-              className="relative z-50 grid grid-cols-5 items-center border-t border-black/[0.08] dark:border-white/[0.08] bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-[20px] backdrop-saturate-[180%] px-1.5 pt-1.5 shrink-0"
-              style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
-            >
-              {[
-                { id: 'properties' as const, icon: Sliders, label: t('common.panel.appearance', 'Style') },
-                { id: 'recolor' as const, icon: Palette, label: ui.palette },
-                { id: 'transform' as const, icon: RotateCw, label: t('common.panel.transform', 'Tools') },
-                { id: 'export' as const, icon: Download, label: t('common.export', 'Export') },
-                { id: 'import' as const, icon: FolderOpen, label: t('pages.svgConverter.upload', 'Open') },
-              ].map((tab) => {
-                const active = mobileTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setMobileTab(active ? null : tab.id)}
-                    className={cn(
-                      "emil-press flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors",
-                      active ? "text-orange" : "text-secondary"
-                    )}
-                  >
-                    <tab.icon size={19} strokeWidth={active ? 2.4 : 1.9} />
-                    <span className="text-[10px] font-semibold leading-tight truncate max-w-[60px]">
-                      {tab.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
+            {/* Native iOS Frosted Glass Bottom Tab Bar — 5 Clean Editing Tabs (hidden in pure Code mode) */}
+            {viewMode !== 'code' && (
+              <nav
+                aria-label="Editor tools"
+                className="relative z-50 grid grid-cols-5 items-center border-t border-black/[0.08] dark:border-white/[0.08] bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-[20px] backdrop-saturate-[180%] px-1.5 pt-1.5 shrink-0"
+                style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
+              >
+                {[
+                  { id: 'properties' as const, icon: Sliders, label: t('common.panel.appearance', 'Style') },
+                  { id: 'insert' as const, icon: PlusSquare, label: ui.insertShape },
+                  { id: 'recolor' as const, icon: Palette, label: ui.palette },
+                  { id: 'transform' as const, icon: Wand2, label: t('pages.svgConverter.optimize.mode', 'Tools') },
+                  { id: 'export' as const, icon: Download, label: t('common.export', 'Export') },
+                ].map((tab) => {
+                  const active = mobileTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setMobileTab(active ? null : tab.id)}
+                      className={cn(
+                        "emil-press flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors",
+                        active ? "text-orange" : "text-secondary"
+                      )}
+                    >
+                      <tab.icon size={19} strokeWidth={active ? 2.4 : 1.9} />
+                      <span className="text-[10px] font-semibold leading-tight truncate max-w-[64px]">
+                        {tab.label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            )}
           </div>
         )}
       </div>
