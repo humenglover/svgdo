@@ -70,7 +70,7 @@ export function ResourcesListClient({
   const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 guide-list">
       {/* Row 1: Search + Sort */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <div className="relative flex-1">
@@ -83,7 +83,7 @@ export function ResourcesListClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] border border-transparent focus:border-orange text-[14px] text-primary placeholder:text-secondary focus:outline-none transition-colors"
+            className="w-full pl-10 pr-4 py-2.5 rounded-md bg-bg-subtle border border-transparent focus:border-orange text-[14px] text-primary placeholder:text-secondary focus:outline-none transition-colors"
           />
         </div>
 
@@ -96,7 +96,7 @@ export function ResourcesListClient({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "date-desc" | "date-asc" | "title")}
             aria-label="Sort articles"
-            className="w-full sm:w-auto pl-9 pr-4 py-2.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] text-[13px] font-medium text-primary focus:outline-none cursor-pointer"
+            className="w-full sm:w-auto pl-9 pr-4 py-2.5 rounded-md bg-bg-subtle text-[13px] font-medium text-primary focus:outline-none cursor-pointer"
           >
             <option value="date-desc">{labels.sortDateDesc}</option>
             <option value="date-asc">{labels.sortDateAsc}</option>
@@ -111,10 +111,10 @@ export function ResourcesListClient({
           type="button"
           onClick={() => setActiveTag("all")}
           className={cn(
-            "emil-press shrink-0 px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors whitespace-nowrap",
+            "emil-press shrink-0 px-3.5 py-1.5 rounded-md text-[12.5px] font-semibold transition-colors whitespace-nowrap",
             activeTag === "all"
-              ? "bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]"
-              : "bg-[#f5f5f7] dark:bg-white/[0.06] text-secondary hover:text-primary"
+              ? "brand-cta"
+              : "bg-bg-subtle text-secondary hover:text-primary"
           )}
         >
           {labels.all} ({items.length})
@@ -125,10 +125,10 @@ export function ResourcesListClient({
             type="button"
             onClick={() => setActiveTag(tag.key)}
             className={cn(
-              "emil-press shrink-0 px-3.5 py-1.5 rounded-full text-[12.5px] font-medium transition-colors whitespace-nowrap",
+              "emil-press shrink-0 px-3.5 py-1.5 rounded-md text-[12.5px] font-medium transition-colors whitespace-nowrap",
               activeTag === tag.key
-                ? "bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f] font-semibold"
-                : "bg-[#f5f5f7] dark:bg-white/[0.06] text-secondary hover:text-primary"
+                ? "brand-cta font-semibold"
+                : "bg-bg-subtle text-secondary hover:text-primary"
             )}
           >
             {tag.label}
@@ -136,20 +136,20 @@ export function ResourcesListClient({
         ))}
       </div>
 
-      {/* Row 3: Clean Apple Editorial List (scales cleanly to 100+ articles) */}
+      {/* Filter results */}
       {pageItems.length === 0 ? (
         <div className="py-16 text-center text-secondary text-[14px]">{labels.empty}</div>
       ) : (
-        <div className="divide-y divide-black/[0.06] dark:divide-white/[0.08] border-y border-black/[0.06] dark:border-white/[0.08]">
+        <div className="guide-grid">
           {pageItems.map((item) => (
             <Link
               key={item.slug}
               href={localizePath(lang, `/resources/${item.slug}`)}
               prefetch={false}
-              className="group flex items-start justify-between gap-4 py-5 px-1 transition-colors"
+              className="group guide-item"
             >
               <div className="min-w-0 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-secondary">
+                <div className="flex flex-wrap items-center gap-2 text-[12px] text-secondary">
                   <time dateTime={item.date} className="tabular-nums font-mono">
                     {item.date}
                   </time>
@@ -157,7 +157,7 @@ export function ResourcesListClient({
                   {item.tags.slice(0, 3).map((t) => (
                     <span
                       key={t.key}
-                      className="px-2 py-0.5 rounded-md bg-[#f5f5f7] dark:bg-white/[0.06] text-secondary font-medium"
+                      className="px-2 py-0.5 rounded-md bg-bg-subtle text-secondary font-medium"
                     >
                       {t.label}
                     </span>
@@ -168,7 +168,7 @@ export function ResourcesListClient({
                   {item.title}
                 </h2>
 
-                <p className="text-[13.5px] text-secondary leading-relaxed line-clamp-2 max-w-2xl">
+                <p className="text-[14px] text-secondary leading-relaxed line-clamp-2 max-w-2xl">
                   {item.excerpt}
                 </p>
               </div>
@@ -192,7 +192,7 @@ export function ResourcesListClient({
               setPage((p) => Math.max(1, p - 1));
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="emil-press inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[13px] font-medium text-primary disabled:opacity-35"
+            className="emil-press inline-flex items-center gap-1 px-4 py-2 rounded-md bg-bg-subtle text-[13px] font-medium text-primary disabled:opacity-35"
           >
             <ChevronLeft size={15} />
             <span>{safePage > 1 ? safePage - 1 : 1}</span>
@@ -209,7 +209,7 @@ export function ResourcesListClient({
               setPage((p) => Math.min(totalPages, p + 1));
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="emil-press inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[13px] font-medium text-primary disabled:opacity-35"
+            className="emil-press inline-flex items-center gap-1 px-4 py-2 rounded-md bg-bg-subtle text-[13px] font-medium text-primary disabled:opacity-35"
           >
             <span>{safePage < totalPages ? safePage + 1 : totalPages}</span>
             <ChevronRight size={15} />

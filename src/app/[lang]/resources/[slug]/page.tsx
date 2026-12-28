@@ -156,7 +156,7 @@ export default async function ArticleDetailPage({
         )}
 
         {/* Article Column */}
-        <div className="flex-1 max-w-3xl w-full mx-auto lg:mx-0">
+        <div className="flex-1 min-w-0 max-w-3xl w-full mx-auto lg:mx-0">
           <Link
             href={lp("/resources")}
             prefetch={false}
@@ -218,7 +218,7 @@ export default async function ArticleDetailPage({
             <Link
               href={lp("")}
               prefetch={false}
-              className="emil-press shrink-0 px-5 py-2.5 rounded-full bg-[#1d1d1f] text-white hover:bg-[#333336] dark:bg-white dark:text-[#1d1d1f] dark:hover:bg-[#e5e5ea] text-[13.5px] font-semibold transition-colors"
+              className="emil-press shrink-0 px-5 py-2.5 brand-cta text-[13.5px] font-semibold transition-colors"
             >
               {dict.common.nav.backToEditor}
             </Link>

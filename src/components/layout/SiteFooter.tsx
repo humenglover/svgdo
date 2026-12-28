@@ -22,7 +22,7 @@ export function SiteFooter({ lang, labels }: SiteFooterProps) {
   const editorName = TOOL_CATALOG[0].copy[lang].name;
 
   return (
-    <footer className="w-full border-t border-black/[0.06] dark:border-white/[0.08] bg-white dark:bg-black py-7 px-4">
+    <footer className="w-full border-t border-border bg-bg-surface py-7 px-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-secondary">
         <div className="flex items-center gap-3">
           <span className="font-semibold text-primary">{`© 2026 ${SITE_NAME}`}</span>

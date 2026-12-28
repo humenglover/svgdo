@@ -1,25 +1,30 @@
 export default {
   title: 'Acerca de SVGDO',
-  subtitle: 'Explora y reinventa los gráficos vectoriales basados en navegador. Nativo. Seguro. Ultrarrápido.',
+  subtitle: 'Dibuja vectores, ajusta trazados y edita el código SVG en el navegador.',
   intent: {
-    title: 'Nuestra Misión',
-    desc: 'En una era de explosión de contenido digital, procesar vectores SVG a menudo significa soportar clientes de escritorio inflados, cargas en línea lentas o sitios gratuitos llenos de anuncios. Nos propusimos cambiar eso — construyendo una caja de herramientas vectorial moderna que funciona completamente en tu navegador. Ningún dato se sube jamás a un servidor.',
+    title: 'Empieza con un trazado',
+    desc: 'Abre un SVG o crea un lienzo en blanco. Arrastra un punto cuadrado para mover el ancla o un tirador redondo para ajustar la curva. Prueba ambos en el ala del colibrí.',
   },
   process: {
-    title: 'Arquitectura y Oficio',
-    desc: 'Construido desde cero, abandonamos filosofías de diseño obsoletas y adoptamos completamente los estándares de ingeniería frontend de vanguardia. Cada interceptor de nodos y motor de análisis de vista ha sido meticulosamente refinado — buscando la optimización algorítmica sin comprometer la estética visual moderna.',
+    title: 'Alterna entre el lienzo y el código',
+    desc: 'La vista dividida sincroniza el dibujo y el código. Mientras escribes una etiqueta XML, el lienzo conserva la última vista previa válida.',
   },
   tech: {
-    title: 'Tecnología Principal',
-    desc: 'Impulsado por tecnología web moderna para una experiencia fluida:',
+    title: 'Cómo funciona',
+    desc: 'SVGDO usa el DOM de SVG para editar y Canvas para exportar imágenes de mapa de bits.',
   },
   features: {
-    privacy: 'Privacidad Absoluta',
-    privacyDesc: 'Arquitectura puramente frontend. Los archivos nunca tocan la nube. Desde la carga hasta la edición y exportación — cada proceso se completa localmente al instante.',
-    performance: 'Motor en Tiempo Real',
-    performanceDesc: 'Respaldado por DOMParser nativo y gestión de estado ligera. Ya sea ajustando atributos o modificando código, el tiempo de respuesta del lienzo se mantiene en milisegundos.',
-    design: 'Pureza Pixel-Perfect',
-    designDesc: 'Diseños de panel minimalistas, modo oscuro totalmente personalizable — incluso ajustamos las sombras al nivel de píxel para la mejor experiencia visual.',
+    privacy: 'Edición local',
+    privacyDesc:
+      'Tu trabajo se mantiene en esta pestaña. Antes de cerrarla o recargarla, guarda un SVG para poder seguir editando sus trazados y capas.',
+    performance: 'Trazados y capas',
+    performanceDesc:
+      'Bloquea el fondo y ajusta cada capa por separado. Convierte las formas básicas en trazados para mover sus puntos.',
+    design: 'Formatos de salida',
+    designDesc: 'Guarda en SVG, PNG, WebP o JPEG. También puedes copiar JSX o un URI de datos para CSS.',
   },
-  contact: { title: 'Contáctenos', desc: 'Agradecemos sus valiosos comentarios y sugerencias. Si tiene alguna pregunta, consultas comerciales o necesita soporte técnico, no dude en contactarnos a través del siguiente correo electrónico.' }
+  contact: {
+    title: 'Contacto',
+    desc: 'Para informar de un error, indica el dispositivo, el navegador y los pasos para reproducirlo.',
+  },
 }

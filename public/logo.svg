@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <path d="M 22 58 C 45 90, 65 15, 95 35" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
-  <rect x="42" y="65" width="12" height="12" rx="2" fill="#f97316" stroke="#1e293b" stroke-width="3" />
-  <circle cx="22" cy="58" r="6" fill="#818cf8" stroke="#1e293b" stroke-width="3" />
-  <circle cx="95" cy="35" r="6" fill="#818cf8" stroke="#1e293b" stroke-width="3" />
-  <g transform="translate(68, 48) scale(2.4) rotate(-8)">
-    <path d="M 0,0 L 0,14 L 3.5,10.5 L 6.5,17 L 9,15.5 L 6,9 L 10.5,9 Z" fill="#2dd4bf" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760">
+  <path id="tail" fill="#103936" d="M555 396C452 460 343 551 103 689C326 640 489 543 555 396Z"/>
+  <path id="plume" fill="#20b9ae" d="M541 406C416 501 332 614 275 702C418 644 509 516 541 406Z"/>
+  <path id="far-wing" fill="#179781" d="M616 357C612 213 475 140 466 45C599 123 681 211 616 357Z"/>
+  <path id="back" fill="#105649" d="M145 406C368 356 474 243 621 293L586 390C451 347 315 467 145 406Z"/>
+  <path id="breast" fill="#0e3736" d="M775 239C689 272 693 478 356 548C464 488 483 398 552 332C629 258 694 177 775 239Z"/>
+  <path id="bib" fill="#36cec1" d="M753 244C669 313 656 459 450 515C570 452 561 344 676 266Z"/>
+  <path id="crown" fill="#11a58c" d="M544 353C612 296 652 112 771 220L815 220L763 238C679 224 631 330 544 353Z"/>
+  <path id="bill" fill="#0e3736" d="M689 249Q707 211 752 218L921 186L758 239Q708 229 674 279Z"/>
+  <path id="eye" fill="#ffffff" d="M719 226a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z"/>
+  <path id="lower-wing" fill="#147664" d="M577 383C370 318 257 458 76 263C273 310 467 173 577 383Z"/>
+  <path id="middle-wing" fill="#5fcc69" d="M582 376C448 312 222 430 82 159C270 254 467 145 582 376Z"/>
+  <path id="upper-wing" fill="#c1ee43" d="M585 376C409 279 274 310 172 69C362 192 529 57 585 376Z"/>
 </svg>

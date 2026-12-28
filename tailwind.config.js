@@ -148,7 +148,7 @@ export default {
       fontFamily: {
         sans: [
           "-apple-system", "BlinkMacSystemFont", "SF Pro Display", "Inter",
-          "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"
+          "Segoe UI", "Helvetica Neue", "Arial", "PingFang SC", "Microsoft YaHei", "sans-serif"
         ],
         mono: [
           "SF Mono", "JetBrains Mono", "Fira Code", "Consolas", "monospace"

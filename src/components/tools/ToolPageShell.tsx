@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDictionary, localizePath, SITE_URL, type Locale } from "@/lib/i18n";
+import { LOCALES, getDictionary, localizePath, SITE_URL, type Locale } from "@/lib/i18n";
 import { getToolBySlug, TOOL_CATALOG, type ToolCatalogEntry } from "@/config/toolCatalog";
 import {
   JsonLd,
@@ -11,13 +11,7 @@ import {
 import { SvgEditorClient } from "@/components/editor/SvgEditorClient";
 import { getUiStrings } from "@/lib/uiStrings";
 
-export function ToolPageShell({
-  lang,
-  slug,
-}: {
-  lang: Locale;
-  slug: string;
-}) {
+export function ToolPageShell({ lang, slug }: { lang: Locale; slug: string }) {
   const entry = getToolBySlug(slug) || TOOL_CATALOG[0];
   const copy = entry.copy[lang] || entry.copy.en;
   const dict = getDictionary(lang);
@@ -29,13 +23,11 @@ export function ToolPageShell({
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolCatalogEntry => Boolean(t));
 
-  // Pass only the needed translation slice to the client editor (PictKit pattern)
-  const editorResources = {
-    common: dict.common,
-    pages: {
-      svgConverter: dict.pages.svgConverter,
-    },
-  };
+  // Keep only the two small translation sections used by the editor.
+  const editorResources = LOCALES.map((locale) => {
+    const { common, pages } = getDictionary(locale);
+    return { locale, strings: { common, pages: { svgConverter: pages.svgConverter } } };
+  });
 
   const breadcrumbItems = isHome
     ? [{ name: ui.home, url: `${SITE_URL}${lp("")}` }]
@@ -47,12 +39,7 @@ export function ToolPageShell({
   return (
     <div className="relative w-full flex-1 flex flex-col min-h-0 bg-bg-base">
       {/* Structured Data (JSON-LD) */}
-      {isHome && (
-        <JsonLd
-          id="json-ld-website"
-          data={buildWebSiteJsonLd(lang, copy.title, copy.description)}
-        />
-      )}
+      {isHome && <JsonLd id="json-ld-website" data={buildWebSiteJsonLd(lang, copy.title, copy.description)} />}
       <JsonLd
         id="json-ld-webapp"
         data={buildWebApplicationJsonLd({
@@ -64,12 +51,10 @@ export function ToolPageShell({
         })}
       />
       <JsonLd id="json-ld-breadcrumb" data={buildBreadcrumbJsonLd(breadcrumbItems)} />
-      {copy.faqs.length > 0 && (
-        <JsonLd id="json-ld-faq" data={buildFaqJsonLd(copy.faqs)} />
-      )}
+      {copy.faqs.length > 0 && <JsonLd id="json-ld-faq" data={buildFaqJsonLd(copy.faqs)} />}
 
       {/* Lightweight semantic SSR SEO outline (exact PictKit ToolPageShell pattern) */}
-      <article className="sr-only">
+      <article className="sr-only" lang={lang}>
         <nav aria-label="Breadcrumb">
           <Link href={lp("")} prefetch={false}>
             {ui.home}
@@ -124,12 +109,8 @@ export function ToolPageShell({
         )}
       </article>
 
-      {/* Full Original Apple-Style Interactive SVGDO Editor */}
-      <SvgEditorClient
-        lang={lang}
-        resources={editorResources}
-        presetMode={entry.presetMode}
-      />
+      {/* Interactive workspace */}
+      <SvgEditorClient resources={editorResources} presetMode={entry.presetMode} />
     </div>
   );
 }
