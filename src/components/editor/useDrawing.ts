@@ -108,6 +108,20 @@ export function useDrawing(preset: string) {
     if (preset === 'optimize' && media.matches) setPanel('optimize')
     return () => media.removeEventListener('change', change)
   }, [preset])
+  const loadRef = useRef(load)
+  loadRef.current = load
+  useEffect(() => {
+    const consume = (detail?: { code: string; name: string }) => {
+      if (!detail?.code) return
+      delete (window as Window & { __svgdoPendingFile?: { code: string; name: string } }).__svgdoPendingFile
+      loadRef.current(detail.code, detail.name || 'image.svg')
+    }
+    const pendingFile = (window as Window & { __svgdoPendingFile?: { code: string; name: string } }).__svgdoPendingFile
+    if (pendingFile) consume(pendingFile)
+    const onOpen = (event: Event) => consume((event as CustomEvent<{ code: string; name: string }>).detail)
+    window.addEventListener('svgdo:open-file', onOpen)
+    return () => window.removeEventListener('svgdo:open-file', onOpen)
+  }, [])
   useEffect(() => {
     if (!dirty) return
     const warn = (event: BeforeUnloadEvent) => {

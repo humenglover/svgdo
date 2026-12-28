@@ -180,8 +180,17 @@ html.dark {
   --hover: #e8eee2;
   --shade: #10220b12;
   --lift: 0 2px 5px #17291206, 0 6px 18px var(--shade);
+  --safe-top: 0px;
+  --safe-bottom: 0px;
   --safe: env(safe-area-inset-bottom, 0px);
   color-scheme: light;
+}
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui) {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe: env(safe-area-inset-bottom, 0px);
+  }
 }
 html.dark {
   --ink: #eef2e9;
@@ -249,10 +258,54 @@ button:disabled {
   display: flex;
   flex-direction: column;
 }
+/* Lock the document viewport completely in Studio mode so mobile browsers & PWAs never globally scroll or rubber-band */
+html.studio-lock,
+html.studio-lock body,
+html:has(.studio-site),
+html:has(.studio-site) body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--app-h, 100dvh);
+  max-height: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none;
+}
 .site.studio-site {
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: var(--app-h, 100dvh);
   min-height: 0;
+  max-height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+}
+.studio-site .topbar,
+.studio-site .mobile-tools,
+.studio-site .mobile-dock,
+.studio-site .consent,
+.studio-site .veil {
+  touch-action: none;
+}
+.studio-site .sheet-body,
+.studio-site .sidebar > :not(footer):not(.tabs),
+.studio-site .code-panel,
+.studio-site .code-panel *,
+.studio-site .site-links {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.site-links .pwa-install-btn {
+  width: 100%;
+  justify-content: flex-start;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 10px;
+  color: var(--accent-text);
+  font-weight: 600;
 }
 .studio,
 .site-links,
@@ -350,8 +403,8 @@ button:disabled {
   border-bottom: 1px solid var(--line);
   flex: none;
   justify-content: space-between;
-  padding: env(safe-area-inset-top) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
-  min-height: calc(68px + env(safe-area-inset-top));
+  padding: var(--safe-top) max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+  min-height: calc(68px + var(--safe-top));
   position: relative;
   z-index: 5;
 }
@@ -1482,7 +1535,7 @@ input[type='range'] {
   .topbar,
   .masthead {
     padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
-    min-height: calc(56px + env(safe-area-inset-top));
+    min-height: calc(56px + var(--safe-top));
   }
   .topbar {
     border: 0;

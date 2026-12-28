@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Check, ChevronDown, ChevronRight, Globe2, Menu, Moon, ShieldCheck, Sun, X } from 'lucide-react'
 import { NavigationProgress } from './NavigationProgress'
 import { SvgdoLogo } from '../SvgdoLogo'
+import { PwaProvider, PwaInstallButton } from '../pwa/PwaSupport'
 import { useTheme } from '@/contexts/ThemeContext'
 import { LOCALES, LOCALE_CONFIG, localizePath, type Locale } from '@/lib/i18n'
 
@@ -103,6 +104,7 @@ export function SiteLinks({ onNavigate }: { onNavigate?: () => void }) {
           </a>
         )
       })}
+      <PwaInstallButton lang={lang} onDone={onNavigate} />
       <div>
         <LanguageSwitch />
         <ThemeSwitch />
@@ -132,6 +134,34 @@ export function SiteShell({ lang: initial, locales, children }: SiteShellProps) 
       setCookie(!localStorage.getItem('svgdo_cookie_consent'))
     } catch {}
   }, [])
+  useEffect(() => {
+    document.documentElement.classList.toggle('studio-lock', studio)
+    if (!studio) return
+    const resetScroll = () => {
+      if (window.scrollX !== 0 || window.scrollY !== 0) window.scrollTo(0, 0)
+    }
+    resetScroll()
+    const vv = window.visualViewport
+    const syncViewport = () => {
+      if (vv) {
+        document.documentElement.style.setProperty('--app-h', `${Math.round(vv.height)}px`)
+      }
+      resetScroll()
+    }
+    syncViewport()
+    vv?.addEventListener('resize', syncViewport)
+    vv?.addEventListener('scroll', resetScroll)
+    window.addEventListener('scroll', resetScroll, { passive: true })
+    window.addEventListener('focusout', resetScroll)
+    return () => {
+      document.documentElement.classList.remove('studio-lock')
+      document.documentElement.style.removeProperty('--app-h')
+      vv?.removeEventListener('resize', syncViewport)
+      vv?.removeEventListener('scroll', resetScroll)
+      window.removeEventListener('scroll', resetScroll)
+      window.removeEventListener('focusout', resetScroll)
+    }
+  }, [studio])
   useEffect(() => setMenu(false), [path])
   function accept() {
     setCookie(false)
@@ -140,8 +170,9 @@ export function SiteShell({ lang: initial, locales, children }: SiteShellProps) 
     } catch {}
   }
   return (
-    <Site.Provider value={{ lang, tools, labels, studio }}>
-      <div className={studio ? 'site studio-site' : 'site reading'}>
+    <PwaProvider>
+      <Site.Provider value={{ lang, tools, labels, studio }}>
+        <div className={studio ? 'site studio-site' : 'site reading'}>
         <NavigationProgress />
         {!studio && (
           <header className="masthead">
@@ -192,6 +223,7 @@ export function SiteShell({ lang: initial, locales, children }: SiteShellProps) 
           </aside>
         )}
       </div>
-    </Site.Provider>
+      </Site.Provider>
+    </PwaProvider>
   )
 }

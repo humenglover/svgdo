@@ -34,9 +34,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const color = theme === "dark" ? "#1d251f" : "#ffffff"
-    document.querySelectorAll('meta[name="theme-color"]').forEach(tag => tag.setAttribute("content",color))
-  }, [theme])
+    const color = theme === "dark" ? "#111410" : "#fafbf6";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.setAttribute("content", color));
+  }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
