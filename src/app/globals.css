@@ -167,18 +167,18 @@ html.dark {
   --lime: #d1fc54;
   --pine: #123823;
   --paper: #fafbf6;
-  --ink: #182118;
+  --ink: #26372e;
   --card: #fff;
-  --line: #dfe5db;
+  --line: #e5ebe3;
   --soft: #eef2e9;
   --field: #f4f6f1;
-  --muted: #58685b;
+  --muted: #617166;
   --accent-text: #48671e;
   --danger: #b93328;
   --dots: #cdd7c7;
   --stage: #f3f6ef;
   --hover: #e8eee2;
-  --shade: #10220b12;
+  --shade: #32562b0c;
   --lift: 0 2px 5px #17291206, 0 6px 18px var(--shade);
   --safe-top: 0px;
   --safe-bottom: 0px;
@@ -194,18 +194,18 @@ html.dark {
 }
 html.dark {
   --ink: #eef2e9;
-  --paper: #111410;
-  --card: #1d251f;
-  --line: #344036;
-  --soft: #273129;
-  --field: #263029;
-  --muted: #b2bfaf;
+  --paper: #222c28;
+  --card: #2b3731;
+  --line: #405046;
+  --soft: #35443c;
+  --field: #323f39;
+  --muted: #c0cec2;
   --accent-text: var(--lime);
   --danger: #ff9b91;
-  --dots: #364638;
-  --stage: #141b15;
-  --hover: #344237;
-  --shade: #0003;
+  --dots: #43544a;
+  --stage: #26332d;
+  --hover: #414e46;
+  --shade: #0002;
   color-scheme: dark;
 }
 html,
@@ -424,7 +424,7 @@ html:has(.studio-site) body {
 }
 .brand b {
   font-family: Arial, sans-serif;
-  font-weight: 900;
+  font-weight: 700;
 }
 .brand-trigger {
   gap: 7px;
@@ -1981,27 +1981,30 @@ input[type='range'] {
   .inspecting .veil {
     position: static;
     flex: none;
-    background: var(--card);
+    background: var(--stage);
     animation: none;
-    border-top: 1px solid var(--line);
+    border-top: 0;
+    padding: 0;
   }
   .inspecting .sheet {
-    box-shadow: none;
+    box-shadow: 0 -6px 24px rgba(16, 34, 11, 0.07);
+    border-top: 1px solid var(--line);
     height: min(46dvh, 410px);
-    border-radius: 0;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
     animation: enter 0.18s ease-out;
   }
   .inspecting .sheet header {
-    padding-top: 8px;
-    padding-bottom: 0;
-    font-size: 16px;
+    padding: 14px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+    font-size: 15.5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
   }
   .inspecting .sheet header:before {
-    top: 6px;
+    top: 7px;
   }
   .inspecting .sheet .section {
     gap: 10px;
-    padding-block: 12px;
+    padding: 12px max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
   }
   .inspecting .sheet-text {
     height: auto;
@@ -2427,7 +2430,7 @@ input[type='range'] {
   justify-content: space-between;
   align-items: center;
   gap: 22px;
-  background: var(--pine);
+  background: linear-gradient(110deg, var(--soft),color-mix(in srgb,var(--lime) 14%,var(--card)));
   padding: 36px;
   border-radius: 15px;
 }
@@ -2437,10 +2440,10 @@ input[type='range'] {
   background: var(--paper);
 }
 .about-title h1 {
-  color: white;
+  color: var(--ink);
 }
 .about-title p {
-  color: #e2efdf;
+  color: var(--muted);
 }
 .about-intro,
 .guide-grid {
@@ -2504,8 +2507,9 @@ input[type='range'] {
   max-width: 100%;
 }
 .reading .prose pre {
-  background: #14271d;
-  color: #eff6ec;
+  background:var(--field);
+ color:var(--ink);
+ border:1px solid var(--line);
 }
 .reading .prose table {
   display: block;
