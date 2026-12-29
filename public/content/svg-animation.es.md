@@ -1,35 +1,27 @@
----
+# Problemas comunes al animar SVG con CSS y cómo resolverlos
 
-# Sangre, sudor y lágrimas de las animaciones SVG: Desde principiante hasta casi destrozar mi teclado
+Si alguna vez intentaste animar un icono de carga dentro de un SVG y terminó girando alrededor de la esquina superior izquierda de la pantalla en lugar de hacerlo sobre su propio centro, ya conoces el problema más habitual al pasar de HTML a SVG.
 
-Sinceramente, mientras escribo este artículo, literalmente estoy en medio de la reparación de otro error de animación SVG en una base de código heredada. Estoy mirando la pantalla donde un círculo de carga, que se suponía que debía girar silenciosamente en su lugar, está orbitando la esquina superior izquierda del navegador en algún extraño movimiento centrífugo, volando completamente fuera de la pantalla.
+![Situación habitual al depurar transformaciones CSS en SVG](/content/images/this-is-fine-css.gif)
+*(Depurar transformaciones en nodos SVG suele empezar cuando un elemento se comporta distinto que en HTML).*
 
-Mi estado de ánimo exacto en este momento está perfectamente capturado por el GIF a continuación.
+Con HTML estándar, aplicar `@keyframes` y `transform: rotate(360deg)` a un `div` o un `span` funciona sin sorpresas. En cambio, cuando animas nodos internos de un SVG, como un `<path>` o un `<circle>` de forma independiente, entran en juego reglas de coordenadas distintas.
 
-![Mi estado de ánimo viendo mi icono SVG volar fuera de la pantalla](/content/images/this-is-fine-css.gif)
-*(Esta es literalmente la vida diaria de un ingeniero frontend. El mundo está ardiendo y yo sigo ajustando el CSS).*
+Aquí tienes los problemas más frecuentes al trabajar con animaciones SVG y las soluciones concretas para resolverlos en CSS sin depender de librerías innecesarias.
 
-No sé cuántos de ustedes son como yo, pero cuando comencé a aprender frontend, pensé que las animaciones CSS eran solo aplicar unos pocos `@keyframes`. ¿Quién no sabe cómo escribir `transform: rotate(360deg)`? Animar un simple `div` o `span` de HTML es algo que puedes hacer con los ojos cerrados. ¡Pero! En el momento en que tocas los nodos dentro de un SVG, como tratar de hacer que un `<path>` o `<circle>` específico se anime de forma independiente, comienza la pesadilla absoluta.
+## Por qué usar CSS puro en lugar de JavaScript para animar SVG
 
-Hoy, me he hartado por completo de la frustración de tener que explorar StackOverflow durante medio día solo por una simple animación. Decidí sacar manualmente cada una de las trampas que he encontrado con las animaciones SVG a lo largo de los años. Sin rodeos, sin estructuras rígidas de "en primer lugar, en segundo lugar, por último". Solo hablemos del dolor.
+Manipular el DOM con JavaScript en cada fotograma para animar un SVG sobrecarga el hilo principal y complica el mantenimiento del código. En pantallas actuales que llegan a tasas de refresco de 120Hz, conviene apoyarse en la aceleración por hardware de la GPU para mantener la fluidez.
 
+Para la mayoría de las animaciones de interfaz (rotaciones, desplazamientos, cambios de opacidad o trazados sencillos), controlar los SVG en línea con CSS puro resulta más ligero, legible y predecible.
 
-## Por Qué CSS Puro Supera a JavaScript en Animaciones SVG
+## Cómo corregir el origen de rotación en nodos SVG
 
-Si todavía estás usando JavaScript para manipular agresivamente el DOM y crear animaciones SVG, te insto a que te detengas de inmediato. Esa basura no solo asfixiará tu hilo principal hasta la muerte, sino que el código que escribas será largo y apestoso. ¿En qué año estamos? Incluso las pantallas de los teléfonos tienen una frecuencia de actualización de 120Hz. Necesitamos aceleración de hardware de la GPU; necesitamos la máxima fluidez. Por lo tanto, impulsar los SVG en línea con CSS puro es absolutamente la única solución seria y sin retrasos en este momento.
+El fallo clásico ocurre al rotar un elemento interno de un SVG: en lugar de girar sobre sí mismo, describe una órbita amplia alrededor de una esquina.
 
+En HTML, la propiedad `transform-origin` toma por defecto el centro del propio elemento (`50% 50%`). En SVG, la mayoría de los navegadores (con Safari especialmente estricto en este punto) fijan por defecto el origen de transformación en la esquina superior izquierda `(0, 0)` de todo el lienzo SVG. Por eso el gráfico gira tomando como pivote el origen global y no su propio centro.
 
-## Cómo Corregir el Origen de Rotación en Nodos SVG
-
-Pero, tal como me quejaba antes, en el momento en que agregas una animación de rotación a un nodo SVG, volará fuera de control el 100% de las veces. ¿Por qué?
-
-Porque en el mundo HTML normal en el que solemos escribir, el `transform-origin` (el punto central alrededor del cual se deforma o gira) de un elemento predetermina su centro exacto, es decir, `50% 50%`.
-¡Pero el mundo SVG tiene un sistema de coordenadas increíblemente extraño! En la mayoría de los navegadores (especialmente Safari, te lo digo a ti), el origen de transformación de los nodos SVG internos predetermina estar anclado en la esquina superior izquierda `(0, 0)` del enorme lienzo SVG.
-
-¿Qué tan estúpido es esto? ¡Es como si quisieras dar una vuelta en tu lugar, pero el sistema te obliga a dar una vuelta por la plaza del ayuntamiento a tres millas de distancia!
-
-Una vez me quedé despierto hasta las 3 AM la noche antes del lanzamiento de un proyecto investigando este problema. Al final, descubrí que el salvavidas era en realidad una propiedad CSS ridículamente oscura de la que incluso muchos veteranos no habían oído hablar.
-Todo lo que necesitas hacer es agregar estas dos líneas de código bajo el nombre de la clase del nodo SVG que necesita rotar:
+Para que el navegador calcule el centro respecto a la figura concreta, hay que añadir `transform-box: fill-box;` junto a `transform-origin`:
 
 ```css
 .spin-gear {
@@ -40,24 +32,19 @@ Todo lo que necesitas hacer es agregar estas dos líneas de código bajo el nomb
 }
 ```
 
-Después de agregar `transform-box: fill-box;`, el navegador finalmente deja de ser estúpido. Entiende: "Oh, el jefe quiere que use el Bounding Box (Cuadro Delimitador) real de este gráfico en sí como línea de base para calcular el punto central, no ese maldito lienzo enorme".
-Esta sola línea de código ha salvado quién sabe cuánto cabello de los programadores frontend que estaba a punto de caerse.
+Con `transform-box: fill-box;`, el navegador usa el cuadro delimitador (Bounding Box) del propio nodo como referencia para aplicar el centro de transformación, ignorando las dimensiones totales del lienzo. Estas dos propiedades juntas evitan el desplazamiento lateral al rotar o escalar cualquier forma interna.
 
+## Animación de dibujo de línea con `stroke-dasharray`
 
-## Animación de Dibujo de Línea con `stroke-dasharray`
+Otro efecto muy útil para iconos, gráficos de estado o transiciones de carga es el dibujo progresivo de una línea. Aunque a primera vista pueda parecer trabajo para Canvas o WebGL, en SVG se resuelve únicamente con CSS usando las propiedades de línea discontinua del trazo.
 
-Además de la rotación, otro truco llamativo que puedes usar para presumir en las entrevistas es la "Animación de Dibujo de Líneas" (Line Drawing Animation).
-Definitivamente lo has visto en el sitio web oficial de Apple o en esos sitios web minimalistas extremadamente pretenciosos. A medida que desplazas el mouse, una curva en la pantalla se dibuja lentamente como si un bolígrafo invisible la estuviera trazando.
+La lógica sigue tres pasos sencillos. Imagina un trazo de 1000 píxeles de longitud:
 
-Mucha gente piensa que esto debe estar escrito usando una increíble biblioteca Canvas o WebGL. Pero en realidad, puedes obtener esta animación en SVG usando puramente CSS de forma gratuita.
-El mecanismo subyacente es tan astuto que es indignante. Utiliza la propiedad de línea discontinua de SVG.
+1. Con `stroke-dasharray: 1000;` conviertes el borde en un patrón discontinuo donde el segmento visible mide 1000 píxeles y el hueco siguiente también mide 1000 píxeles.
+2. Con `stroke-dashoffset: 1000;` desplazas ese patrón 1000 píxeles hacia atrás, de modo que en la zona visible solo queda el hueco y la línea deja de verse.
+3. Mediante una animación CSS, reduces `stroke-dashoffset` desde 1000 hasta 0 para que el segmento sólido vuelva a ocupar su lugar de forma progresiva.
 
-Imagina que tienes una línea que tiene 1000 píxeles de largo.
-Primer paso, usas `stroke-dasharray: 1000;` para convertir esta línea en una línea discontinua masiva donde "la parte sólida tiene 1000 píxeles de largo, y el espacio vacío también tiene 1000 píxeles de largo".
-Segundo paso, usas agresivamente `stroke-dashoffset: 1000;` para desplazar esta línea discontinua 1000 píxeles a la izquierda. Al hacer esto, lo que cae en la ventana gráfica de tu pantalla es exactamente ese "espacio vacío" de 1000 píxeles. La línea, mágicamente, desaparece.
-Tercer paso, escribe una animación CSS extremadamente simple para hacer una transición lenta de este desplazamiento de 1000 de vuelta a 0.
-
-El código se ve así; es tan simple que es difícil de creer:
+El resultado se implementa con muy pocas líneas:
 
 ```css
 .magic-line {
@@ -72,27 +59,23 @@ El código se ve así; es tan simple que es difícil de creer:
   }
 }
 ```
-La parte sólida que originalmente se escondía fuera de la ventana gráfica es arrastrada lentamente hacia atrás, viéndose visualmente exactamente como si estuviera siendo dibujada en ese mismo momento. Si dominas este truco, puedes encargarte por ti solo de todas las fantásticas animaciones de carga de tu empresa a partir de ahora.
 
+A medida que avanza el `@keyframes`, el trazo visible entra en el área del gráfico y produce el efecto de una línea dibujándose en tiempo real.
 
-## Limpia la Estructura del SVG Antes de Animarlo
+## Limpia la estructura del SVG antes de animarlo
 
-Pero, por otro lado, escribir código es solo escribir código. Si el SVG que recibes es basura en primer lugar, con un sistema de coordenadas desordenado y siete u ocho capas de etiquetas `<g>` sin sentido anidadas en su interior, entonces no importa cuán increíble sea tu CSS, es inútil. La animación definitivamente tartamudeará y se retrasará.
+Un CSS bien escrito no compensa un SVG mal estructurado. Cuando el archivo exportado desde una herramienta de diseño arrastra coordenadas desordenadas y siete u ocho capas de etiquetas `<g>` innecesarias anidadas, el navegador tiene más trabajo en cada fotograma y la animación puede sufrir tirones.
 
-Por lo tanto, antes de lanzar SVGs en tu proyecto para escribir animaciones, ¡absolutamente debes lavar el código primero!
+Antes de animar un recurso en producción, conviene limpiar el código y revisar su jerarquía. Puedes hacerlo directamente en el navegador con SVGDO, que procesa los archivos en local sin subirlos a terceros ni introducir latencia de red:
 
-Deja de usar esos sitios de compresión en línea de basura llenos de anuncios. Simplemente puedes abrir nuestro propio Editor SVG y echar un vistazo. Construimos un flujo de trabajo completamente localizado. Mira el GIF animado a continuación, lo grabé específicamente para ti, puramente renderizado localmente sin efectos visuales falsos:
+![Limpieza y edición de SVGs en local con SVGDO](/content/images/icon-workflow-demo.webp)
+*(Flujo de trabajo en local: editas a la izquierda y obtienes el código limpio al instante a la derecha).*
 
-![Procesa tus SVGs basura directamente en el editor](/content/images/icon-workflow-demo.webp)
-*(Es así de suave. Opera a la izquierda, obtén instantáneamente código puro a la derecha, sin tener que soportar ninguna latencia de red).*
-
-Lanza esos SVGs con todo tipo de coordenadas sucias y desordenadas que los diseñadores te arrojaron. Bajo la Vista Dividida (Split View), elimina directamente esos metadatos inútiles y limpia el viewBox. Solo cuando la estructura subyacente está limpia, las animaciones interactivas que escribes con CSS pueden lograr realmente una fluidez de 60 FPS.
-
-Muy bien, basta de quejas, acabo de recibir un nuevo requisito. El gerente de producto dice que el icono del corazón no solo debe rebotar al hacer clic, sino que también debe explotar con un anillo de partículas. Tengo que ir a pelear con el sistema de coordenadas SVG de nuevo. Recuerda ese encantamiento: `transform-box: fill-box;`. ¡Que todos salgan temprano del trabajo y nunca encuentren errores!
+Usando la vista dividida de SVGDO puedes eliminar metadatos superfluos, simplificar grupos redundantes y ajustar el `viewBox` antes de pasar el archivo a tu hoja de estilos. Con un marcado limpio y `transform-box: fill-box;` bien configurado, las animaciones CSS mantienen los 60 FPS de forma mucho más estable.
 
 ---
 
-### Lecturas Relacionadas
+### Lecturas relacionadas
 
-- Profundiza en técnicas avanzadas: [Guía Avanzada de Animación SVG: Trazo y Morphing](/resources/svg-advanced-animation).
-- Mantén 60 FPS constantes limpiando nodos antes de animar: [Guía de Optimización SVG](/resources/svg-optimization).
+- Técnicas avanzadas de trazado y transformación: [Guía avanzada de animación SVG: trazo y morphing](/resources/svg-advanced-animation).
+- Limpieza de nodos para mantener 60 FPS constantes: [Guía de optimización SVG](/resources/svg-optimization).

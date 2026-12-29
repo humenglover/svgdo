@@ -1,24 +1,24 @@
-# Stop Leaking Your Vector Nodes to Shady Servers: The Architectural Superiority of Real-Time AST Parsing and Pure Frontend Rendering
+# Running an SVG Editor Entirely in the Browser: AST Parsing, Local Rendering, and Zero Servers
 
-A few months ago, a colleague showed me their workflow for editing SVG icons. Every time they needed to change a stroke color, they'd upload the file to an online editor, wait for the server to process it, make the change, and then download the result. For a single goddamn `stroke="#ff0000"`. I stared at the screen in silence for a few seconds. Then I started writing SVGDO.
+A few months ago, a colleague walked me through how they edited SVG icons. Every time they needed to change a stroke color, they uploaded the file to an online editor, waited for the server to process it, tweaked the color, and downloaded the result back. All that round-tripping for a single `stroke="#ff0000"`. Watching that workflow is what pushed me to start building SVGDO.
 
-I'm not going to pretend this began as some noble mission to save digital privacy. It started because watching that workflow caused me physical pain. But as I built out the parsing engine, I realized the problem ran far deeper than I'd initially thought.
+I won't claim this began as a grand privacy crusade. It started because uploading a tiny XML file just to change one attribute felt needlessly slow. Once I dug into building a browser-based parser, though, the architectural advantages turned out to be much bigger than I expected.
 
 ---
 
-## Part 1: The Brutal Reality (The Problem)
+## Part 1: What Actually Happens When You Upload an SVG
 
-In today's web development ecosystem, we've normalized something absolutely deranged. We take data that's already sitting in the browser's RAM, serialize it to text, wrap it in HTTP headers, send it across half a dozen network layers to a server hundreds or thousands of miles away, just to modify a single XML attribute and ship the result back the same way.
+On the web, we have grown weirdly comfortable with moving local data across the network for trivial edits. A file already sits in browser RAM, yet we serialize it to text, wrap it in HTTP headers, send it through half a dozen network hops to a distant datacenter, modify one XML attribute, and ship the whole thing back.
 
-Let's do the math on what actually happens when you use a typical "online SVG editor":
+Here is the actual pipeline for a typical online SVG editor:
 
-**Step 1: Serialization and packaging.** Your browser takes the SVG content — already a string in memory — and wraps it in `multipart/form-data`. This isn't free: the browser has to construct the MIME boundary, encode the content, and compute `Content-Length`. For a 4KB SVG, this overhead can add another 2-3KB to the payload.
+**Step 1: Serialization and packaging.** The browser takes the SVG content (already a string in memory) and wraps it in `multipart/form-data`. That means generating a MIME boundary, encoding the payload, and calculating `Content-Length`. For a 4KB SVG, that overhead alone can add another 2-3KB.
 
-**Step 2: The network journey.** The packet leaves your machine, traverses your local router, hits your ISP's modem, crosses several backbone hops, and finally reaches the datacenter. Even under optimal conditions with fiber, we're talking 20-80ms of network latency alone. If the server is in another region or continent, add another 100-300ms.
+**Step 2: The network journey.** The packet leaves your machine, passes through your local router and ISP modem, crosses several backbone hops, and lands at a datacenter. Even on a good fiber connection, network latency takes 20-80ms. If the server sits in another region or continent, add another 100-300ms.
 
-**Step 3: The infrastructure chain.** Your request hits a load balancer (NGINX, HAProxy, or AWS ALB), which forwards it to an application server. If there's a queue, you wait. Then the server has to read the incoming HTTP stream, parse the `multipart/form-data`, extract the file, and only then start working with the SVG. When it's done, serialize the response again.
+**Step 3: The infrastructure chain.** A load balancer (NGINX, HAProxy, or AWS ALB) receives the request and forwards it to an application server. If there is a queue, you wait. The server then reads the HTTP stream, parses `multipart/form-data`, extracts the file, edits the SVG, and serializes the response all over again.
 
-**Step 4: The security risk nobody talks about.** A misconfigured XML parser is a doorway for XXE (XML External Entity) attacks. I've seen "professional" tools with `resolveEntities: true` enabled in their parsers. This allows an attacker to embed something like:
+**Step 4: The security risk.** A misconfigured XML parser opens the door to XXE (XML External Entity) attacks. Some production tools still run parsers with `resolveEntities: true` enabled, which lets an attacker embed something like:
 
 ```xml
 <!DOCTYPE foo [
@@ -27,53 +27,53 @@ Let's do the math on what actually happens when you use a typical "online SVG ed
 <svg>&xxe;</svg>
 ```
 
-If the server's parser resolves this entity, the contents of `/etc/passwd` leak into the response. And this isn't theoretical: between 2018 and 2023, over 200 CVEs were reported related to insecure XML processing in image manipulation services. Every online tool you upload your SVGs to is a potential attack vector.
+If the server resolves that entity, the contents of `/etc/passwd` leak right into the response. This is far from theoretical: between 2018 and 2023, over 200 CVEs were reported for insecure XML processing in image manipulation services. Every remote tool you upload SVGs to expands your attack surface.
 
-But even ignoring security, there's something more fundamental: **you're wasting compute capacity you already have.** The modern browser is an incredibly powerful virtual machine. Chrome's V8 engine compiles JavaScript to native machine code. The GPU is sitting right there, waiting for rendering work. We have access to multiple CPU cores via Web Workers. We have IndexedDB for local persistence. We have the FileReader API to read files directly from the filesystem.
+Security aside, there is a more basic waste here: you are ignoring the compute sitting right in front of you. Modern browsers are fast. Chrome's V8 engine compiles JavaScript to native machine code, the GPU is ready for hardware-accelerated rendering, Web Workers give you multiple CPU cores, IndexedDB handles local persistence, and the FileReader API reads files straight from disk.
 
-And what do we do with all that power? Send strings to strangers' servers so they can run `element.setAttribute('fill', '#ff0000')`. It's like owning a Ferrari and calling an Uber to go to the corner store.
+Sending strings to someone else's server so it can run `element.setAttribute('fill', '#ff0000')` is like owning a Ferrari and calling a cab to drive to the corner store.
 
-![Disgust](/content/images/this-is-fine-css.gif)
-*I don't know whether to laugh or cry when I see "cloud-native" architectures deploying a 3-node Kubernetes cluster with a load balancer, Redis, and a message queue... just to change icon colors. We've turned simplicity into architectural delirium.*
+![Developer watching a needlessly complex cloud setup](/content/images/this-is-fine-css.gif)
+*Deploying a three-node Kubernetes cluster with a load balancer, Redis, and a message queue just to change icon colors adds complexity where none is needed.*
 
 ---
 
-## Part 2: The Pure Frontend Philosophy
+## Part 2: Why Processing Belongs in the Browser
 
-SVGDO was born from a very simple, almost naive premise: **if the data is already in the browser, all processing should happen in the browser.** Full stop. No exceptions. No "it depends on the use case." No.
+SVGDO starts from a straightforward rule: if the data is already in the browser, all processing should stay in the browser.
 
-This philosophy — which I call "Zero-Server Architecture" or "Physical Privacy Architecture" — rests on three pillars:
+This zero-server design rests on three practical pillars:
 
-### Pillar 1: Physical Isolation as a Privacy Guarantee
+### Pillar 1: Local Isolation as a Privacy Guarantee
 
-When 100% of processing happens inside the browser sandbox, privacy isn't a promise in the terms of service — it's a law of physics. Your designs, your corporate icons, the mockups for the product that hasn't launched yet — none of it ever leaves your machine's RAM. You can open DevTools, go to the Network tab, and verify it yourself: not a single outbound request. You can unplug your ethernet cable and SVGDO keeps working exactly the same.
+When 100% of processing stays inside the browser sandbox, privacy stops being a line in the terms of service and becomes a constraint of the system itself. Your designs, internal icons, and unreleased product mockups never leave local RAM. Open DevTools, switch to the Network tab, and check: there are zero outbound requests. Unplug your ethernet cable and SVGDO still works the same way.
 
-This isn't "privacy by policy." It's "privacy by physical impossibility." We couldn't leak your data even if we wanted to, because our code simply has no networking code to send anything.
+We could not leak your files if we tried, because the application has no backend endpoint or networking code to send them anywhere.
 
-### Pillar 2: The GPU Is Yours — Use It
+### Pillar 2: Rendering Directly on the Local GPU
 
-Every modern browser has access to hardware acceleration via the GPU. When you modify a style attribute on an SVG element in the DOM, the browser's rendering engine — Skia in Chrome, WebRender in Firefox, Core Animation in Safari — recalculates only the affected pixels and sends them to VRAM. This process happens in under 16 milliseconds, which is the per-frame budget for maintaining 60FPS.
+Every modern browser ships with GPU acceleration. When you update a style attribute on an SVG element in the DOM, the rendering engine (Skia in Chrome, WebRender in Firefox, Core Animation in Safari) repaints only the affected pixels and sends them to VRAM. That finishes within 16 milliseconds, keeping you inside the 60FPS frame budget.
 
-By contrast, the server-client alternative requires: send the request → wait → receive the bitmap → decode it → paint it to a `<canvas>` or replace the DOM. By the time the result arrives, several seconds have passed and the user's mental context has been broken.
+A server-backed editor has to send the request, wait, receive a bitmap, decode it, and paint it to a `<canvas>` or swap out the DOM. By the time the update arrives, seconds may have passed and your focus is broken.
 
-### Pillar 3: Zero Marginal Cost Computing
+### Pillar 3: Zero Marginal Compute Cost
 
-Every operation you run on someone else's server has a cost: CPU, memory, bandwidth, storage. Someone pays for that, and eventually that cost reaches the user in the form of subscriptions, usage limits, or — worse — data sales.
+Running work on a remote server costs money: CPU, memory, bandwidth, and storage. Someone pays that bill, and eventually it shows up as subscriptions, usage caps, or data monetization.
 
-In SVGDO, every operation you run has zero marginal cost for us. Literally zero. Your own CPU does the work, your own GPU renders the graphics, your own hard drive stores the results. We just give you the code, once, and then get out of your way. This is true scalability: every new user brings their own hardware.
+In SVGDO, every edit costs us nothing to run. Your CPU parses the file, your GPU renders it, and your disk saves the output. We ship the code once and get out of the way. Every new user brings their own hardware, so scaling requires no extra servers.
 
 ![SVGDO Local Rendering Preview](/content/images/articles/pictkit-local-rendering-preview.png)
-*The SVGDO preview panel. Everything you see — the SVG rendering, node highlighting, the transformation grid — is computed on your local GPU. The Network tab in DevTools is completely empty. And that's exactly how it should be.*
+*The SVGDO preview panel renders the SVG, node highlights, and transform grid on the local GPU while the DevTools Network tab stays empty.*
 
 ---
 
-## Part 3: Technical Deep Dive — How It Actually Works
+## Part 3: How the Engine Works
 
-Alright, enough philosophy. Let's get into the code. Because at the end of the day, architecture proves itself in implementation.
+Design principles only matter if the implementation holds up. Here is how SVGDO parses, edits, transforms, and exports SVG files locally.
 
-### 3.1 The Parsing Engine: From XML to AST in Under a Millisecond
+### 3.1 Parsing XML to an AST in Under a Millisecond
 
-SVGDO's entry point is the FileReader API. When the user drags an SVG file into the browser, we intercept the `drop` event and read the content directly into an `ArrayBuffer`:
+Everything starts with the FileReader API. When a user drops an SVG file into the browser, SVGDO intercepts the `drop` event and reads the bytes straight into an `ArrayBuffer`:
 
 ```javascript
 const file = event.dataTransfer.files[0];
@@ -94,11 +94,11 @@ reader.onload = (e) => {
 reader.readAsArrayBuffer(file);
 ```
 
-Notice a crucial detail: we use `readAsArrayBuffer`, not `readAsText`. This gives us full control over character decoding. Many SVGs carry encoding declarations like `<?xml version="1.0" encoding="ISO-8859-1"?>` that `readAsText` could misinterpret. By reading raw bytes, we decide how to interpret them.
+Using `readAsArrayBuffer` instead of `readAsText` matters here. It gives us explicit control over character decoding. Plenty of SVGs include headers like `<?xml version="1.0" encoding="ISO-8859-1"?>` that `readAsText` can mishandle, whereas reading raw bytes lets us decode them reliably.
 
-Now, what exactly does `parseSVGToAST` do? This function is the heart of the system. It implements a recursive descent parser that walks through the XML character by character and builds an abstract syntax tree. It doesn't use regular expressions to parse structure (the classic mistake that causes catastrophic backtracking), but rather a finite state machine.
+Next comes `parseSVGToAST`. It runs a recursive descent parser over the XML character by character and outputs an abstract syntax tree. Instead of relying on regular expressions (which risk catastrophic backtracking on malformed input), it uses a finite state machine.
 
-Here's a simplified version of the lexer core:
+Here is a simplified version of the lexer core:
 
 ```javascript
 function tokenize(xml) {
@@ -165,9 +165,9 @@ function tokenize(xml) {
 }
 ```
 
-This lexer processes a typical 5KB SVG in under 0.3ms on a modern laptop. I know because I've measured it with `performance.now()` dozens of times during development. And yes, it's a luxury to be able to run micro-benchmarks without a server getting in the way.
+On a modern laptop, this lexer processes a typical 5KB SVG in under 0.3ms (measured directly with `performance.now()`). Running micro-benchmarks with no server round-trip in the middle makes tuning this code straightforward.
 
-Once tokenized, the parser builds the AST. Each tree node represents an SVG element with typed attributes, children, and metadata like the position in the original file (so we can later map errors back to the source code).
+After tokenization, the parser builds the AST. Each node represents an SVG element with typed attributes, children, and source position metadata so errors map back to the exact spot in the original file.
 
 ```javascript
 // Simplified AST node structure
@@ -186,22 +186,22 @@ Once tokenized, the parser builds the AST. Each tree node represents an SVG elem
 }
 ```
 
-Why an AST instead of just using the browser's `DOMParser`? Good question. Three reasons:
+Why build a custom AST instead of calling the browser's built-in `DOMParser`? Three reasons:
 
-1. **Error control.** `DOMParser` is forgiving with malformed XML. If your SVG has an error, `DOMParser` silently tries to fix it, sometimes with unpredictable results. Our parser tells you exactly which line and column has the problem.
+1. **Error control.** `DOMParser` tries to repair malformed XML silently, which can produce surprising output. A custom parser reports the exact line and column where parsing failed.
 
-2. **Preserving original structure.** `DOMParser` normalizes XML: it reorders attributes, removes whitespace it considers irrelevant, expands entities. If you want to edit an SVG and keep its original formatting, this is a disaster. Our AST preserves every byte of information.
+2. **Preserving original structure.** `DOMParser` normalizes XML by reordering attributes, stripping whitespace it considers insignificant, and expanding entities. If you want to edit an SVG without scrambling its original formatting, that gets in the way. Our AST keeps every byte intact.
 
-3. **Typed attributes.** Attributes in the DOM are always strings. In our AST, `stroke-width` is a number with a unit, `fill` is a parsed color (supporting hex, rgb, hsl, and named colors), and `d` is a sequence of typed path commands. This enables semantic validation and manipulation.
+3. **Typed attributes.** DOM attributes are always strings. In the AST, `stroke-width` is a number with a unit, `fill` is a parsed color (hex, rgb, hsl, or named color), and `d` is a sequence of typed path commands. That makes semantic validation and editing much cleaner.
 
 ![SVGDO AST Code Split](/content/images/articles/pictkit-ast-code-split.png)
-*Split view: on the left, the SVG source code with real-time syntax highlighting. On the right, the visual representation of the AST our parser builds. Each color in the source code corresponds to a different node type in the tree.*
+*Split view showing the SVG source with syntax highlighting on the left and the generated AST on the right, with colors mapped to node types.*
 
-### 3.2 The Properties Panel: Surgical DOM Mutations
+### 3.2 Updating the Properties Panel with Targeted DOM Mutations
 
-When the user clicks on an SVG node, our engine figures out which AST element corresponds to that point. This involves a hit-test against each element's bounding box, accelerated with a spatial index (a simple R-tree that partitions the viewBox into quadrants).
+When you click a node on the canvas, SVGDO resolves which AST element sits under the pointer using a hit-test against element bounding boxes, backed by a lightweight R-tree spatial index that splits the viewBox into quadrants.
 
-Once the node is selected, the Appearance panel shows its editable properties. This is where SVGDO really shines:
+Once selected, the Appearance panel exposes that node's editable properties:
 
 ```javascript
 function updateNodeProperty(astNode, property, newValue) {
@@ -228,18 +228,18 @@ function updateNodeProperty(astNode, property, newValue) {
 }
 ```
 
-Notice step 3: `domElement.setAttribute(property, newValue)`. That's all the browser needs to repaint. The entire DOM isn't recreated, the page layout isn't invalidated, no global reflow is triggered. The rendering engine detects that only certain paint properties changed and schedules a localized repaint. If the change is just a color, the GPU swaps a few values in its pixel buffer and that's it.
+Step 3 is doing the heavy lifting: `domElement.setAttribute(property, newValue)`. That single call lets the browser avoid rebuilding the DOM, invalidating layout, or triggering a global reflow. It spots which paint properties changed and schedules a localized repaint. For a simple color change, the GPU updates only the affected pixels.
 
-The result is that you can drag the opacity slider from 0 to 1 and see the change in real time, without a single dropped frame. Compare that to the alternative: send the slider value to a server → wait 200ms → receive a new bitmap → decode it → display it. Two completely different experiences.
+Dragging an opacity slider from 0 to 1 runs smoothly without dropped frames. Compare that with sending the slider value to a server, waiting 200ms, receiving a new bitmap, decoding it, and swapping it onto the screen.
 
 ![SVGDO Node Property Manipulation](/content/images/articles/pictkit-node-property-manipulation.png)
-*The Appearance panel in action. Every slider change, every color pick, every toggle — all processed on the JavaScript main thread and reflected on the GPU in under 16ms. No network. No waiting. No excuses.*
+*The Appearance panel updates sliders, colors, and toggles on the main thread and paints the result on the GPU in under 16ms.*
 
-### 3.3 Affine Transformations: Real Math, Not Black Magic
+### 3.3 Handling Affine Transforms with Matrix Math
 
-One of the most illuminating moments while building SVGDO was implementing transformations. When you click "Rotate 90°," most online editors send the file to a server that runs something like ImageMagick or librsvg to recalculate all coordinates. This is like calling a surgeon to open your car door.
+Implementing transforms was one of the clearest proofs that servers aren't needed here. When you click "Rotate 90°" in many online editors, the file gets sent off to ImageMagick or librsvg just to recalculate coordinates.
 
-In reality, a 2D affine transformation is represented by a 3×3 matrix:
+A 2D affine transform is simply a 3×3 matrix:
 
 ```
 | a  c  e |
@@ -252,7 +252,7 @@ Where:
 - `b`, `c` control skew
 - `e`, `f` control X and Y translation
 
-That's what `transform="matrix(1.04, 0, 0, 1.04, 0.02, 45.20)"` means: 104% uniform scale, no skew, 0.02px X translation, 45.20px Y translation.
+So `transform="matrix(1.04, 0, 0, 1.04, 0.02, 45.20)"` means 104% uniform scale, no skew, 0.02px X translation, and 45.20px Y translation.
 
 To rotate a point (x, y) around center (cx, cy) by angle θ:
 
@@ -272,7 +272,7 @@ function rotatePoint(x, y, cx, cy, angleRad) {
 }
 ```
 
-But in SVGDO we don't rotate point by point. That would be inefficient for paths with hundreds of coordinates. Instead, we compose the new transformation into the element's matrix. If the element already had transformation `T1` and we apply rotation `R`, the new transformation is `R × T1` (3×3 matrix multiplication):
+Rather than rotating point by point (which gets slow on paths with hundreds of coordinates), SVGDO composes the new transform into the element's existing matrix. If an element already has transform `T1` and we apply rotation `R`, the combined transform is `R × T1`:
 
 ```javascript
 function composeMatrices(a, b) {
@@ -289,21 +289,21 @@ function composeMatrices(a, b) {
 }
 ```
 
-Three lines of floating-point arithmetic. The CPU resolves this in nanoseconds. On a server, you'd have to send the entire SVG, wait in the processing queue, run exactly the same multiplications (because math doesn't change just because you're in a datacenter), and ship the result back. The irony is delicious.
+The CPU finishes that floating-point math in nanoseconds. Doing it on a server means uploading the entire SVG, waiting in a queue, running the exact same multiplications, and downloading the result.
 
-**What about non-affine transformations,** like freeform warps or perspective changes? That's where most editors throw in the towel and offload to the backend. In SVGDO, we apply the transformation directly to the Bézier control points of each path and reconstruct the `d` attribute. It's a bit more CPU work, but still perfectly manageable for SVGs up to several thousand nodes.
+**What about non-affine transformations,** such as freeform warps or perspective changes? That is where many editors fall back to a backend. SVGDO applies those transforms directly to each path's Bézier control points and rebuilds the `d` attribute. It uses more CPU than a matrix multiply, but stays fast for SVGs up to several thousand nodes.
 
-### 3.4 Rasterized Export: Canvas, GPU, and the Art of Not Using a Server
+### 3.4 Exporting to PNG and WebP via Canvas
 
-The moment comes to export your masterpiece to PNG or WebP. In a traditional editor, this means:
+When it is time to export to PNG or WebP, a server-based editor typically follows five steps:
 
 1. Send the SVG to the server
-2. The server spins up Headless Chrome (200-500MB of RAM) or calls ImageMagick/librsvg
-3. Renders to a pixel buffer
-4. Encodes to PNG/WebP
-5. Streams the result back
+2. Spin up Headless Chrome (200-500MB of RAM) or invoke ImageMagick/librsvg
+3. Render to a pixel buffer
+4. Encode to PNG or WebP
+5. Stream the file back to the browser
 
-In SVGDO, the process is:
+SVGDO does it locally:
 
 ```javascript
 async function exportToPNG(svgElement, scale = 2) {
@@ -341,26 +341,24 @@ async function exportToPNG(svgElement, scale = 2) {
 }
 ```
 
-Four important things happening here:
+Four details make this work well in practice:
 
-1. **`ctx.drawImage()` uses the GPU.** When you draw an SVG into a canvas 2D context, the browser doesn't rasterize on the CPU. It uses the same hardware-accelerated pipeline it uses to render the web page. In Chrome, this goes through Skia and the GPU. The result: rasterizing a 1000×1000 SVG at 2x scale takes under 10ms.
+1. **`ctx.drawImage()` runs on the GPU.** Drawing an SVG onto a 2D canvas uses the same hardware-accelerated rendering pipeline as the rest of the page (Skia plus the GPU in Chrome). Rasterizing a 1000×1000 SVG at 2x scale finishes in under 10ms.
 
-2. **`canvas.toBlob()` is async for a reason.** Internally, the browser can delegate PNG compression to a separate thread, keeping the main thread free for a responsive UI.
+2. **`canvas.toBlob()` is async.** The browser can push PNG compression onto a background thread so the main thread stays responsive.
 
-3. **We don't need to offer JPEG quality settings server-side.** `canvas.toBlob()` accepts MIME type and quality as parameters. PNG for sharp-edged graphics, WebP for photos, JPEG for compatibility. All local.
+3. **Format and quality options stay client-side.** `canvas.toBlob()` accepts both MIME type and quality parameters: PNG for crisp vector edges, WebP for smaller files, JPEG for compatibility.
 
-4. **The final download is a single line:** Create an `<a>` with `href = URL.createObjectURL(blob)` and `download = 'my-file.png'`, fire `click()`, and revoke the URL. The file never leaves RAM until the browser writes it to your hard drive.
+4. **Downloading takes a single step.** Create an `<a>` element with `href = URL.createObjectURL(blob)` and `download = 'my-file.png'`, trigger `click()`, and revoke the URL. The image bytes never leave RAM until written to disk.
 
-![Mind Blown](/content/images/mind-blown.gif)
-*The moment you realize you can rasterize vectors at 2x/3x/4x resolution on your local GPU faster than the HTTP request would take to reach the nearest server. And without anyone seeing your designs.*
+![Fast local rasterization reaction](/content/images/mind-blown.gif)
+*Local GPU rasterization exports at 2x, 3x, or 4x resolution faster than an HTTP request can reach the nearest server.*
 
 ---
 
-## Part 4: Real Metrics (Not Marketing Fluff)
+## Part 4: Benchmarks and Infrastructure Cost
 
-Let's talk concrete numbers. Measured. Reproducible.
-
-For this comparison, I used an M1 MacBook Pro with 16GB RAM, Chrome 125, a 600Mbps symmetric fiber connection, and a server on AWS us-east-1 (same continent, ideal conditions). The test SVG: a 4.7KB "spring roll" icon with 14 `<path>` elements, 3 nested `<g>` groups, and one linear gradient.
+To put concrete numbers on the difference, I ran benchmarks on an M1 MacBook Pro (16GB RAM) running Chrome 125 over a 600Mbps symmetric fiber connection, against a server in AWS us-east-1 (same continent, good network conditions). The test file was a 4.7KB "spring roll" icon containing 14 `<path>` elements, 3 nested `<g>` groups, and one linear gradient.
 
 ### Test 1: File Open Time
 
@@ -371,11 +369,11 @@ For this comparison, I used an M1 MacBook Pro with 16GB RAM, Chrome 125, a 600Mb
 | Parsing Time | Backend-dependent + response serialization | 0.3ms (our parser) + 2ms (DOM mount) |
 | **Total to Interactive** | **3-5 seconds** | **< 50ms** |
 
-That's not a 10% or 50% improvement. That's a **60-100x** improvement. In user experience terms, it's the difference between "I'll check Twitter while it loads" and "I didn't even have time to blink."
+Opening the file is 60-100x faster locally. In practice, you go from waiting a few seconds to seeing the icon right away.
 
 ### Test 2: Edit Latency (Changing Fill Color)
 
-Measured as the time between releasing the click on the color picker and seeing the final result on screen.
+Measured from releasing the mouse on the color picker to the updated pixels appearing on screen.
 
 | Operation | Cloud Editor | SVGDO |
 |:---|:---|:---|
@@ -385,7 +383,7 @@ Measured as the time between releasing the click on the color picker and seeing 
 | GPU Repaint | 8-16ms (upon receiving data) | **< 16ms** (immediate) |
 | **Perceived Total** | **200-500ms** | **Instant (< 16ms)** |
 
-200-500ms might not sound like much, but it's above the 100ms threshold where the human brain perceives an action as "instant." In SVGDO, editing is indistinguishable from a native application.
+At 200-500ms, edits cross above the 100ms threshold where interactions stop feeling immediate. Staying under 16ms keeps SVGDO feeling like a desktop app.
 
 ### Test 3: Export to PNG at 2x (~240KB output)
 
@@ -397,9 +395,9 @@ Measured as the time between releasing the click on the color picker and seeing 
 | Download | 500ms - 2s (HTTP streaming) | **< 1ms** (local blob URL creation) |
 | **Total** | **2-5 seconds** | **< 30ms** |
 
-### And Cost?
+### Infrastructure Cost
 
-This is the chart that should matter most to anyone making architecture decisions:
+If you are choosing an architecture for a web tool, this table usually settles the debate:
 
 | Item | Cloud Editor (10K users/month) | SVGDO (unlimited users) |
 |:---|:---|:---|
@@ -409,56 +407,50 @@ This is the chart that should matter most to anyone making architecture decision
 | Egress Bandwidth | $100-500/month | **$0 (only initial HTML/JS)** |
 | Marginal Cost per User | High | **Absolutely Zero** |
 
-The pure frontend architecture isn't just faster and more private: **it's free to scale.** Every new user brings their own CPU, their own GPU, their own RAM. Your infrastructure bill doesn't move a single cent. This isn't cost optimization — it's an entirely new category.
+Because each visitor supplies their own CPU, GPU, and RAM, adding users does not increase compute or egress bills.
 
 ---
 
-## Part 5: What We Pay for This Architecture (Because Nothing Is Free)
+## Part 5: Trade-offs of a Pure Frontend Architecture
 
-It would be intellectually dishonest to present this as a perfect solution with no trade-offs. The 100% frontend architecture has real costs, and I think it's important to document them:
+A 100% client-side design has real trade-offs. Pretending otherwise would be dishonest, so here are the main costs we hit:
 
 ### Cost 1: Initial Bundle Size
 
-A complete SVG parser, a matrix transformation engine, an undo history manager, a hit-testing system... it all adds up. Our JavaScript bundle weighs more than an editor that offloads processing. We've put a lot of work into tree-shaking and code splitting so the parser only loads when the user actually opens a file, but the initial download is still larger.
+A full SVG parser, matrix transform engine, undo manager, and hit-testing system add up. Our JavaScript bundle is heavier than a thin client that delegates work to a server. We use tree-shaking and code splitting so the parser only loads when a file is actually opened, though the initial download is still larger.
 
-**Our response:** We accept this cost. A 200-300KB well-cached bundle downloaded once is preferable to 100KB that depends on constant server calls. By the second interaction, we've already won.
+**Our trade-off:** We accept it. A well-cached 200-300KB bundle downloaded once beats a 100KB bundle that triggers repeated server calls. By the second interaction, you are already ahead.
 
 ### Cost 2: Browser Sandbox Limits
 
-We can't process 50MB SVGs on the main thread without freezing the UI. For very large files, we offload parsing to a Web Worker and chunk the rendering. But there's a practical limit: files above ~20MB start becoming problematic in browsers.
+Parsing a 50MB SVG on the main thread will freeze the tab. For large files, we move parsing into a Web Worker and chunk rendering. Even then, files over ~20MB start pushing against practical browser limits.
 
-**Our response:** For 99.7% of use cases (icons, illustrations, web graphics), SVGs weigh between 1KB and 2MB. If you need to edit a cadastral map in SVG, you probably need a specialized tool with tiled rendering. SVGDO doesn't try to be that.
+**Our trade-off:** Roughly 99.7% of everyday SVGs (icons, illustrations, web graphics) weigh between 1KB and 2MB. If you need to edit a massive cadastral map, a dedicated desktop tool with tiled rendering is the right fit. SVGDO doesn't try to replace that.
 
 ### Cost 3: Cross-Browser Consistency
 
-Firefox, Chrome, and Safari have slightly different SVG rendering implementations: font antialiasing can vary, color space handling differs, and `getBBox()` sometimes returns inconsistent values. We've had to write normalization layers for each browser.
+Chrome, Firefox, and Safari render SVGs slightly differently. Font antialiasing, color space handling, and `getBBox()` return values can all vary, which means maintaining small normalization layers per engine.
 
-**Our response:** Automated visual tests with Playwright comparing screenshots across browsers. It's not perfect, but it's far more maintainable than trying to debug these differences on remote servers.
-
----
-
-## Part 6: The Conclusion — Less Cloud Marketing, More Real Engineering
-
-Look, I understand why client-server architecture exists for certain things. It makes sense for gigabyte-scale datasets, for training machine learning models, for coordinating state between hundreds of simultaneous users. I'm not saying all computation should be local.
-
-But for editing a text file on steroids like an SVG?
-
-**There is no valid technical excuse.**
-
-We've reached an absurd point in this industry where "cloud" has become a magic word that justifies any architectural decision, no matter how inefficient. "We'll upload it to the cloud" sounds modern, innovative, scalable. But underneath that marketing is an uncomfortable reality: you're sending your users' data to servers you don't control, adding hundreds of milliseconds of latency to every interaction, and paying for the privilege of doing so.
-
-SVGDO is my attempt to show there's another way. A way where:
-
-- **Code runs where the data lives.** Not the other way around.
-- **Privacy is a physical property of the system**, not a clause in the terms of service.
-- **Performance is measured in frames**, not server response time.
-- **Scalability is free** because every user brings their own hardware.
-- **The user experience is indistinguishable from a native app** because, for all practical purposes, it is one.
-
-You don't need my specific tool. There are other frontend-first options out there. But you do need to start asking yourself one question every time you design an architecture: **could this run in the user's browser?** If the answer is yes, you need a really, really good reason not to do it that way.
-
-Code is honest. Architecture should be too.
+**Our trade-off:** We run automated visual tests in Playwright that compare screenshots across browsers. It takes maintenance, though still less effort than debugging rendering mismatches on remote servers.
 
 ---
 
-*If you want to poke around SVGDO's source code, it's available on [GitHub](https://svgdo.com). If you find something that could be improved, open an issue or send a PR. If you think I'm completely wrong and server-side processing is the right way to go, open an issue too — good architecture discussions are what move this industry forward.*
+## Part 6: Knowing When to Skip the Server
+
+Client-server architectures make complete sense for gigabyte-scale datasets, model training, or syncing live state across hundreds of users. Not everything belongs on the client.
+
+For editing a structured text file like an SVG, though, sending every edit over the network rarely has a good technical justification. "Put it in the cloud" often just trades user privacy, latency, and hosting bills for convenience on the developer's side.
+
+SVGDO is one example of keeping the work closer to the user:
+
+- **Code runs where the data lives.**
+- **Privacy is enforced by architecture**, not just terms of service.
+- **Performance is measured in frames**, not server response times.
+- **Scaling adds no compute cost** because users run everything on their own hardware.
+- **Interactions stay responsive** like a native desktop tool.
+
+You don't have to use SVGDO. Plenty of frontend-first tools follow the same pattern. What helps is asking a simple question before provisioning backend services for your next tool: can this run in the browser? If it can, make sure you have a concrete reason before adding a server.
+
+---
+
+*You can inspect SVGDO's source code on [GitHub](https://svgdo.com). If you spot a bug, have an optimization idea, or disagree about keeping processing client-side, feel free to open an issue or PR.*

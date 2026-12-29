@@ -1,160 +1,158 @@
-# Ingeniería de Rendimiento SVG: Editando Archivos Vectoriales de 100,000 Nodos en el Navegador Sin Congelarse
+# Rendimiento en SVG: cómo editar archivos vectoriales de 100,000 nodos en el navegador
 
-Déjenme contarles el momento en que nuestro editor intentó cometer un asesinato por mapa.
+Hace poco probamos un archivo SVG aparentemente inofensivo en nuestro editor: 750 kilobytes, un documento XML normal que podrías adjuntar en un correo sin pensarlo. Cuando el parser terminó de leerlo, las cifras dejaron claro el problema: 3,143 elementos `<path>`, 9,431 atributos `d` y 9,436 líneas de marcado. Contenía cada condado de Estados Unidos como su propio polígono, y cada polígono estaba por convertirse en un nodo DOM independiente.
 
-Un usuario soltó un archivo SVG. Nada inusual en la superficie: 750 kilobytes, un documento XML, de esos que adjuntas a un correo sin pensarlo dos veces. Pero cuando nuestro motor de análisis le puso las manos encima, los números fueron aleccionadores: **3,143 elementos `<path>`. 9,431 atributos `d`. 9,436 líneas de marcado.** Cada uno de los condados de Estados Unidos, cada uno su propio pequeño polígono, cada polígono su propio nodo DOM a punto de nacer.
+El archivo se renderizó sin errores. El problema empezó cuando el usuario arrastró el mapa por el lienzo. No llegó a congelarse por completo, pero la tasa de cuadros cayó al punto de poder contar los fotogramas con la vista: el cursor se movía y el mapa lo alcanzaba tres segundos después.
 
-El archivo se renderizó. Luego el usuario agarró el mapa para arrastrarlo por el lienzo. Y la pestaña… la pestaña recordó que era una página web y empezó a jadear por aire como un pez en el muelle. No fue un cuelgue — peor. De ese tipo de velocidad de cuadros donde puedes contar los fotogramas con los dedos. De ese tipo donde el cursor arrastra el mapa y el mapa lo alcanza tres segundos después, como una mala videollamada con un satélite.
+A primera vista cuesta creerlo: un archivo de 750 KB pesa menos que cualquier GIF corto. ¿Por qué le cuesta tanto trabajo al navegador?
 
-Me quedé mirando la pantalla y pensé: *esto es un archivo de 750KB. Un GIF de un gato escribiendo es más grande que esto.* ¿Cómo es posible que el navegador se esté ahogando?
+![Reacción ante el tamaño real del DOM en un SVG de 750 KB](https://i.giphy.com/26gseQZ5oUvc2mkFi.gif)
+*Cuando un archivo de texto de 750 KB termina generando suficientes nodos DOM como para saturar el renderizado del navegador.*
 
-![La cabeza de Homero explotando](https://i.giphy.com/26gseQZ5oUvc2mkFi.gif)
-*Yo, dándome cuenta de que un archivo de texto de 750KB contiene suficientes nodos DOM para poner a un navegador de rodillas.*
+Después de hacer bastante profiling, la causa es evidente: SVG no es un formato de imagen en el navegador, es un formato de DOM. Cada forma es un elemento vivo con costos de estilo, layout y pintado. Cuando un documento vectorial supera cierto umbral, el rendimiento cae de golpe. En este artículo repasamos por qué un SVG de 750 KB puede saturar una pestaña y qué técnicas concretas (culling por viewport, nivel de detalle, diffing sobre AST y un pipeline de actualización agrupado) permiten a SVGDO editar archivos de 100,000 nodos con fluidez.
 
-La respuesta — que me tomó un tiempo y mucho profiling (análisis de rendimiento) aceptar por completo — es que **SVG tiene un secreto sucio: no es un formato de imagen. Es un formato de DOM.** Cada forma es un elemento DOM real y vivo, con costos de estilo, layout y pintado. Y como toda tecnología cargada de DOM, tiene un acantilado. Esta publicación es la autopsia de ingeniería de ese acantilado: por qué un archivo vectorial de 750KB puede destrozar una pestaña, y las estrategias exactas — culling por viewport, LOD, diffing basado en AST, tuberías de actualización — que permiten a SVGDO editar un archivo vectorial de 100,000 nodos sin que el navegador se declare en bancarrota.
+## El costo real de cada nodo SVG en el DOM
 
-## La Matemática de los Nodos: Todo Elemento SVG Es un Ciudadano del DOM
+Conviene empezar por cómo trata el navegador a un archivo SVG.
 
-Empecemos con el balance físico, porque esta es la parte en la que todos se equivocan.
+Un elemento SVG no es simplemente una forma dibujada en pantalla. MDN lo explica con claridad: SVG fue diseñado específicamente para integrarse con otros estándares web, incluidos CSS, el DOM y JavaScript ([documentación de MDN](https://developer.mozilla.org/en-US/docs/Web/SVG)). Un `<path>` es un `SVGPathElement`. Tiene estilos calculados, clases, listeners de eventos y un lugar en el árbol de renderizado. Participa en el recálculo de estilos, el layout y el pintado igual que un `<div>`, solo que suele ser más costoso porque su geometría está formada por curvas arbitrarias y no por rectángulos.
 
-Un elemento SVG no es "una forma". Es un nodo DOM — MDN es explícito al respecto: SVG fue *diseñado específicamente para funcionar bien con otros estándares web, incluyendo CSS, DOM y JavaScript* ([fuente](https://developer.mozilla.org/en-US/docs/Web/SVG)). Un `<path>` es un `SVGPathElement`. Tiene estilo, clase, listeners de eventos, estilos calculados, un lugar en el árbol de renderizado. Participa en el recálculo de estilos, el layout y el pintado igual que un `<div>` — a menudo de forma más costosa, porque su geometría son curvas arbitrarias, no rectángulos.
+Cuando se dice que SVG es ligero, normalmente se habla de un icono o una ilustración pequeña. El formato escala bien; el DOM no. Así se ve la escala con referencias reales:
 
-Así que cuando alguien te dice que "SVG es liviano", lo que quiere decir es que *un* SVG es liviano. El formato escala de maravilla. El **DOM** no. Aquí está la escala, con puntos de referencia reales:
+![Escala del costo de nodos SVG en el DOM](/content/images/articles/svg-dom-cost.svg)
+*Escala de nodos: 1 nodo para un icono, ~800 para una página típica (umbral de advertencia de Lighthouse), 3,143 para un mapa real de condados, más de 10,000 donde Lighthouse marca fallo y 100,000 en archivos industriales. Cada nivel multiplica el costo de estilo, layout y pintado.*
 
-![Costo de los nodos SVG](/content/images/articles/svg-dom-cost.svg)
-*La escalera de nodos: 1 nodo para un ícono, ~800 para una página típica (el umbral de advertencia de Lighthouse), 3,143 para un mapa real de condados, más de 10,000 donde Lighthouse empieza a reprobarte, 100,000 para archivos industriales. Cada peldaño multiplica la factura de estilo/layout/pintado.*
+Vale la pena citar los umbrales exactos. La auditoría de tamaño excesivo del DOM de Google Lighthouse ([documentación de Lighthouse](https://developer.chrome.com/docs/lighthouse/performance/dom-size/)) muestra una advertencia cuando el body de la página supera los ~800 nodos y un error por encima de ~1,400. Esas cifras aplican a páginas web completas, no a un único SVG. La propia auditoría resume tres motivos por los que un DOM grande degrada el rendimiento: bytes de red gastados en nodos invisibles, recálculo constante de posiciones y estilos durante la interacción y presión de memoria por scripts que mantienen referencias a esos nodos.
 
-Los puntos de referencia importan, así que déjenme citarlos como corresponde. La auditoría "Evita un tamaño de DOM excesivo" de Google Lighthouse ([fuente](https://developer.chrome.com/docs/lighthouse/performance/dom-size/)) **advierte cuando el body de la página tiene más de ~800 nodos y arroja error por encima de ~1,400** — y eso es para *páginas web completas*, no para un solo SVG. La propia justificación de la auditoría enumera tres formas en que un DOM grande mata el rendimiento: bytes de red desperdiciados en nodos invisibles, recomputación constante de posiciones y estilos de nodos durante la interacción, y presión de memoria por scripts que retienen referencias a nodos.
+El mapa de condados tiene 3,143 nodos: ya está 2.2× por encima del umbral de error de Lighthouse, y es apenas una capa de un documento editable. Si sumas una segunda capa, etiquetas de texto, una marca de agua y los controladores de selección, el árbol DOM de la sesión de edición alcanza el tamaño de un sitio entero, con la diferencia de que cada nodo es una ruta bézier que debe recalcularse en cada interacción. El navegador no es lento por defecto; le estás pidiendo que mantenga miles de nodos activos y los actualice en cada fotograma.
 
-Nuestro pequeño mapa de condados está en 3,143 nodos — ya supera por 2.2× la línea de error de Lighthouse, y es solo una capa de un documento editable. Ahora añade una segunda capa, algunas etiquetas de texto, una forma de marca de agua, una capa de contorno para los handles de selección… y el árbol DOM de tu *sesión de edición* tiene el tamaño de un sitio web pequeño, excepto que cada nodo es una ruta bézier que se re-laya en cada interacción. Esa es la física del problema. El navegador no es lento; le pediste que mantuviera un bosque y luego lo pinchaste en cada fotograma.
+A esto se suma un detalle poco obvio: la especificación SVG no impone ningún límite de longitud al atributo `d`. La referencia de MDN documenta su sintaxis, pero no fija un máximo de comandos ni de líneas, y ningún navegador declara un tope oficial a partir del cual deje de procesarlo. El límite real lo marca el tiempo de CPU del motor de renderizado. Un archivo completamente válido puede tener cientos de miles de comandos en una sola ruta y hacer que la fase de pintado pase de 16 ms a 1.6 segundos, sin errores ni advertencias en consola. Un editor tiene que manejar esos documentos antes de volcarlos al DOM.
 
-Hay un dato más contraintuitivo: **la especificación SVG no impone ningún límite de longitud al atributo `d`.** La referencia de atributos de MDN documenta la sintaxis, no un presupuesto de líneas, y ningún navegador ha publicado jamás una declaración oficial de "más allá de este número de comandos dejamos de intentarlo". Eso significa que el techo de complejidad no lo fija la especificación — lo fija la paciencia del motor de renderizado. Puedes escribir legalmente una ruta con cientos de miles de comandos y luego ver cómo la fase de pintado sube de 16ms a 1.6 segundos — sin error, sin advertencia, solo lentitud pura. Los documentos "legales pero letales" son exactamente la razón por la que un editor tiene que domarlos antes de que lleguen al DOM.
+## Por qué cambiar un solo elemento cuesta tanto
 
-## Por Qué "Cambiar Solo Una Cosa" Es Tan Costoso
+El problema que suele afectar a los editores SVG sencillos es que el costo de una edición no depende del tamaño del cambio, sino del tamaño del árbol.
 
-Aquí está la trampa que mata a los editores SVG ingenuos: **el costo de una edición no es proporcional a la edición. Es proporcional al árbol.**
+Cuando el usuario arrastra un nodo, cambia el color de un trazo o mueve un punto de una ruta, el navegador tiene que volver a pasar por tres fases:
 
-Cuando el usuario arrastra un nodo, cambia un color de trazo o mueve un punto de una ruta, la tubería del navegador tiene que volver a ejecutar tres fases:
+1. **Recálculo de estilo**: recorre el árbol, evalúa selectores y actualiza los estilos calculados. El costo crece según la cantidad de nodos por la complejidad de los selectores.
+2. **Layout**: recalcula la geometría. En SVG, los cambios geométricos pueden propagarse hacia los descendientes y, en ciertos casos, hacia los ancestros, de modo que modificar un contenedor raíz obliga a recalcular todo lo que cuelga de él.
+3. **Pintado (Paint)**: rasteriza las formas. En un `<path>`, esto implica aplanar curvas bézier, aplicar anti-aliasing en los bordes y rellenar la región. Una sola cadena `d` con diez mil comandos ya tiene un costo de pintado alto.
 
-1. **Recálculo de estilo** — recorre el árbol, empareja selectores, recalcula los estilos calculados. El costo escala con el número de nodos × la complejidad de los selectores.
-2. **Layout** — recalcula la geometría. En SVG, los cambios de geometría se propagan a los descendientes (y con ciertas características, a los *ancestros*), así que un cambio en la raíz puede re-layar todo lo que está debajo.
-3. **Pintado (Paint)** — rasteriza. Para `<path>`, esto significa aplanar curvas bézier, aplicar anti-aliasing a los bordes, rellenar la región. Las rutas complejas son caras aquí — una sola cadena `d` con diez mil comandos es un nodo con un costo de pintado aterrador.
+Si haces esto en cada fotograma durante un arrastre, el impacto se acumula rápido. La estrategia habitual de actualizar el DOM en cada evento ejecuta todo el pipeline por cada `pointermove`. Con 3,000 nodos ya se nota el retraso; con 30,000 se vuelve inutilizable; con 100,000 la pestaña deja de responder de forma práctica.
 
-Ahora haz eso en cada fotograma de una interacción de arrastre. La implementación ingenua — "en cada cambio, actualiza el DOM y deja que el navegador lo resuelva" — ejecuta toda esta tubería por evento. Con 3,000 nodos es un tartamudeo. Con 30,000, una presentación de diapositivas. Con 100,000, el navegador empieza a preguntarte si estás seguro.
+Lo irónico es que la mayoría de las ediciones ni siquiera modifican la estructura del árbol. Cuando arrastras una forma de (10,10) a (12,14), solo cambian las coordenadas de un elemento. Los otros 99,999 nodos siguen iguales. Sin embargo, el enfoque directo obliga al navegador a reprocesar el conjunto completo.
 
-Y aquí está la parte que lo empeora más de lo necesario: **la mayoría de las ediciones ni siquiera tocan el árbol.** Cuando arrastras una forma de (10,10) a (12,14), solo cambiaron las coordenadas de un elemento. Los otros 99,999 nodos están ahí, idénticos, esperando ser reprocesados. El editor ingenuo paga el precio del bosque completo por una sola hoja.
+Pensemos en un ejemplo concreto: el usuario arrastra un punto de anclaje de una ruta. Si cada `pointermove` llama directamente a `setAttribute('d', newValue)`, el navegador vuelve a parsear, recalcular y pintar en cada evento. Un arrastre con 120 eventos provoca 120 pasadas completas del pipeline. De esos 120 valores, solo importa el último de cada fotograma; los otros 119 estados intermedios ni siquiera llegan a verse en pantalla. Agrupar esas actualizaciones y aplicarlas una vez por fotograma hace el mismo trabajo visual con una fracción del costo.
 
-Un ejemplo concreto: el usuario está arrastrando un punto de ancla de una ruta. En el enfoque ingenuo, cada `pointermove` llama directamente a `setAttribute('d', newValue)`, y el navegador inmediatamente re-analiza, re-laya y re-pinta — un arrastre con 120 eventos de movimiento significa 120 ejecuciones completas de la tubería. Pero de esos 120, solo importa la última coordenada; nadie ve jamás los otros 119 valores intermedios. La jugada correcta es acumular las 120 solicitudes y confirmarlas una vez por fotograma — la misma cantidad de trabajo, cien veces menos dolor.
+## Primero el AST: editar el modelo, no el DOM
 
-## Primero el AST: No Edites el DOM, Edita el Modelo
+La decisión arquitectónica más importante es que el DOM nunca debe ser la fuente de verdad del editor.
 
-Este es el insight arquitectónico que lo salva todo: **la fuente de verdad del editor nunca debe ser el DOM.**
+En SVGDO, el archivo se parsea a un AST (un árbol de objetos en memoria que representa cada elemento, atributo y comando de ruta) y todas las ediciones se aplican sobre ese modelo. El DOM funciona únicamente como una vista. Cuando el usuario cambia el color de un trazo, mutamos un nodo del AST, no un elemento del DOM. (Es el mismo enfoque de procesamiento en cliente que explicamos en [la arquitectura de Pictkit](/resources/pictkit-architecture): parsear una vez, editar en memoria y renderizar de forma controlada.)
 
-En SVGDO, el archivo se analiza en un **AST** — un árbol de objetos en memoria que representa cada elemento, atributo y comando de ruta — y *toda* la edición ocurre contra ese AST. El DOM es solo una vista. Cuando el usuario cambia un color de trazo, mutamos un nodo en el AST, no un elemento DOM. (Esta es la misma arquitectura de frontend puro que cubrimos en [la publicación sobre la arquitectura de Pictkit](/resources/pictkit-architecture): analizar una vez en memoria, editar en memoria, renderizar deliberadamente.)
+Para el rendimiento, la ventaja es clara: comparar dos árboles en memoria y detectar que cambiaron tres nodos toma microsegundos, sin recálculo de estilos, layout ni pintado. El DOM ni siquiera interviene durante la lógica de edición. El trabajo real ocurre solo al aplicar ese diff, y en ese momento ya sabemos exactamente qué nodos hay que tocar.
 
-¿Por qué importa esto para el rendimiento? Porque un diff de AST es *barato*. Comparar dos árboles de objetos y descubrir "estos tres nodos cambiaron" es trabajo de microsegundos — sin recálculo de estilos, sin layout, sin pintado. El DOM ni siquiera está involucrado todavía. La parte costosa solo ocurre cuando *aplicamos* el diff al DOM real, y en ese punto sabemos exactamente qué nodos cambiaron.
+En un archivo de 100,000 nodos donde el usuario modifica una sola ruta, el diff del AST genera un parche de 1 elemento.
 
-Para un archivo de 100,000 nodos donde el usuario edita una ruta, el diff del AST produce un patch de **1 elemento**. Esa es la diferencia entre "volver a renderizar un bosque" y "actualizar una hoja".
+## Culling por viewport: no renderices lo que no está en pantalla
 
-## Culling por Viewport: Nunca Pagues por lo que No Puedes Ver
+El AST reduce el costo de las actualizaciones, pero queda el costo inicial y el de estado estable. Si el usuario mira un viewport de 1200×800 dentro de un documento de 50,000×30,000 unidades, la mayor parte del SVG está fuera de la pantalla. Esos elementos no son visibles, pero siguen consumiendo presupuesto de estilo, layout y pintado si permanecen activos en el DOM.
 
-El AST resuelve el costo de *actualización*. Pero hay un segundo problema, más grande: el costo *inicial y de estado estable*. Si el usuario está mirando un viewport de 1200×800 dentro de un documento de 50,000×30,000 unidades, la gran mayoría del SVG está fuera de pantalla — invisible, y sin embargo sigue consumiendo presupuesto de estilo/layout/pintado en cada fotograma.
+La solución es una técnica clásica de gráficos: culling por viewport, es decir, renderizar únicamente lo que cae dentro del área visible.
 
-La respuesta es el truco más antiguo de los gráficos: **culling por viewport — solo renderiza lo que es visible.**
+![Diagrama de culling por viewport y nivel de detalle](/content/images/articles/svg-viewport-culling.svg)
+*Un documento de 100,000 nodos, un viewport que muestra alrededor de 2,000 y un índice quadtree que los localiza en O(log n). Los otros 98,000 nodos quedan fuera del trabajo del renderizador.*
 
-![Culling por viewport + LOD](/content/images/articles/svg-viewport-culling.svg)
-*Un documento de 100,000 nodos, un viewport que muestra ~2,000 de ellos, y un índice quadtree que encuentra esos 2,000 en O(log n). Los otros 98,000 nodos simplemente no existen en lo que respecta al renderizador.*
+La implementación suele apoyarse en tres capas:
 
-La pila de implementación, desde lo nativo del navegador hasta las bibliotecas:
+- **`content-visibility: auto`**: una propiedad CSS que indica al navegador que omita el estilo, layout y pintado de los subárboles fuera del viewport. En las pruebas publicadas por web.dev sobre content-visibility ([artículo de web.dev](https://web.dev/articles/content-visibility)), el tiempo de renderizado bajó de 232 ms a 30 ms (cerca de 7× más rápido) en una página con numerosas secciones fuera de pantalla. Es la opción nativa más sencilla para cualquier interfaz cargada de SVG.
+- **Indexación espacial**: cuando necesitas control más preciso (qué elementos están bajo el cursor o qué formas cruzan el área visible), un quadtree es la estructura estándar. El módulo d3-quadtree ([documentación de d3-quadtree](https://d3js.org/d3-quadtree)) ofrece el método `visit` para recorrer únicamente los nodos que intersecan un rectángulo dado. Buscar los nodos visibles entre 100,000 elementos pasa de O(n) a algo cercano a O(log n).
+- **Renderizado del subconjunto visible**: el renderizador recorre el documento una vez, consulta el índice espacial para obtener los nodos que cruzan el viewport y construye el DOM solo con ese grupo. Cuando el usuario desplaza el lienzo, se vuelve a consultar el índice y se actualizan los subárboles necesarios.
 
-- **`content-visibility: auto`** — una propiedad CSS que le dice al navegador que se salte el estilo/layout/pintado de los subárboles fuera del viewport. El artículo de web.dev sobre content-visibility ([fuente](https://web.dev/articles/content-visibility)) midió que el tiempo de renderizado caía de **232ms a 30ms — aproximadamente una aceleración de 7×** en una página con muchas secciones fuera de pantalla. Esta es la versión gratuita y nativa del culling, y cualquier página cargada de SVG debería usarla para subárboles fuera de pantalla.
-- **Indexación espacial** — cuando necesitas un control más fino (qué elementos están bajo el cursor, cuáles están en el rectángulo visible), un quadtree es la herramienta estándar. El módulo d3-quadtree ([fuente](https://d3js.org/d3-quadtree)) tiene una API `visit` exactamente para esto: "visita todos los nodos que intersecan un rectángulo". Encontrar los nodos visibles en un documento de 100,000 nodos cae de O(n) a algo así como O(log n).
-- **Renderiza el subconjunto visible** — nuestro renderizador recorre el documento una vez, usa el índice espacial para recoger solo los nodos que intersecan el viewport, y construye el DOM a partir de ese subconjunto. ¿Mover (pan) el viewport? Re-consulta, intercambia subárboles. El DOM nunca contiene más que la porción visible del documento.
+Si el viewport muestra el 2% del documento, el culling reduce el costo de estado estable del navegador al 2% antes de aplicar cualquier otra optimización.
 
-Los números no son sutiles. Si tu viewport muestra el 2% del documento, el culling hace que el costo de estado estable del navegador sea el 2% de lo que era — *antes* de que toques una sola ruta.
+## LOD: ajustar el detalle según el nivel de zoom
 
-## LOD: Ajusta el Detalle al Zoom
+El culling resuelve el problema espacial, mientras que el LOD (level of detail, o nivel de detalle) resuelve el problema de la densidad. Un polígono de condado que ocupa toda la pantalla al 500% de zoom se reduce a un par de píxeles al 5% de zoom; no tiene sentido mantener toda su geometría en ese estado.
 
-El culling por viewport resuelve el problema espacial. LOD — *level of detail* (nivel de detalle) — resuelve el problema de la *densidad*: un polígono de condado que llena la pantalla al 500% de zoom no significa nada al 5% de zoom, donde son dos píxeles.
+En un editor SVG, la escala suele dividirse en tres niveles:
 
-La escalera LOD para la edición de SVG:
+- **Zoom alejado**: se renderiza geometría simplificada, colapsando elementos diminutos, fusionando subrutas y reduciendo puntos por ruta.
+- **Zoom medio**: nivel intermedio que conserva la estructura general y descarta el ruido visual.
+- **Zoom cercano**: fidelidad completa, cargando las rutas originales sin simplificar únicamente para la zona visible.
 
-- **Muy alejado (zoom out)** → renderiza geometría *simplificada*. Colapsa elementos pequeños, fusiona subrutas, usa menos puntos por ruta.
-- **Zoom medio** → detalle moderado — conserva la estructura, elimina el ruido.
-- **Acercado (zoom in)** → fidelidad total — solo en este punto cargas las rutas originales, sin simplificar.
+Es la misma idea de pirámide de detalle que usan Google Maps y los motores de videojuegos, y encaja bien con SVG porque la simplificación de polilíneas es un problema bien resuelto. El algoritmo clásico es Douglas-Peucker (o Ramer-Douglas-Peucker, RDP), un método O(n log n) que descarta puntos cuya desviación respecto a la curva simplificada cae por debajo de una tolerancia. No es una API nativa del navegador sino un algoritmo de geometría computacional, muy práctico cuando necesitas pasar una ruta de 50,000 puntos a 5,000 sin pérdida visual apreciable a bajo zoom.
 
-Esta es la misma lógica de pirámide de detalle que Google Maps y todos los motores de juego han usado durante décadas, y encaja en SVG de maravilla porque **la simplificación de rutas es un problema resuelto**. El algoritmo clásico es Douglas-Peucker (también conocido como Ramer-Douglas-Peucker, RDP) — una simplificación de polilíneas O(n log n) que descarta vorazmente los puntos que se desvían menos de una tolerancia respecto a la curva simplificada. Es geometría computacional de libro de texto, no una función del navegador, así que trátalo como un algoritmo general; pero para "esta ruta de 50,000 puntos se convierte en 5,000 puntos y se ve idéntica con este zoom", es exactamente la herramienta.
+Para manipular rutas en el día a día, `svgpath` ([github.com/fontello/svgpath](https://github.com/fontello/svgpath)) es nuestra herramienta principal. Parsea la cadena del atributo `d` (no el XML completo) y ofrece una API encadenable para operaciones frecuentes en un editor: `round(precision)` para cuantizar coordenadas y acortar la cadena, `abs()/rel()` para alternar entre comandos absolutos y relativos (los relativos suelen comprimir mejor) y `unarc()` para convertir arcos en curvas bézier cuando conviene trabajar con una representación uniforme. Combinado con `svgo` ([github.com/svg/svgo](https://github.com/svg/svgo), más de 22k estrellas) para limpiar metadatos de editores, comentarios y atributos redundantes, una pasada previa de optimización reduce tanto el peso del archivo como la complejidad de nodos antes de tocar el DOM.
 
-Para la cirugía de rutas del día a día, la biblioteca `svgpath` ([github.com/fontello/svgpath](https://github.com/fontello/svgpath)) es nuestra caballito de batalla. Analiza la cadena del atributo `d` (no el XML) y te da una API encadenable para exactamente las transformaciones que un editor necesita — `round(precision)` para cuantizar coordenadas y encoger la cadena, `abs()/rel()` para convertir entre comandos absolutos y relativos (las coordenadas relativas comprimen mejor), `unarc()` para convertir arcos en béziers cuando necesitas un manejo uniforme. Combinado con `svgo` ([github.com/svg/svgo](https://github.com/svg/svgo), más de 22k estrellas) para eliminar metadatos del editor, comentarios y valores por defecto subóptimos, una pasada de "optimizar antes de editar" recorta rutinariamente tanto el tamaño del archivo como la complejidad de nodos antes de que el DOM vea el documento.
+Con LOD, al 10% de zoom el renderizador dibuja rutas simplificadas con una fracción de los nodos originales. Al 100% de zoom entrega la geometría completa, pero solo para el grupo de rutas que entran en el viewport.
 
-La recompensa del LOD: al 10% de zoom, el renderizador sirve rutas simplificadas con una fracción de los nodos originales. Al 100% de zoom, sirve la geometría completa — pero solo para el puñado de rutas dentro del viewport. Densidad y área, ambas domadas.
+## El pipeline de actualización: diff, patch, batch y composite
 
-## La Tubería de Actualización: diff, patch, batch, composite
+Con el AST, el culling y el LOD en su sitio, el último paso es controlar cómo llegan los cambios a la pantalla. Incluso un parche de tres nodos puede generar tirones si se aplica mal.
 
-Hasta ahora: editar el AST, hacer culling al viewport, simplificar por zoom. El último pilar es *cómo* llegan los cambios a la pantalla — porque incluso un patch de 3 nodos puede tartamudear (jank) si lo aplicas mal.
+El flujo tiene cinco etapas:
 
-La tubería, en cinco etapas:
+1. **AST**: la edición muta el modelo en memoria.
+2. **DIFF**: compara el AST anterior y el nuevo para generar un conjunto mínimo de cambios (por ejemplo, tres atributos en un único elemento).
+3. **PATCH**: aplica esos cambios con llamadas puntuales a `setAttribute`. Sin reconstruir con `innerHTML`, sin volver a parsear y sin reemplazar todo el SVG.
+4. **BATCH (rAF)**: agrupa todo lo ocurrido desde el último fotograma en una sola actualización programada con `requestAnimationFrame`. Si un arrastre dispara 60 eventos por segundo, el DOM se actualiza una vez por fotograma y no en cada evento suelto.
+5. **COMPOSITE (GPU)**: resuelve el paneo y el zoom mediante `transform` de CSS, que el navegador compone en la GPU sin recalcular layout ni pintado.
 
-1. **AST** — la edición muta el modelo en memoria.
-2. **DIFF** — compara el AST antiguo y el nuevo, produce un conjunto de cambios mínimo ("estos 3 atributos en este 1 elemento").
-3. **PATCH** — aplica el conjunto de cambios al DOM con llamadas quirúrgicas a `setAttribute`. Sin reconstrucción con `innerHTML`, sin re-análisis, sin "reemplazar todo el SVG".
-4. **BATCH (rAF)** — fusiona todo lo que ocurrió desde el último fotograma en una única actualización del DOM, programada con `requestAnimationFrame`. Un arrastre produce 60 eventos/segundo; el DOM se actualiza una vez por fotograma, no 60 veces.
-5. **COMPOSITE (GPU)** — pan/zoom mediante `transform` de CSS, que el navegador compone en la GPU sin volver a ejecutar layout ni pintado.
+![Diagrama del pipeline de actualización AST a GPU](/content/images/articles/svg-update-pipeline.svg)
+*AST -> DIFF -> PATCH -> rAF -> GPU. El enfoque directo vuelve a renderizar el árbol completo en cada evento; el pipeline actualiza solo los nodos afectados, una vez por fotograma, apoyándose en el compositor.*
 
-![Tubería de actualización](/content/images/articles/svg-update-pipeline.svg)
-*AST → DIFF → PATCH → rAF → GPU. El camino ingenuo re-renderiza todo el árbol por evento; la tubería actualiza exactamente los nodos cambiados, una vez por fotograma, en el compositor.*
+Estas recomendaciones coinciden con las guías oficiales de rendimiento del navegador, como el tutorial de optimización de Canvas en MDN ([guía de MDN](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)): renderizar únicamente las diferencias en pantalla, usar `requestAnimationFrame` en lugar de temporizadores fijos y aprovechar los transforms de CSS porque corren en la GPU. Aunque la guía está escrita pensando en `<canvas>`, aplica igual porque se refiere al pipeline de renderizado que comparten ambos formatos.
 
-Estas no son opiniones — son las propias guías de rendimiento del navegador, del tutorial de optimización de Canvas de MDN ([fuente](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)): *"Renderiza solo las diferencias de pantalla, no todo el estado nuevo"*, *"usa requestAnimationFrame en lugar de setInterval"*, y *"los transforms de CSS son más rápidos porque usan la GPU"*. (Ese tutorial es nominalmente sobre `<canvas>`, pero los principios son universales — se tratan de la tubería de renderizado del navegador, que SVG comparte.)
+Un detalle práctico sobre throttling frente a batching: aplicar debounce con `setTimeout(…, 200)` introduce latencia visible y además dispara actualizaciones fuera de sincronía con el refresco de pantalla. Agrupar con rAF ejecuta el trabajo exactamente una vez por fotograma, alineado con el monitor, sin retraso artificial.
 
-Una trampa más que vale la pena nombrar: **throttling vs. batching.** Hacer debounce a un evento con `setTimeout(…, 200)` añade latencia percibida y aun así dispara la actualización del DOM en momentos arbitrarios. El batching con rAF dispara exactamente una vez por fotograma, sincronizado con la pantalla — la misma cantidad de trabajo, sin nada del lag. Usa el presupuesto del fotograma, no un temporizador de cocina.
+## SVG frente a Canvas: cuándo cambiar de herramienta
 
-## SVG vs Canvas: Cuándo Admitir la Derrota
+También conviene dejar claros los límites de este enfoque.
 
-Déjenme ser honesto sobre los límites de todo este enfoque, porque un artículo de rendimiento que no te dice cuándo parar es una mentira.
+Si necesitas mover decenas de miles de nodos en cada fotograma (un sistema de partículas, un grafo dirigido por fuerzas con 50,000 nodos en vivo o una visualización en tiempo real), SVG no es la herramienta adecuada. Canvas existe precisamente para esos escenarios: MDN lo plantea para animaciones, gráficos de juegos, visualización de datos, manipulación de fotos y video en tiempo real ([documentación de Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)). Funciona como un bitmap de modo inmediato: dibujas, muestras y olvidas. No hay nodos DOM, ni recálculo de estilos, ni layout por elemento. En esas cargas, Canvas o WebGL superan ampliamente a SVG, y `OffscreenCanvas` permite incluso sacar el renderizado del hilo principal.
 
-Si tu caso de uso son **decenas de miles de nodos que se mueven todos en cada fotograma** — piensa en un sistema de partículas, un grafo dirigido por fuerzas en vivo con 50,000 nodos, una visualización en tiempo real — SVG es la herramienta equivocada, punto. Canvas existe exactamente para esto: MDN lo describe como la elección para "animaciones, gráficos de juegos, visualización de datos, manipulación de fotos y procesamiento de video en tiempo real" ([fuente](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)), y es una superficie de bitmap de *modo inmediato*: dibuja, presenta, olvida. Sin nodos DOM, sin recálculo de estilos, sin layout por elemento. Para esa carga de trabajo, canvas o WebGL le dan mil vueltas a SVG, y `OffscreenCanvas` incluso te permite renderizarlo fuera del hilo principal.
+Lo que se pierde al pasar a Canvas es justamente lo que hace editable a SVG: no hay árbol DOM, no hay accesibilidad nativa (MDN advierte que el contenido en canvas no se expone a las herramientas de accesibilidad como el HTML semántico), no hay estilos CSS por elemento y no hay nitidez infinita al hacer zoom. No puedes inspeccionar una forma individual en DevTools, ni adjuntar un clic a un polígono concreto, ni editar una ruta aislada. Solo hay píxeles en un buffer.
 
-Pero — y esta es la parte que el grupo de "canvas es más rápido" se salta — canvas renuncia a todo lo que hace que SVG sea *editable*: sin DOM, sin accesibilidad (MDN advierte que el contenido de canvas "no se expone a las herramientas de accesibilidad como lo hace el HTML semántico"), sin estilos CSS para elementos individuales, sin nitidez infinita a cualquier zoom. No puedes inspeccionar una forma de canvas en DevTools, no puedes adjuntar un manejador de clic a un elemento, no puedes dejar que los usuarios editen "una ruta" — es todo solo píxeles en un buffer.
+Para un editor, la división práctica suele ser esta: SVG para la capa editable, interactiva y semántica; Canvas (o una vista previa rasterizada) únicamente cuando el cuello de botella sea el volumen bruto de píxeles en movimiento. Un editor casi siempre modifica pocos elementos a la vez, que es exactamente el tipo de carga que SVG maneja bien cuando aplicas culling, simplificación y diffing. Un archivo estático de 100,000 nodos es manejable en SVG; un sistema de partículas de 100,000 nodos en movimiento continuo no lo es.
 
-La respuesta honesta de ingeniería para un *editor*: **SVG para la capa editable, interactiva y semántica; canvas (o una vista previa rasterizada) solo cuando domina el rendimiento bruto de píxeles.** Un editor manipula sobre todo *algunos* elementos, no todos a la vez — que es exactamente la carga de trabajo que el modelo DOM de SVG maneja bien una vez que aplicas culling, simplificación y diff. El archivo de 100,000 nodos es sobrevivible en SVG; el *sistema de partículas* de 100,000 nodos no lo es, y no debería serlo.
+Incluso Canvas tiene límites duros de resolución: MDN señala que, aunque la mayoría de los navegadores de escritorio admiten lienzos por encima de 10,000×10,000 píxeles, en dispositivos iOS el límite es 4096×4096 ([referencia del elemento canvas](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas)), y más allá de ese tamaño las operaciones de dibujo fallan en silencio. En un editor, mantener viva la capa vectorial sigue siendo una ventaja concreta.
 
-E incluso si te rindes y apuestas todo a canvas, el cielo del bitmap tiene su propio techo: MDN señala que aunque la mayoría de los navegadores de escritorio permiten canvases de más de 10,000×10,000, los dispositivos iOS los limitan a 4096×4096 ([fuente](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas)) — más allá de eso, los comandos de dibujo fallan silenciosamente. La promesa de "escalabilidad infinita" de los vectores deja de cumplirse en el momento en que rasterizas. Para un editor, ese es un argumento concreto más para mantener viva la capa vectorial.
+## Caso práctico: el mapa de condados de EE. UU.
 
-## Caso Práctico: El Mapa de Condados, Domado
+Volviendo al archivo inicial: es un SVG real de 750 KB procedente de Wikimedia Commons donde cada condado de Estados Unidos es su propio `<path>` ([archivo en Wikimedia Commons](https://commons.wikimedia.org/wiki/File:USA_Counties_with_FIPS_and_names.svg)).
 
-Volvamos al mapa que lo inició todo. Aquí está el archivo real — un SVG auténtico de 750KB de Wikimedia Commons, cada condado de EE. UU. como su propio `<path>` ([fuente](https://commons.wikimedia.org/wiki/File:USA_Counties_with_FIPS_and_names.svg)):
+![Mapa SVG de condados de Estados Unidos con 3,143 rutas](/content/images/articles/svg-counties-sample.svg)
+*3,143 rutas, 9,431 atributos `d`, 9,436 líneas y 750 KB. Un archivo vectorial habitual que supera en 2.2× el umbral de error de DOM de Lighthouse.*
 
-![SVG de condados de EE. UU. — 3,143 rutas](/content/images/articles/svg-counties-sample.svg)
-*3,143 rutas, 9,431 atributos `d`, 9,436 líneas, 750KB. Un archivo vectorial "pequeño" completamente ordinario que resulta estar 2.2× por encima del umbral de error de DOM de Lighthouse.*
+Así se comporta al aplicar las estrategias anteriores:
 
-Esto es lo que le pasa bajo las estrategias anteriores:
+1. **Parseo único** hacia un AST: alrededor de 15 ms para 750 KB en un portátil de gama media. El parseo XML es rápido y no era el cuello de botella.
+2. **Culling por viewport**: el mapa mide 555×352 unidades y el viewport del editor muestra solo una parte. El renderizador materializa en el DOM únicamente los condados visibles (unos pocos cientos de rutas como máximo) junto con una versión simplificada del resto a bajo zoom.
+3. **LOD según el zoom**: al alejar la vista, el mapa se dibuja con rutas simplificadas mediante RDP hasta quedar en unos pocos cientos de puntos totales. Al acercar hacia una zona concreta como Kansas, se carga la geometría completa solo para los condados visibles.
+4. **Edición con diff de AST**: si el usuario renombra el título de un condado, cambia un nodo del AST, se ejecuta un único `setAttribute` en el DOM dentro de un batch de rAF. El costo se mantiene en microsegundos.
+5. **Paneo y zoom con `transform` de CSS**: la composición pasa a la GPU sin recalcular layout.
 
-1. **Analiza una vez** en un AST (unos 15ms por 750KB en una laptop de gama media — el análisis XML es rápido; nunca fue el cuello de botella).
-2. **Haz culling al viewport.** El mapa es de 555×352 unidades; el viewport del editor muestra una porción. El renderizador materializa el DOM solo para la porción visible — unos pocos cientos de rutas como máximo, más una versión simplificada del resto a bajo zoom.
-3. **LOD por zoom.** Con zoom hacia afuera, el mapa se renderiza a partir de rutas simplificadas (procesadas con RDP hasta unos pocos cientos de puntos en total); con zoom hacia Kansas, el renderizador intercambia la geometría de fidelidad total para los condados visibles — un puñado de rutas, totalmente detalladas.
-4. **Edita mediante diff de AST.** ¿El usuario renombra el título de un condado? Cambia un nodo del AST, se dispara un `setAttribute` del DOM, un batch de rAF. Costo total: microsegundos.
-5. **Pan/zoom mediante transform de CSS** — composición por GPU, cero re-layout.
+El mismo arrastre que antes dejaba la pestaña entre saltos ahora se mantiene a 60 fps estables, porque el DOM en estado estable ronda los ~200 nodos en lugar de 3,143 y el costo de actualización por fotograma es prácticamente cero mientras el gesto sea solo una transformación.
 
-El arrastre que hacía jadear a la pestaña en el camino ingenuo ahora corre a 60fps fijos, porque el DOM de estado estable del navegador es de ~200 nodos en lugar de 3,143, y el costo de actualización por fotograma es *cero* mientras el gesto es solo un transform.
+Ninguna de estas mejoras depende de APIs exóticas; basta con evitar que el navegador tenga que procesar todo el documento a la vez.
 
-Nada de esto requirió tecnología exótica. Requirió negarse a dejar que el navegador vea el documento completo de una sola vez.
+## Qué revisar en tu propio editor SVG
 
-## El Argumento Final
+El caso del mapa de condados deja una conclusión directa: un archivo de 750 KB con 3,143 rutas no es un reto para el parser. Se vuelve lento únicamente cuando se vuelca íntegro en el DOM y se obliga al navegador a gestionar miles de elementos vivos en cada interacción.
 
-El incidente del mapa de condados me enseñó la misma lección que el grupo de los píxeles aprendió con las imágenes raster, traducida a vectores: **el navegador no es lento. Tu estrategia lo es.** Un archivo de 750KB con 3,143 rutas no es "grande" — es un error de redondeo para el analizador. Solo se convierte en catástrofe en el momento en que le entregas todo al DOM y esperas que el navegador haga de niñera de 3,000 elementos vivos a través de cada interacción.
+Las cuatro reglas básicas que conviene mantener claras:
 
-Las cuatro reglas:
+- **Edita el modelo, no el DOM**: mantén un AST en memoria, calcula diffs y aplica parches puntuales.
+- **No renderices lo que no se ve**: aplica culling por viewport con `content-visibility` y un índice espacial.
+- **Ajusta el detalle al zoom**: usa LOD y simplificación de rutas (RDP, `svgpath`, `svgo`) para reducir densidad cuando se aleja la vista.
+- **Agrupa y compone**: usa rAF para agrupar cambios y `transform` de CSS en la GPU en lugar de re-renderizar en cada evento.
 
-- **Edita el modelo, no el DOM** — un AST en memoria, con diff, parcheado quirúrgicamente.
-- **Nunca renderices lo que no puedes ver** — culling por viewport con `content-visibility` y un índice espacial.
-- **Ajusta el detalle al zoom** — LOD con simplificación de rutas (RDP, svgpath, svgo) para que la densidad se encoja tan rápido como los píxeles.
-- **Haz batch y compón** — coalescencia con rAF, transforms de CSS en la GPU, nunca un re-render completo por evento.
+Los archivos vectoriales siguen creciendo en peso y complejidad: planos arquitectónicos, mapas urbanos, diseños de circuitos, vistas previas para impresión 3D y exportaciones de CAD. El navegador puede editar documentos de 100,000 nodos siempre que no se le obligue a renderizarlo todo al mismo tiempo.
 
-Los archivos vectoriales crecen cada año — planos de pisos, mapas de ciudades, diseños de chips, vistas previas de corte para impresión 3D, exportaciones completas de CAD. El navegador es genuinamente capaz de editar documentos de 100,000 nodos. Solo necesita que dejes de hacer que lo note.
+Si estás construyendo un editor vectorial, puedes usar los diagramas de este artículo como lista de verificación: define primero dónde vive el AST, comprueba si los nodos fuera de pantalla siguen en el DOM y mide cuántos re-renderizados completos dispara un solo arrastre. Con esos tres puntos resueltos, manejar exportaciones grandes de CAD, GIS o diseño industrial deja de ser un problema de suerte y pasa a ser un problema de ingeniería predecible.
 
-Si estás construyendo tu propio editor vectorial, guarda los diagramas de esta publicación como lista de verificación: primero pregúntate dónde vive el AST, luego pregúntate si los nodos fuera del viewport siguen en el DOM, y luego pregúntate cuántos re-renders completos dispara un solo arrastre. Responde las tres correctamente, y tu editor podrá sobrevivir a los archivos más dementes de la era — los gigantes de cien mil nodos exportados de herramientas de CAD, GIS y diseño de chips. No están en tu contra. Solo son grandes.
+![Pantalla de error del sistema](https://i.giphy.com/XUqcmSSeTUbupSeGA4.gif)
+*El resultado habitual cuando se intenta volcar un árbol vectorial completo al DOM de una sola vez.*
 
-![Error de Windows](https://i.giphy.com/XUqcmSSeTUbupSeGA4.gif)
-*El final alternativo — "ha ocurrido un error fatal" — lo que pasa cuando le das todo el bosque al DOM de una sola vez.*
-
-*Esta publicación es parte de la serie de ingeniería de SVGDO. Anteriormente: [Deja de Filtrar Tus Nodos Vectoriales a Servidores Sospechosos](/resources/pictkit-architecture).*
+*Este artículo forma parte de la serie de ingeniería de SVGDO. Entrega anterior: [Arquitectura de Pictkit: procesamiento vectorial en el cliente](/resources/pictkit-architecture).*

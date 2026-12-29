@@ -1,31 +1,26 @@
-# De Principiante a Modo Dios en SVG: Miles de Palabras para Conquistar el Mundo Vectorial
+# Guía práctica de SVG: del XML básico a las animaciones nativas
 
-*Este artículo usa el lenguaje mas duro y practico para desnudar el alma de SVG.*
+*Un recorrido directo por la sintaxis, las coordenadas y las animaciones nativas de SVG con ejemplos que se renderizan aquí mismo.*
 
-Si eres desarrollador front-end, o un disenador con algo de mania por el codigo limpio, seguro que tienes una relacion de amor-odio con SVG.
-Lo amas porque es nitido, vectorial de alto rendimiento, pequeno en tamano y puedes manipularlo con CSS y JS a tu antojo.
-Lo odias porque cuando abres un archivo SVG te encuentras con un monton de `<path d="M... C... Z">` que parecen marciano puro, suficiente para hacerte perder el pelo.
+Si trabajas en front-end o maquetas interfaces a menudo, es normal tener una relación ambigua con SVG. Por un lado, se ve nítido a cualquier resolución, suele pesar poco y se puede controlar con CSS y JavaScript. Por otro, abrir un archivo exportado y encontrarse un atributo `<path d="M... C... Z">` largo y sin contexto resulta difícil de leer a primera vista.
 
 <div align="center">
-  <img src="/content/images/angry-typing.gif" alt="Dolor de cabeza SVG" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/angry-typing.gif" alt="Desarrollador frente a un archivo SVG complejo" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
-Pero hoy, vamos a acabar con ese miedo definitivamente. Vamos a conquistar SVG paso a paso con el codigo mas intuitivo y efectos de renderizado en vivo en tu navegador.
+En esta guía vamos a repasar las piezas principales de SVG desde cero, con código legible y el resultado renderizado justo debajo de cada bloque.
 
-## Capitulo 1: ?Que es SVG? (?Por que no usamos PNG?)
+## 1. Qué es SVG y cuándo usarlo en lugar de PNG
 
-SVG no es ningun misterio tecnologico — en esencia, es un archivo **XML**.
-Asi es, igual que el HTML: puedes abrirlo con cualquier editor de texto y describir graficos con etiquetas.
+SVG es, en esencia, un archivo XML. Igual que HTML, se abre en cualquier editor de texto y describe gráficos mediante etiquetas.
 
-**?Por que no PNG?**
-PNG es un mapa de bits (grafico rasterizado). Cuando amplias un PNG, se convierte en un mosaico de pixeles: cuanto mas lo amplias, mas se nota el mosaico.
-En cambio, SVG es grafico vectorial. Registra formulas matematicas: "dibuja un circulo de radio 5 en la coordenada (10,10)". Por eso, por mucho que amplies, el navegador recalcula y renderiza el circulo perfectamente, ?jamas se vuelve borroso!
+¿Por qué elegir SVG en lugar de PNG? Un PNG es una imagen de mapa de bits (rasterizada). Al ampliarlo, los píxeles se hacen visibles y los bordes pierden definición. SVG, en cambio, guarda instrucciones geométricas del tipo "dibuja un círculo de radio 5 en la coordenada (10,10)". Cada vez que cambias la escala, el navegador recalcula el trazo y lo dibuja con total nitidez.
 
-Veamos el ejemplo mas intuitivo.
+Veamos cómo empezar con un lienzo mínimo.
 
-### 1.1 Tu Primer SVG
+### 1.1 Tu primer SVG
 
-Vamos a escribir a mano el SVG mas sencillo. Necesitamos un lienzo.
+Este es el punto de partida más simple: un contenedor SVG vacío.
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -33,21 +28,21 @@ Vamos a escribir a mano el SVG mas sencillo. Necesitamos un lienzo.
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;"></svg>
 
-Esto es un lienzo en blanco. No hay nada, pero representa un potencial infinito.
+Es un lienzo en blanco de 200 por 200 píxeles listo para añadir elementos.
 
 ---
 
-## Capitulo 2: Formas Basicas — Conviertete en un Master de la Geometria
+## 2. Formas básicas en SVG
 
-SVG proporciona unos "pinceles" predefinidos que te permiten dibujar formas geometricas basicas con facilidad.
+SVG incluye etiquetas predefinidas para las figuras geométricas más habituales.
 
-### 2.1 Rectangulo `<rect>`
+### 2.1 Rectángulos con `<rect>`
 
-La etiqueta `<rect>` se usa para dibujar rectangulos. Necesitas especificar:
-- `x`, `y`: coordenadas de la esquina superior izquierda (en SVG, la esquina superior izquierda es (0,0))
+La etiqueta `<rect>` dibuja rectángulos a partir de estos atributos:
+- `x`, `y`: coordenadas de la esquina superior izquierda (en SVG el origen `(0,0)` está arriba a la izquierda)
 - `width`, `height`: ancho y alto
 - `fill`: color de relleno
 - `rx`, `ry`: radio de las esquinas redondeadas
@@ -58,16 +53,16 @@ La etiqueta `<rect>` se usa para dibujar rectangulos. Necesitas especificar:
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="50" y="25" width="200" height="100" rx="20" fill="#FF7F50" />
 </svg>
 
-?Ves? Con una sola linea de codigo has dibujado un rectangulo naranja con esquinas redondeadas. ?Mucho mas facil que con Canvas, verdad?
+Con una sola etiqueta ya tienes un rectángulo naranja con esquinas redondeadas, mucho más directo que dibujar lo mismo en Canvas.
 
-### 2.2 Circulo `<circle>`
+### 2.2 Círculos con `<circle>`
 
-Dibujar un circulo es aun mas sencillo. Necesitas:
+Para un círculo hacen falta tres atributos principales:
 - `cx`, `cy`: coordenadas del centro (Center X, Center Y)
 - `r`: radio (Radius)
 
@@ -77,27 +72,27 @@ Dibujar un circulo es aun mas sencillo. Necesitas:
 </svg>
 ```
 
-*Nota: anadi `stroke` (contorno) y `stroke-width` (grosor del contorno).*
+*Nota: aquí se han añadido `stroke` (color del borde) y `stroke-width` (grosor del borde).*
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <circle cx="100" cy="100" r="60" fill="#4169E1" stroke="#FFD700" stroke-width="10" />
 </svg>
 
-La primera vez que dibujas un circulo perfecto escribiendo codigo a mano, la sensacion es casi divina.
+Una vez entiendes el sistema de coordenadas del lienzo, colocar figuras básicas a mano es rápido y predecible.
 
 <div align="center">
-  <img src="/content/images/spongebob-rainbow.gif" alt="Exito con SVG" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/spongebob-rainbow.gif" alt="Ejemplo resuelto con formas básicas en SVG" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
-### 2.3 Elipse `<ellipse>`, Poligono `<polygon>` y Linea `<line>`
+### 2.3 Elipses (`<ellipse>`), líneas (`<line>`) y polígonos (`<polygon>`)
 
-Estos tres hermanos se parecen mucho:
-- `ellipse` simplemente divide el radio en `rx` (horizontal) y `ry` (vertical).
-- `line` solo necesita un punto de inicio `(x1, y1)` y un punto final `(x2, y2)`.
-- `polygon` recibe un monton de `points="x,y x,y x,y"` y los conecta formando una figura cerrada.
+Estas tres etiquetas cubren el resto de formas simples:
+- `ellipse` separa el radio en `rx` (horizontal) y `ry` (vertical).
+- `line` solo pide un punto inicial `(x1, y1)` y uno final `(x2, y2)`.
+- `polygon` recibe una lista de pares `points="x,y x,y x,y"` y los une cerrando la figura.
 
-Vamos a juntarlos en una sola escena:
+Aquí van las tres juntas en una misma escena:
 
 ```html
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px;">
@@ -112,35 +107,33 @@ Vamos a juntarlos en una sola escena:
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <ellipse cx="80" cy="100" rx="50" ry="80" fill="#00FF7F" />
   <line x1="160" y1="20" x2="240" y2="180" stroke="#FF1493" stroke-width="8" stroke-linecap="round" />
   <polygon points="320,20 270,180 370,180" fill="#00BFFF" />
 </svg>
 
-?Enhorabuena! Ya dominas el 80% del uso diario de SVG.
-Pero lo que realmente hace perder el pelo a los desarrolladores es el legendario gran jefe — `<path>`.
+Con esto ya tienes la mayor parte del trabajo cotidiano en SVG. El siguiente paso es `<path>`, que es donde suelen aparecer los trazados más complejos.
 
 ---
 
-## Capitulo 3: El Gran Jefe `<path>` — Descifrado Definitivo
+## 3. Cómo leer y escribir `<path>`
 
-Cuando exportas un icono complejo desde Figma, casi nunca ves rect ni circle, solo `<path>` por todos lados.
-`<path>` es el pincel universal de SVG: puede dibujar cualquier forma. Su corazon es el atributo `d` (de "data").
+Cuando exportas un icono desde Figma o cualquier herramienta vectorial, casi todo acaba convertido en etiquetas `<path>`. Esta etiqueta puede representar cualquier figura usando el atributo `d` (data).
 
-Esa sopa de letras en el atributo `d` no es mas que una serie de instrucciones de dibujo. Recuerda estas reglas:
-- **Letra mayuscula**: coordenadas absolutas (relativas al origen `0,0` del lienzo)
-- **Letra minuscula**: coordenadas relativas (relativas a la posicion actual del pincel)
+El contenido de `d` es una secuencia de comandos de dibujo con una regla sencilla:
+- Letra mayúscula: coordenadas absolutas (respecto al origen `0,0` del lienzo).
+- Letra minúscula: coordenadas relativas (respecto a la posición actual del trazo).
 
-### 3.1 Movimiento (M/m) y Lineas (L/l)
+### 3.1 Movimientos (M/m) y líneas (L/l)
 
-- `M x y` (Move to): levanta el pincel y lo mueve a la coordenada `(x,y)`, sin dejar rastro.
-- `L x y` (Line to): desde el punto actual, dibuja una linea recta hasta `(x,y)`.
-- `H x` / `V y`: dibuja una linea horizontal / vertical.
-- `Z` / `z` (Close path): conecta el punto actual con el punto inicial, cerrando la figura.
+- `M x y` (Move to): mueve el puntero a `(x,y)` sin dibujar nada.
+- `L x y` (Line to): traza una línea recta desde el punto actual hasta `(x,y)`.
+- `H x` / `V y`: traza una línea horizontal o vertical.
+- `Z` / `z` (Close path): une el punto actual con el punto inicial para cerrar el contorno.
 
-Vamos a dibujar a mano un icono de "casa":
+Con esos cuatro comandos podemos dibujar la silueta de una casa:
 
 ```html
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px;">
@@ -159,22 +152,22 @@ Vamos a dibujar a mano un icono de "casa":
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 100 30 L 170 100 L 150 100 L 150 170 L 50 170 L 50 100 L 30 100 Z" 
         fill="#E06C75" stroke="#ABB2BF" stroke-width="4" stroke-linejoin="round" />
 </svg>
 
-?Increible! Es como dibujar con codigo.
+Si sigues las coordenadas en orden, el atributo `d` deja de ser críptico y se lee como una lista de pasos geométricos.
 
-### 3.2 Curvas de Bezier (C/Q) y Arcos (A)
+### 3.2 Curvas de Bézier (C/Q) y arcos (A)
 
-Las lineas rectas son muy rigidas, necesitamos curvas elegantes. Ahi entran las curvas de Bezier.
-- `C x1 y1, x2 y2, x y` (curva de Bezier cubica): necesita dos puntos de control.
-- `Q x1 y1, x y` (curva de Bezier cuadratica): solo necesita un punto de control.
-- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y` (arco): esta tiene los parametros mas complejos.
+Para dibujar curvas se usan los comandos de Bézier y los arcos:
+- `C x1 y1, x2 y2, x y` (curva de Bézier cúbica): utiliza dos puntos de control.
+- `Q x1 y1, x y` (curva de Bézier cuadrática): utiliza un único punto de control.
+- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y` (arco): la opción con más parámetros.
 
-Usamos `Q` (Bezier cuadratica) para dibujar una hoja:
+Aquí dibujamos una hoja usando dos curvas cuadráticas `Q`:
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -188,15 +181,15 @@ Usamos `Q` (Bezier cuadratica) para dibujar una hoja:
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 50 150 Q 50 50, 150 50 Q 150 150, 50 150" 
         fill="#98C379" stroke="#3E4451" stroke-width="4" />
 </svg>
 
-### 3.3 Practica: Dibujar un Logotipo Completo
+### 3.3 Ejemplo práctico: un logotipo completo
 
-Combinando paths, figuras y transformaciones, vamos a dibujar el logotipo de nuestro sitio web:
+Combinando `<path>`, formas básicas y transformaciones podemos construir el logotipo del sitio:
 
 ```html
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -217,7 +210,7 @@ Combinando paths, figuras y transformaciones, vamos a dibujar el logotipo de nue
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 22 58 C 45 90, 65 15, 95 35" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"></path>
   <rect x="42" y="65" width="12" height="12" rx="2" fill="#f97316" stroke="#1e293b" stroke-width="3"></rect>
@@ -228,25 +221,23 @@ Combinando paths, figuras y transformaciones, vamos a dibujar el logotipo de nue
   </g>
 </svg>
 
-Cuando dominas Path y la combinacion de elementos, es como si tuvieras poderes magicos: puedes crear cualquier cosa directamente en el navegador.
+Cuando sabes combinar `<path>` con grupos y transformaciones, puedes montar y editar iconos complejos directamente en el código.
 
 <div align="center">
-  <img src="/content/images/mind-blown.gif" alt="Magia SVG" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/mind-blown.gif" alt="Entendiendo cómo funciona el atributo path" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
 ---
 
-## Capitulo 4: El Universo de Coordenadas SVG — viewBox Explicado a Fondo
+## 4. El sistema de coordenadas y `viewBox`
 
-Si alguna vez has copiado un codigo SVG de otro proyecto al tuyo, seguro que te ha pasado: **la figura se vuelve enormisima, o se corta por la mitad, o directamente desaparece**. El culpable de todo esto es no entender el sistema de coordenadas de SVG, especialmente el atributo epico `viewBox`.
+Si alguna vez pegaste un SVG en otro proyecto y la figura apareció enorme, recortada o fuera de pantalla, casi siempre se debe a un desajuste con el sistema de coordenadas y el atributo `viewBox`.
 
-### 4.1 width/height vs viewBox
+### 4.1 Diferencia entre `width`/`height` y `viewBox`
 
-En la etiqueta `<svg>` mas externa, normalmente escribimos `width` y `height`. Esto representa el **espacio fisico (viewport)** que ocupa el SVG en la pagina del navegador.
-Puedes imaginarlo como el tamano del marco de tu ventana.
+En la etiqueta `<svg>` principal, `width` y `height` definen el espacio físico (viewport) que ocupa el gráfico en la página. Puedes pensarlo como el tamaño del marco en pantalla.
 
-Por otro lado, `viewBox="min-x min-y width height"` representa el **sistema de coordenadas del universo virtual** interno de SVG.
-Puedes imaginarlo como el zoom y el campo de vision con el que miras el paisaje a traves de la ventana.
+El atributo `viewBox="min-x min-y width height"` define el sistema de coordenadas interno del SVG. Es decir, qué región del dibujo se muestra dentro de ese marco y cómo se escala.
 
 ```html
 <!-- El espacio fisico es 200x200, pero el sistema interno se mapea de 0 a 100 -->
@@ -257,28 +248,28 @@ Puedes imaginarlo como el zoom y el campo de vision con el que miras el paisaje 
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="200" height="200" viewBox="0 0 100 100" style="background: #e2e8f0; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="0" y="0" width="50" height="50" fill="#3b82f6" />
 </svg>
 
-?Ves? Aunque le asignamos al `rect` una anchura de 50, visualmente ocupa 100 pixeles. ?Ese es el poder del escalado con `viewBox`! Cuando dominas esto, tus iconos se vuelven **verdaderamente responsivos**.
+Aunque el `rect` tiene `width="50"`, en pantalla ocupa 100 píxeles porque el `viewBox` escala 100 unidades internas a los 200 píxeles del contenedor. Mantener bien definido el `viewBox` es lo que hace que un icono escale de forma limpia en cualquier diseño responsivo.
 
 ---
 
-## Capitulo 5: Maestro de la Reutilizacion de Codigo — `<g>`, `<defs>` y `<use>`
+## 5. Agrupación y reutilización: `<g>`, `<defs>` y `<use>`
 
-Cuando escribimos HTML, extraemos el codigo repetido en componentes. En SVG, tambien existen mecanismos de reutilizacion. ?Deja de copiar y pegar larguisimos `<path>`!
+Igual que en HTML extraes bloques repetidos en componentes, SVG tiene etiquetas específicas para agrupar y reutilizar geometría sin duplicar `<path>` enteros.
 
-### 5.1 La etiqueta de agrupacion `<g>`
+### 5.1 Agrupar elementos con `<g>`
 
-`<g>` significa Group (grupo). No solo hace que el codigo sea mas limpio, sino que ademas puedes aplicar transformaciones (`transform`), colores, opacidad y otras propiedades a todo el grupo de una vez. Cuando dibujamos el logotipo antes, usamos `<g>` para aplicar rotacion y escalado al icono del cursor de forma unificada.
+La etiqueta `<g>` (Group) organiza el código y permite aplicar transformaciones (`transform`), colores u opacidad a todo el conjunto de una vez. En el logotipo del apartado 3.3 usamos `<g>` para trasladar, escalar y rotar el cursor como una sola unidad.
 
-### 5.2 `<defs>` y `<use>`: La "Componentizacion" de SVG
+### 5.2 Reutilizar piezas con `<defs>` y `<use>`
 
-`<defs>` (Definitions) es como un almacen. Cualquier figura que pongas ahi dentro no se renderiza directamente, hasta que las "invocas" con `<use>`.
+`<defs>` (Definitions) funciona como un depósito de elementos reutilizables. Lo que declaras dentro no se pinta directamente en pantalla hasta que lo referencias con `<use>`.
 
-?Esto es una autentica maravilla para dibujar patrones repetitivos (como cuadriculas, estrellas, arboles)!
+Es muy útil para patrones repetitivos como rejillas, estrellas o marcadores:
 
 ```html
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -298,7 +289,7 @@ Cuando escribimos HTML, extraemos el codigo repetido en componentes. En SVG, tam
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <g id="star">
@@ -312,15 +303,15 @@ Cuando escribimos HTML, extraemos el codigo repetido en componentes. En SVG, tam
   <use href="#star" x="260" y="100" />
 </svg>
 
-Esto no solo reduce enormemente la cantidad de codigo, sino que ademas optimiza el rendimiento del renderizado.
+Así reduces bastante el tamaño del archivo y mantienes el mantenimiento centralizado en una sola definición.
 
 ---
 
-## Capitulo 6: El Arte del Texto — `<text>` y `<textPath>`
+## 6. Texto vectorial con `<text>` y `<textPath>`
 
-?Crees que SVG solo sirve para dibujar figuras geometricas? Falso. El soporte de texto en SVG es alucinantemente potente. El texto que renderiza no solo es indexable por los motores de busqueda y seleccionable por los usuarios, sino que ademas permite todo tipo de maniobras locas.
+SVG también soporta texto real. El contenido renderizado sigue siendo seleccionable por el usuario e indexable por buscadores, y además puede alinearse sobre cualquier trazado.
 
-### 6.1 Renderizado Basico de Texto
+### 6.1 Texto básico
 
 ```html
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -331,16 +322,16 @@ Esto no solo reduce enormemente la cantidad de codigo, sino que ademas optimiza 
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <text x="150" y="55" font-size="32" font-family="sans-serif" font-weight="bold" fill="#ec4899" text-anchor="middle">
     Hello SVG Text!
   </text>
 </svg>
 
-### 6.2 Texto sobre Trayectoria (Text on Path)
+### 6.2 Texto sobre un trazado
 
-Esta es una de las habilidades mas exclusivas de SVG. ?Puedes hacer que el texto siga cualquier trayectoria `<path>` por compleja que sea! Esto es extremadamente dificil de lograr con CSS, pero en SVG solo necesitas dos lineas de codigo.
+Con `<textPath>` puedes hacer que un texto siga cualquier `<path>` definido previamente. Lograr este efecto solo con CSS resulta mucho más complejo, mientras que en SVG se resuelve en pocas líneas.
 
 ```html
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
@@ -361,7 +352,7 @@ Esta es una de las habilidades mas exclusivas de SVG. ?Puedes hacer que el texto
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <path id="curve" d="M 30 100 Q 150 20, 270 100" fill="transparent" stroke="#334155" />
@@ -376,13 +367,13 @@ Esta es una de las habilidades mas exclusivas de SVG. ?Puedes hacer que el texto
 
 ---
 
-## Capitulo 7: Color y Textura — Degradados (Gradients) y Filtros (Filters)
+## 7. Degradados y filtros
 
-Un SVG relleno solo de colores planos no tiene alma. El diseno web moderno exige texturas, sombras y degradados. Y SVG puede hacerlo todo a la perfeccion.
+Más allá de los colores planos, SVG admite degradados, desenfoques y composición mediante filtros nativos.
 
-### 7.1 Degradado Lineal `<linearGradient>`
+### 7.1 Degradado lineal con `<linearGradient>`
 
-Al igual que los componentes, los degradados se definen dentro de la etiqueta `<defs>` y luego se aplican a las figuras mediante `url(#id)`.
+Igual que los símbolos reutilizables, los degradados se declaran en `<defs>` y se referencian con `url(#id)`.
 
 ```html
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
@@ -402,7 +393,7 @@ Al igual que los componentes, los degradados se definen dentro de la etiqueta `<
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <linearGradient id="cyberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -416,9 +407,9 @@ Al igual que los componentes, los degradados se definen dentro de la etiqueta `<
   </text>
 </svg>
 
-### 7.2 Filtro de Resplandor Neon Avanzado `<filter>`
+### 7.2 Efecto de brillo con `<filter>`
 
-Aqui entramos en la liga de los pesos pesados. Usamos `<feGaussianBlur>` y `<feMerge>` para crear un impresionante efecto de resplandor neon.
+Combinando `<feGaussianBlur>` y `<feMerge>` puedes crear un efecto de brillo tipo neón directamente en el SVG.
 
 ```html
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
@@ -445,7 +436,7 @@ Aqui entramos en la liga de los pesos pesados. Usamos `<feGaussianBlur>` y `<feM
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -465,13 +456,13 @@ Aqui entramos en la liga de los pesos pesados. Usamos `<feGaussianBlur>` y `<feM
 
 ---
 
-## Capitulo 8: Dale Vida a SVG — Animacion SMIL Avanzada
+## 8. Animación nativa con SMIL
 
-Si crees que las animaciones CSS se quedan cortas, el sistema nativo SMIL (Synchronized Multimedia Integration Language) de SVG te va a volar la cabeza.
+Además de CSS y JavaScript, SVG incluye su propio sistema declarativo de animación: SMIL (Synchronized Multimedia Integration Language).
 
-### 8.1 Animacion de Propiedades Basicas
+### 8.1 Rotación y cambio de estado con `<animateTransform>` y `<set>`
 
-Mira este ejemplo: dibujamos un sol que no solo gira automaticamente, sino que cuando pasas el raton por encima cambia de color. Y todo esto usando las etiquetas nativas `<animateTransform>` y `<set>` de SVG, ?sin necesidad de escribir ni una linea de CSS!
+Este ejemplo dibuja un sol que gira de forma continua y cambia de color al pasar el ratón por encima, usando únicamente `<animateTransform>` y `<set>` sin una sola línea de CSS.
 
 ```html
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -486,7 +477,7 @@ Mira este ejemplo: dibujamos un sol que no solo gira automaticamente, sino que c
 </svg>
 ```
 
-**[Efecto de renderizado en vivo (pasa el raton sobre el sol)]**
+**[Vista previa en vivo (pasa el ratón sobre el sol)]**
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <g>
     <path d="M 100 20 L 100 180 M 20 100 L 180 100 M 45 45 L 155 155 M 45 155 L 155 45" 
@@ -498,15 +489,13 @@ Mira este ejemplo: dibujamos un sol que no solo gira automaticamente, sino que c
   </g>
 </svg>
 
-?Alucinante, verdad! Sin depender de ninguna libreria JS externa ni hoja de estilos CSS, directamente dentro del SVG hemos creado interacciones complejas.
+Todo ocurre dentro del propio archivo SVG, sin librerías externas.
 
-### 8.2 El Truco Definitivo para Presumir: Animacion de Trazo (Stroke Dasharray Animation)
+### 8.2 Animación de trazo con `stroke-dasharray` y `stroke-dashoffset`
 
-Si hay una animacion SVG que sea un clasico, es la "animacion de trazo". Consigue un efecto super tecnologico de "la linea se esta dibujando poco a poco".
-
-El principio se basa en dos propiedades:
-- `stroke-dasharray`: convierte la linea continua en una linea discontinua. Si le das un valor muy grande que cubra toda la trayectoria, tendras una linea continua de longitud completa mas un espacio en blanco de la misma longitud.
-- `stroke-dashoffset`: cambia el desplazamiento inicial de la linea discontinua. Al modificar este desplazamiento de forma dinamica, se genera la animacion de dibujo.
+Una de las animaciones más comunes en SVG es simular que una línea se dibuja progresivamente. Funciona con dos propiedades:
+- `stroke-dasharray`: convierte el borde en una línea discontinua. Si usas un valor igual o mayor que la longitud del trazado, obtienes un único tramo continuo seguido de un espacio vacío de la misma longitud.
+- `stroke-dashoffset`: desplaza el punto donde empieza ese tramo. Al animar su valor, aparece el efecto de dibujo progresivo.
 
 ```html
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
@@ -517,16 +506,16 @@ El principio se basa en dos propiedades:
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 20 75 Q 70 20, 150 75 T 280 75" fill="transparent" stroke="#00FFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600">
     <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" repeatCount="indefinite" />
   </path>
 </svg>
 
-### 8.3 Animacion de Movimiento por Trayectoria `<animateMotion>`
+### 8.3 Movimiento sobre una trayectoria con `<animateMotion>`
 
-Si quieres que un objeto se mueva siguiendo una trayectoria especifica, antes necesitabas escribir cientos de lineas de JavaScript para calcular la fisica del movimiento. Pero en SVG, una sola linea de `<animateMotion>` lo resuelve.
+Para mover un elemento a lo largo de una curva no hace falta escribir cálculos de posición en JavaScript. `<animateMotion>` vinculado con `<mpath>` lo resuelve de forma declarativa.
 
 ```html
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
@@ -542,7 +531,7 @@ Si quieres que un objeto se mueva siguiendo una trayectoria especifica, antes ne
 </svg>
 ```
 
-**[Efecto de renderizado en vivo]**
+**[Vista previa en vivo]**
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
   <path id="motionPath" d="M 20 75 Q 150 -50, 280 75 Q 150 200, 20 75" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" />
   <circle r="8" fill="#10b981">
@@ -554,14 +543,12 @@ Si quieres que un objeto se mueva siguiendo una trayectoria especifica, antes ne
 
 ---
 
-## Capitulo 9: Conclusion — Domina la Magia Vectorial
+## 9. Siguientes pasos con SVG
 
-Desde un lienzo en blanco hasta complejas curvas de Bezier; desde rellenos de color solido hasta alucinantes resplandores neon; desde formas estaticas hasta animaciones nativas SMIL en bucle infinito... Si has leido y practicado todo el codigo de este articulo de principio a fin, sin duda has superado la fase de miedo a "no entender el marciano de SVG".
+Con este recorrido has cubierto desde el lienzo básico y las figuras geométricas hasta las curvas de Bézier, el escalado con `viewBox`, la reutilización mediante `<defs>` y `<use>`, el texto sobre curvas, los degradados, los filtros y las animaciones SMIL.
 
-?Ves? Todos estos efectos de interaccion, animaciones de dibujo, filtros de luz y sombra no han requerido mas que las API nativas del DOM y los calculos matematicos mas basicos con matrices. ?Abandona esas librerias de animacion de terceros que pesan cientos de kilobytes! Comprendiendo la logica subyacente de SVG, tu solo puedes crear a mano un mini-Figma directamente en el navegador.
-
-Lanzate a probarlo. Te aseguro que te sentiras profundamente impactado por el poder del desarrollo web nativo.
+Todo lo anterior funciona de forma nativa en el navegador, sin añadir librerías de animación de cientos de kilobytes. A partir de aquí, lo más práctico es abrir un icono real en tu editor o en SVGDO, inspeccionar cómo está estructurado cada `<path>` y probar cambios directamente sobre el código.
 
 <div align="center">
-  <img src="/content/images/cat-typing.gif" alt="Codificando como loco" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/cat-typing.gif" alt="Practicando código SVG" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>

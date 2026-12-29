@@ -1,26 +1,21 @@
----
+# Introducción a SVG: cuándo y por qué dejar atrás los iconos en PNG
 
-# Introducción a SVG: Deja de enviarme esos PNG pixelados como un mosaico
+En muchos proyectos frontend el problema no aparece con un error de Git ni con una caída en producción, sino al exportar recursos visuales. Es habitual ver logotipos, iconos pequeños y fondos con curvas simples exportados como PNG con fondo transparente.
 
-Sinceramente, cada vez que guío a desarrolladores junior, el momento en el que más me quiebro no es cuando hacen explotar el repositorio de Git. Es cuando están exportando recursos y, con absoluta confianza, cortan cada logotipo, icono pequeño e incluso fondos con curvas simples en PNG transparentes.
+En pantallas Retina o de alta densidad, esos iconos en PNG se ven ligeramente borrosos o con bordes dentados en móvil. El segundo problema llega en cuanto hay que implementar un modo oscuro o cambiar el color de un icono en estado `hover`: con PNG toca volver a pedirle al diseñador un nuevo paquete de imágenes para cada variante.
 
-Luego me quedo mirando impotente cómo una página móvil, que se suponía que debía ser sumamente suave, termina luciendo como si hubiera sido cortada con una motosierra en las pantallas Retina porque los bordes de esos iconos son muy irregulares. Lo que es aún más fatal es cuando el gerente de producto se acerca y dice: "Oh, el color de este icono debe cambiar en el modo oscuro". El desarrollador junior se queda estupefacto y tiene que volver tímidamente al diseñador para rogar por un nuevo conjunto de PNG con los colores ajustados.
+Si trabajas en frontend o diseño de interfaces, conviene tener claro cómo funciona SVG y en qué casos sustituye con ventaja a los mapas de bits.
 
-Es exactamente por eso que, mientras trabajes en el desarrollo frontend o el diseño de UI, debes, inmediatamente y ahora mismo, entender qué diablos es un SVG.
+![Diferencia entre la pixelación de un PNG al hacer zoom y la nitidez de un vector](/content/images/confused-math.gif)
+*(Explicar por qué un PNG se pixela al ampliarlo es parte del día a día en cualquier equipo frontend)*
 
-![Mi cara al tratar de explicar a los juniors por qué los PNG se pixelan al acercar el zoom](/content/images/confused-math.gif)
-*(Yo tratando de explicar conocimientos básicos todos los días, sintiendo que estoy enseñando cálculo avanzado)*
+## Qué es un SVG realmente
 
-## Entonces, ¿qué diablos es un SVG?
+Más allá de la sigla "Gráficos Vectoriales Escalables", la forma más práctica de entenderlo es esta: un SVG no guarda píxeles, sino instrucciones geométricas escritas en texto.
 
-No te vayas a memorizar esa definición de enciclopedia de "Gráficos Vectoriales Escalables". Esa basura suena a tonterías de un libro de texto de informática de los años 90.
+Cuando sacas una foto con el móvil y la guardas en JPG o PNG, el archivo almacena una cuadrícula de píxeles, cada uno con su color. Si amplías esa imagen 10 veces, la pantalla solo puede agrandar esos cuadrados y aparecen los bordes dentados. Eso es un mapa de bits (bitmap).
 
-En el lenguaje más directo y claro: **¡SVG no es una "imagen"; es un montón de fórmulas matemáticas y código!**
-
-Imagina que tomas una foto con tu teléfono y la guardas como JPG o PNG. Esta foto está compuesta por innumerables bloques cuadrados diminutos (píxeles) con colores específicos. Cuando haces un zoom forzado en esta foto 10 veces, tu pantalla solo puede mostrar esos bloques diminutos, por lo que la imagen se vuelve insoportable de ver, llena de bordes dentados y pixelación. A esto se le llama "mapa de bits" (bitmap).
-
-¿Qué pasa con SVG? No registra píxeles en absoluto.
-Cuando abres un archivo SVG, descubrirás que es todo código que se ve así:
+Un archivo SVG funciona distinto. Si lo abres en un editor de texto, verás código XML parecido a este:
 
 ```xml
 <svg viewBox="0 0 100 100">
@@ -28,24 +23,25 @@ Cuando abres un archivo SVG, descubrirás que es todo código que se ve así:
 </svg>
 ```
 
-¿Ves eso? Esta es la verdadera cara de SVG. En realidad es un fragmento de código en formato XML.
-Este código le dice al navegador: "Oye amigo, por favor toma la coordenada (50, 50) como centro y dibuja un círculo con un radio de 40. Ah, cierto, recuerda pintar el borde de negro y llenar el interior de rojo".
+Ese bloque le indica al navegador que tome la coordenada `(50, 50)` como centro, dibuje un círculo de radio `40`, pinte el borde en negro y rellene el interior en rojo.
 
-Como es una fórmula matemática, ocurre un milagro: **No importa en qué pantalla masiva o insanamente de alta resolución lo pongas, incluso si es el último Vision Pro de Apple, ¡el navegador lo vuelve a dibujar completamente desde cero en tiempo real basándose en la fórmula!** Por lo tanto, sus bordes siempre son absolutamente nítidos; ¡nunca puede volverse borroso y nunca puede tener bordes dentados!
+Como se basa en geometría, el navegador vuelve a calcular y dibujar la forma desde cero según el tamaño y la densidad de la pantalla, ya sea un portátil estándar o un visor de altísima resolución como el Vision Pro de Apple. Por eso sus bordes se mantienen nítidos a cualquier escala.
 
-## ¿Por qué tu proyecto lo necesita absolutamente?
+## Por qué conviene usarlo en la mayoría de las interfaces
 
-Podrías decir: "Simplemente soy perezoso y cortar PNG es fácil". Te voy a decir ahora mismo por qué aferrarse a los mapas de bits en un flujo de trabajo moderno es básicamente buscar la muerte.
+Exportar un PNG parece más rápido al principio, pero en una aplicación web real los mapas de bits añaden peso y trabajo extra de mantenimiento.
 
-### 1. Un tamaño de archivo aterradoramente pequeño
+### 1. Peso de archivo mucho menor
 
-Un icono PNG estándar de alta resolución 3x con un poco de transparencia fácilmente se hincha a 10KB, 20KB o incluso más. Si tu panel de administración tiene 100 iconos de barra lateral, solo cargar los iconos dejará al usuario mirando una pantalla en blanco durante años.
-Pero ese mismo icono, si se hace con SVG, es esencialmente solo unas pocas líneas de código de texto. Una vez comprimido con Gzip o Brotli, ¡el tamaño del archivo suele ser de solo unos cientos de bytes! ¿Qué significan siquiera unos cientos de bytes? Es literalmente la fracción de una sola solicitud de red. No solo ahorra ancho de banda; en realidad permite que tu página web se cargue al instante.
+Un icono PNG 3x con transparencia puede ocupar fácilmente 10 KB, 20 KB o más. Si un panel de administración carga 100 iconos en la barra lateral, el usuario termina esperando por recursos que podrían pesar una fracción de eso.
 
-### 2. Manipular colores como Dios
+El mismo icono en SVG suele resolverse con unas pocas líneas de texto. Al servirlo comprimido con Gzip o Brotli, lo normal es que se quede en unos cientos de bytes. Eso reduce el ancho de banda y acelera la carga inicial de la página.
 
-¿Recuerdas el punto de dolor sobre el modo oscuro que mencioné al principio? Si usas PNG, necesitas preparar dos conjuntos de imágenes: blanco y negro. Incluso podrías tener que preparar un conjunto azul solo para admitir un efecto de desplazamiento del ratón (hover).
-Pero si usas SVG, debido a que es código, ¡puedes controlarlo directamente usando CSS!
+### 2. Control directo del color con CSS
+
+Si usas PNG para los iconos, el modo oscuro te obliga a mantener dos juegos de archivos (claro y oscuro), y otro más si necesitas un color distinto al pasar el ratón.
+
+Con SVG, al ser código integrado en el documento, puedes cambiar su aspecto directamente desde CSS:
 
 ```css
 /* Hacer que todos los iconos hereden el color del texto circundante */
@@ -60,34 +56,33 @@ Pero si usas SVG, debido a que es código, ¡puedes controlarlo directamente usa
 }
 ```
 
-Con solo estas pocas líneas de CSS, puedes tener cualquier color que quieras y cualquier animación de transición que quieras. Absolutamente no necesitas pedirle al diseñador que exporte nuevas imágenes. ¿No es esta sensación de control absoluto diez mil veces mejor que reemplazar las imágenes una por una?
+Con esas reglas heredas el color del texto, añades transiciones y cubres el modo oscuro sin volver a exportar una sola imagen.
 
-### 3. Potencial interactivo aterrador
+### 3. Posibilidades de animación e interacción
 
-Dado que un SVG está compuesto por nodos DOM como `<path>` y `<circle>`, significa que puedes usar JavaScript o animaciones CSS para apuntar y manipular específicamente una sola línea o forma en su interior.
-Por ejemplo, esa genial "Animación de dibujo de líneas" (Line Drawing Animation) que a menudo ves en sitios web de alta gama donde las líneas se dibujan lentamente como si fuera por un bolígrafo invisible: solo SVG puede hacer eso. ¿PNG? Un PNG es solo un montón de píxeles muertos. Aparte de cambiar la opacidad, no puedes hacer nada con él.
+Cada elemento interno de un SVG (`<path>`, `<circle>`, `<rect>`) es un nodo del DOM. Eso te permite manipular formas concretas con CSS o JavaScript.
 
-![Mi estado de ánimo al ver que mi animación SVG personalizada finalmente se ejecuta con éxito](/content/images/spongebob-rainbow.gif)
-*(Por supuesto, ser torturado hasta la muerte por el sistema de coordenadas mientras se ajustan esas animaciones también es algo cotidiano)*
+Un ejemplo típico es la animación de trazo de línea (line drawing animation), donde un contorno se dibuja de forma progresiva. Con un PNG eso no es viable porque no existen trazos independientes: solo tienes una matriz fija de píxeles a la que únicamente puedes aplicar opacidad o transformaciones generales.
 
-## No te emociones demasiado todavía; SVG tiene sus trampas
+![Resultado de una animación SVG funcionando en el navegador](/content/images/spongebob-rainbow.gif)
+*(Ajustar el sistema de coordenadas lleva su tiempo, pero ver la animación corriendo bien compensa)*
 
-Aunque SVG aplasta absolutamente todo en los escenarios de iconos de UI, debo recordarte: no está diseñado para almacenar fotografías. Si tu diseñador te lanza un render 3D altamente complejo que contiene millones de degradados de píxeles y efectos de iluminación, hagas lo que hagas, NO fuerces una exportación SVG.
-Porque el software intentará usar millones de pequeños códigos poligonales para simular esa imagen, generando finalmente un archivo XML monstruoso de decenas de megabytes de tamaño. La CPU de tu navegador llegará al máximo y morirá en el acto al intentar renderizarlo.
+## Qué tener en cuenta antes de usar SVG
 
-Además, los SVG exportados directamente desde el software de diseño (como Figma o Illustrator) suelen estar llenos de los propios metadatos basura del software, grupos inútiles (etiquetas `<g>`) y sistemas de coordenadas desordenados. Si metes este archivo en bruto directamente en tu código, no solo se hinchará; traerá desastres devastadores cuando intentes escribir animaciones más tarde.
+SVG funciona muy bien para iconos, logotipos e ilustraciones sencillas, pero no está pensado para fotografías ni gráficos hiperdetallados. Si intentas convertir un render 3D con millones de degradados y efectos de iluminación a SVG, la herramienta generará miles o millones de polígonos. El archivo XML puede alcanzar decenas de megabytes y disparar el uso de CPU del navegador al renderizarlo.
 
-Por lo tanto, antes de lanzar SVGs en tu proyecto, debes limpiar los datos.
-Esta es exactamente la razón por la que uso frenéticamente nuestro editor integrado todos los días. Se ejecuta puramente de forma local, por lo que no hay que preocuparse por las filtraciones del código fuente. Simplemente arroja esos códigos sucios y desordenados, dale a optimizar o ajusta manualmente el viewBox. Lo que sale es un código puro absolutamente limpio e hiper-rendimiento.
+También hay que revisar lo que sale de herramientas de diseño como Figma o Illustrator. Las exportaciones en bruto suelen incluir metadatos innecesarios, etiquetas `<g>` vacías y sistemas de coordenadas poco prácticos. Meter ese código tal cual en el repositorio engorda el bundle y complica cualquier animación posterior.
 
-![Usando nuestro editor para limpiar el código basura en los SVGs puramente a nivel local](/content/images/icon-workflow-demo.webp)
-*(Pega el código basura a la izquierda, obtén instantáneamente una estructura limpia a la derecha: el evangelio definitivo para los desarrolladores con TOC)*
+Conviene limpiar cada SVG antes de incorporarlo al proyecto. Para eso puedes usar SVGDO: funciona de forma local en el navegador, sin subir tu código a ningún servidor. Pegas el SVG exportado, ejecutas la optimización y ajustas el `viewBox` si hace falta para quedarte con un marcado limpio y fácil de mantener.
 
-En conclusión, si todavía estás usando PNG para los iconos de la interfaz de usuario del frontend y las ilustraciones simples, realmente necesitas reflexionar. Adoptar SVG y gráficos basados en código es la única postura correcta para el desarrollo web moderno. ¡Date prisa y reemplaza todos esos mapas de bits borrosos como el infierno en tus proyectos!
+![Limpieza y optimización local de código SVG en SVGDO](/content/images/icon-workflow-demo.webp)
+*(Código sin limpiar a la izquierda, SVG optimizado y listo para producción a la derecha en SVGDO)*
+
+Para iconos de interfaz e ilustraciones simples, SVG ahorra peso, facilita el soporte de tema oscuro y te da control total desde CSS y JavaScript. Revisar y limpiar los archivos que ya tienes en PNG es una de las mejoras con mejor retorno en un proyecto web.
 
 ---
 
-### Guías Relacionadas
+### Guías relacionadas
 
-- [SVG vs PNG: Comparativa Técnica](/resources/svg-vs-png)
-- [Mejores Prácticas de SVG en Desarrollo Web](/resources/svg-in-web)
+- [SVG vs PNG: comparativa técnica](/resources/svg-vs-png)
+- [Buenas prácticas de SVG en desarrollo web](/resources/svg-in-web)

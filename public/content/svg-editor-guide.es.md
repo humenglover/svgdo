@@ -1,76 +1,72 @@
-![Interfaz principal del editor SVG](/content/images/editor-hero.png)
+# Guía del editor SVGDO: edición, optimización y exportación en local
 
-Bienvenido a **SVG do.** — un editor SVG en línea, verdaderamente "sin carga en la nube" y centrado en lo local, diseñado a medida para desarrolladores frontend modernos y diseñadores.
+![Interfaz principal del editor SVGDO](/content/images/editor-hero.png)
 
-En nuestro flujo de trabajo de desarrollo diario, constantemente necesitamos hacer pequeños ajustes a los SVG: cambiar un color, quitar un borde o minificar un SVG inflado que encontramos en línea. Sin embargo, la mayoría de las herramientas en línea están plagadas de anuncios, te obligan a subir tus archivos de diseño confidenciales a sus servidores, o incluso requieren que te registres e inicies sesión.
+SVGDO es un editor de SVG en el navegador que funciona completamente en local, sin subir tus archivos a ningún servidor.
 
-Esto viola completamente la intención original de las herramientas frontend: **minimalismo, seguridad y eficiencia**.
+En el día a día del desarrollo frontend suele hacer falta retocar un SVG rápido: cambiar un color, quitar un borde o limpiar un archivo inflado antes de meterlo en un componente. Muchas herramientas en línea llenan la pantalla de anuncios, exigen registro o envían archivos de diseño internos a servidores externos.
 
-La filosofía central detrás de nuestro editor es simple: todo ocurre localmente en tu navegador. Cierra la página y los datos se destruyen. Ahora, profundicemos en las características de núcleo duro de esta poderosa herramienta.
-
----
-
-## Característica Principal 1: La Biblioteca de Íconos Infinita "Plug and Play"
-
-¿Aún buscas en la web bibliotecas de íconos de código abierto, las descargas y luego las importas manualmente? Hemos integrado directamente un súper arsenal de más de 3,500+ íconos de código abierto de alta calidad justo en el editor.
-
-![Abrir biblioteca de iconos](/content/images/editor-icon-library.png)
-
-![Entrar en vista dividida](/content/images/editor-split-view.png)
-
-![Compresión profunda de SVG](/content/images/editor-optimize-panel.png)
-
-Como se demuestra en la animación de arriba, simplemente necesitas hacer clic en la <strong>Biblioteca de Íconos</strong> (图标库) en la barra lateral izquierda. Navega por el modal, o escribe una palabra clave (como `apple`, `user`, `settings`). Una vez que encuentres el ícono perfecto, un solo clic inyectará instantáneamente su código fuente directamente en tu panel de edición.
-
-Si ya tienes tus propios activos de diseño, también los admitimos:
-1. <strong>Arrastra y suelta</strong> cualquier archivo `.svg` directamente en la página web.
-2. <strong>Haz clic en "Subir"</strong> para seleccionar un archivo local de tu computadora.
-3. <strong>Pega una URL pública de SVG</strong>, y el editor buscará automáticamente el código por ti.
+Aquí todo ocurre dentro del navegador. Cuando cierras la pestaña, los datos se descartan. Esto es lo que ofrece cada sección del editor.
 
 ---
 
-## Característica Principal 2: Edición Inmersiva de "Pantalla Dividida" WYSIWYG
+## Biblioteca integrada con más de 3,500 íconos
 
-La mayoría de las veces, necesitamos hacer ajustes a nivel de código en nuestros SVG. Tal vez necesites modificar el color de `fill`, o agregar una clase CSS específica a un `<path>` particular para poder controlarlo en tu proyecto Vue/React.
+En lugar de buscar íconos de código abierto en varias webs, descargarlos y pegarlos a mano, SVGDO incluye más de 3,500 íconos listos para usar dentro del propio editor.
 
-Haz clic en el modo de <strong>Pantalla Dividida</strong> (分屏) en la parte superior izquierda, y tu pantalla se dividirá perfectamente en dos mitades:
-- El lado izquierdo presenta un editor de código XML ultrarrápido con <strong>resaltado de sintaxis</strong> y <strong>sangría automática</strong>.
-- El lado derecho es un área de vista previa de renderizado en tiempo real con tiempos de respuesta de milisegundos.
+![Panel de biblioteca de íconos en SVGDO](/content/images/editor-icon-library.png)
 
-Cada carácter que escribas y cada píxel de `stroke-width` que modifiques en el código se volverá a dibujar instantáneamente en el lienzo de la derecha. Para los desarrolladores, esta retroalimentación intuitiva de "el código es la imagen" es irremplazable por cualquier herramienta puramente visual.
+![Vista dividida con código XML y vista previa](/content/images/editor-split-view.png)
 
-> <strong>Vista previa en Modo Oscuro:</strong> Si tu SVG es blanco o de color claro, puede ser completamente invisible sobre un lienzo blanco estándar. ¡No te preocupes! Simplemente haz clic en el <strong>Botón de cambio al Modo Oscuro</strong> en la esquina superior derecha del lienzo para establecer instantáneamente un fondo oscuro, simulando perfectamente cómo se verá en un entorno de interfaz de usuario oscura.
+![Panel de optimización y compresión de SVG](/content/images/editor-optimize-panel.png)
 
----
+Para insertar uno, abre la Biblioteca de Íconos en la barra lateral izquierda y busca por palabra clave (por ejemplo `apple`, `user` o `settings`). Al hacer clic en un resultado, su código fuente pasa directamente al panel de edición.
 
-## Característica Principal 3: El "Motor de Compresión Profunda" para Exprimir la Hinchazón
-
-Los SVG exportados desde Illustrator o Figma por los diseñadores a menudo llevan una cantidad masiva de "contrabando": una pila de `<defs>` inútiles, `<metadata>` específicos del software de diseño y capas ocultas completamente sin sentido. Este código basura no solo ralentiza la velocidad de carga de tu página web, sino que también hace que tu HTML se vea increíblemente feo.
-
-Expande el panel <strong>Optimizar</strong> (优化) a la izquierda, y verás dos opciones asesinas:
-
-1. <strong>Modo Seguro</strong>: La opción más segura. Simplemente elimina comentarios, espacios redundantes, saltos de línea y metadatos inútiles. Absolutamente no alterará la apariencia visual del SVG. Esta es la forma más segura de adelgazar tu archivo.
-2. <strong>Compresión Profunda</strong>: ¡Esta es la verdadera magia negra! Más allá de limpiar el código basura, utiliza algoritmos matemáticos subyacentes para fusionar curvas de Bézier, eliminar elementos ocultos invisibles y borrar atributos vacíos. ¡Un archivo de diseño de 10 KB, después de una compresión profunda, a menudo se puede reducir directamente a 2 KB, una reducción masiva del 80% en el tamaño del archivo!
-
-Una vez que se completa la compresión, mostramos instantáneamente la <strong>diferencia de bytes antes y después de la optimización</strong>. Puedes ver visualmente exactamente cuánto ancho de banda le has ahorrado a tu proyecto. Si no estás satisfecho con el resultado comprimido (en casos muy raros, la compresión extrema podría deformar ligeramente formas complejas), simplemente haz clic en <strong>Restaurar Original</strong>, y todo volverá a su estado anterior.
+Si ya tienes tus propios archivos, puedes cargarlos de tres formas:
+1. Arrastra y suelta un archivo `.svg` directamente sobre la ventana.
+2. Haz clic en Subir para elegir un archivo local de tu equipo.
+3. Pega una URL pública de un SVG para que el editor descargue su código por ti.
 
 ---
 
-## Característica Principal 4: El "Ataque Interdimensional" de la Exportación con Un Clic
+## Vista dividida con edición XML en tiempo real
 
-No somos solo un editor; somos tu convertidor de formatos personal. Cuando hayas pulido un SVG perfecto, pero el Product Manager de repente se acerque corriendo y te diga: "Dame un PNG de alta resolución", nunca más tendrás que arrancarte el pelo.
+Cuando necesitas trabajar directamente sobre el código (cambiar un `fill`, ajustar un trazo o añadir una clase CSS a un `<path>` concreto para controlarlo desde Vue o React), activa la vista dividida desde la esquina superior izquierda.
 
-En el panel <strong>Exportar</strong> (导出), puedes experimentar una verdadera conversión interdimensional con un solo clic:
-- <strong>Escalado Multiplicador (1x / 2x / 4x)</strong>: Si necesitas una imagen ultraclara para imprimir o para pantallas Retina, selecciona 4x directamente. El editor primero ampliará sin pérdidas el gráfico vectorial en la memoria antes de rasterizarlo. El PNG exportado tendrá bordes lo suficientemente afilados como para cortar fruta.
-- <strong>Relleno Inteligente de Fondo</strong>: Los PNG exportados tienen un fondo transparente por defecto. Pero si necesitas colocarlo en un documento oscuro, puedes seleccionar rellenarlo con <strong>Negro</strong> o <strong>Blanco</strong> con un clic, resolviendo por completo el incómodo problema de las imágenes "invisibles" en las presentaciones.
+La pantalla queda repartida en dos paneles:
+- A la izquierda, un editor XML con resaltado de sintaxis y sangría automática.
+- A la derecha, una vista previa que se actualiza al instante.
 
-Ya sea que simplemente desees <strong>Copiar el Código SVG</strong> para pegarlo en tu proyecto, <strong>Descargar el archivo SVG</strong>, o <strong>Exportar un PNG de Alta Resolución</strong>, todo está listo y esperándote aquí.
+Cualquier carácter que cambies o valor de `stroke-width` que edites se refleja en el lienzo en cuestión de milisegundos, lo que resulta mucho más cómodo que depender únicamente de un editor visual.
 
-¡Abre el panel de código ahora, arrastra un ícono y comienza tu mágico viaje con SVG!
+> Vista previa en modo oscuro: si trabajas con un SVG blanco o muy claro, se perderá sobre el fondo blanco por defecto. Usa el botón de cambio a modo oscuro en la esquina superior derecha del lienzo para comprobar cómo se ve sobre un fondo oscuro.
 
 ---
 
-### Guías Relacionadas
+## Optimización y compresión de SVG
 
-- [Guía Práctica para Convertir SVG a PNG](/resources/svg-to-png-guide)
-- [Guía de Optimización SVG](/resources/svg-optimization)
+Los archivos exportados desde Illustrator o Figma suelen traer bastante código sobrante: bloques `<defs>` sin usar, etiquetas `<metadata>` propias del programa y capas ocultas. Todo ese peso innecesario alarga la carga de la página y ensucia el HTML.
+
+En el panel Optimizar de la izquierda tienes dos modos:
+
+1. Modo seguro: elimina comentarios, espacios redundantes, saltos de línea y metadatos prescindibles. No modifica la geometría ni la apariencia visual del gráfico.
+2. Compresión profunda: además de limpiar ese código, simplifica curvas de Bézier, descarta elementos ocultos y borra atributos vacíos. En archivos habituales de unos 10 KB es frecuente bajarlos a cerca de 2 KB, una reducción del 80% en peso.
+
+Al terminar, el editor muestra la diferencia de bytes antes y después para que compruebes cuánto ahorro has conseguido. Si en algún caso concreto la compresión agresiva altera un trazo complejo, el botón Restaurar original devuelve el archivo a su estado inicial.
+
+---
+
+## Exportación a SVG y PNG en alta resolución
+
+Cuando terminas de ajustar el vector y necesitas entregarlo en otro formato, el panel Exportar te ahorra pasar por una herramienta externa:
+- Escalado (1x / 2x / 4x): si necesitas un PNG nítido para impresión o pantallas Retina, elige 4x. El editor escala el gráfico vectorial en memoria antes de rasterizarlo para mantener los bordes definidos.
+- Fondo configurable: los PNG se exportan con fondo transparente por defecto. Si vas a usarlos sobre un documento o presentación donde el fondo choca con el ícono, puedes rellenar el fondo en blanco o negro con un clic.
+
+Desde ahí mismo puedes copiar el código SVG para pegarlo en tu proyecto, descargar el archivo SVG o exportar el PNG a la resolución que necesites.
+
+---
+
+### Guías relacionadas
+
+- [Guía práctica para convertir SVG a PNG](/resources/svg-to-png-guide)
+- [Guía de optimización SVG](/resources/svg-optimization)

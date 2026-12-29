@@ -1,31 +1,26 @@
-# SVG 从入门到放弃再到超神：万字干货带你彻底征服矢量世界
+# SVG 核心语法与实战指南：从基础图形、Path 路径到原生动画
 
-*本文旨在用最硬核、最接地气的语言，带你扒光 SVG 的底裤。*
+做前端开发或 UI 工程的人，大多对 SVG（Scalable Vector Graphics，可缩放矢量图形）有种复杂的心情。
 
-如果你是一个前端开发，或者是一个有点代码洁癖的设计师，你一定对 SVG（Scalable Vector Graphics）又爱又恨。
-爱它，是因为它清晰、锐利、体积小、还能用 CSS 和 JS 随意蹂躏；
-恨它，是因为当你打开一个 SVG 文件，满屏的 `<path d="M... C... Z">` 就像是火星文，看一眼就让人掉头发。
+平时用起来确实顺手：不管在什么倍率的屏幕上都清晰锐利，文件体积轻巧，还能直接通过 CSS 控制样式、用 JavaScript 绑定交互。可一旦在编辑器里点开设计软件导出的源码，满屏密密麻麻的 `<path d="M... C... Z">` 往往让人无从下手，想手动改个圆角或对齐偏移都得猜半天。
 
 <div align="center">
-  <img src="/content/images/angry-typing.gif" alt="SVG Headache" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/angry-typing.gif" alt="面对复杂 SVG Path 代码时的常见困扰" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
-但是，今天，我们要终结这种恐惧！我们要用最直观的代码和真实的浏览器渲染效果，带你一步步征服 SVG。
+其实把外层的坐标缩略语法拆开看，SVG 的结构非常规整。下面我结合可直接运行的 DOM 代码和浏览器实时渲染结果，把日常开发最常打交道的图形图元、路径指令、坐标系统、滤镜以及原生动画逐一梳理清楚。
 
-## 第一章：什么是 SVG？（为什么我们不直接用 PNG？）
+## 一、SVG 的本质：为什么不直接用 PNG？
 
-SVG 并不是什么神秘的高科技，它本质上就是一个 **XML 文件**。
-对，就像 HTML 一样，你可以用任何文本编辑器打开它，用标签来描述图形。
+从文件格式上看，SVG 是一份标准的 **XML 文档**。它和 HTML 一样属于纯文本，可以直接在代码编辑器里读写，通过嵌套标签与属性来声明图形结构。
 
-**为什么不用 PNG？**
-PNG 是像素图（位图）。当你放大一张 PNG 时，它就像是一个马赛克组成的拼图，放得越大，马赛克越明显。
-而 SVG 是矢量图。它记录的是数学公式：“在坐标(10,10)画一个半径为5的圆”。所以，无论你怎么放大，浏览器都会重新计算并渲染这个圆，永远不会模糊！
+之所以在图标、插画和数据可视化场景优先选 SVG 而非 PNG，核心差异在于记录图形的方式：
+- **PNG 属于位图（像素图）**：文件保存的是固定网格上的像素色值。一旦显示尺寸超过原始分辨率，像素格就会放大成肉眼可见的锯齿。
+- **SVG 属于矢量图**：文件保存的是几何描述，例如“在坐标 `(10, 10)` 处绘制一个半径为 `5` 的圆”。无论页面缩放多少倍，浏览器都会按当前视口实时重新计算几何边缘并光栅化，线条始终保持清晰。
 
-我们来看一个最直观的例子。
+### 1.1 第一个空白 SVG 画布
 
-### 1.1 你的第一个 SVG
-
-让我们先徒手写一个最简单的 SVG 出来。我们需要一个画布。
+先从最基础的根标签开始，在页面中声明一块 `200 × 200` 的画布：
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -33,24 +28,25 @@ PNG 是像素图（位图）。当你放大一张 PNG 时，它就像是一个�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;"></svg>
 
-这就是一个空白的画布。什么都没有，但它代表了无尽的可能。
+此时画布里还没有任何图形节点，但它已经建立起了独立的二维坐标空间，后续所有图形都在这个容器内定位。
 
 ---
 
-## 第二章：基本形状 —— 成为几何大师
+## 二、基础几何图形
 
-SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几何图形。
+SVG 内置了一组语义化的基础图元标签，常见几何形状无需手算复杂路径就能直接声明。
 
 ### 2.1 矩形 `<rect>`
 
-`<rect>` 标签用来画矩形。你需要告诉它：
-- `x`, `y`：左上角的坐标（在 SVG 中，左上角是 (0,0)）
-- `width`, `height`：宽度和高度
-- `fill`：填充颜色
-- `rx`, `ry`：圆角半径
+`<rect>` 用于绘制直角矩形或圆角矩形，常用属性如下：
+- `x`、`y`：矩形左上角坐标（SVG 坐标系原点 `(0, 0)` 位于画布左上角，向右为 X 轴正方向，向下为 Y 轴正方向）
+- `width`、`height`：矩形的宽与高
+- `fill`：内部填充色
+- `rx`、`ry`：水平与垂直方向的圆角半径（只写 `rx` 时，浏览器默认令 `ry` 与其相等）
 
 ```html
 <svg width="300" height="150" style="background: #f0f4f8; border-radius: 12px;">
@@ -58,18 +54,19 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="50" y="25" width="200" height="100" rx="20" fill="#FF7F50" />
 </svg>
 
-看！你只用了一行代码，就画出了一个带圆角的橙色矩形！是不是比用 Canvas 简单多了？
+只用一行标签就生成了带圆角的橙色矩形，而且它是真实的 DOM 节点，可以直接绑定点击事件或用开发者工具审查。
 
 ### 2.2 圆形 `<circle>`
 
-画圆更简单。你需要指定：
-- `cx`, `cy`：圆心坐标 (Center X, Center Y)
-- `r`：半径 (Radius)
+`<circle>` 通过圆心和半径确定位置与尺寸：
+- `cx`、`cy`：圆心坐标（Center X、Center Y）
+- `r`：圆的半径（Radius）
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -77,28 +74,28 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-*注意这里我加了 `stroke` (描边) 和 `stroke-width` (描边宽度)。*
+*这里顺带加上了 `stroke`（描边颜色）和 `stroke-width`（描边宽度）。需要注意，SVG 的描边默认以路径轮廓为中心向内外各扩展一半宽度。*
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <circle cx="100" cy="100" r="60" fill="#4169E1" stroke="#FFD700" stroke-width="10" />
 </svg>
 
-当你第一次靠自己手写代码画出一个完美的圆时，那种感觉简直要升仙了！
+第一次不借助设计软件、纯靠几组坐标属性写出标准几何图形时，很容易体会到声明式绘图的直观感。
 
 <div align="center">
-  <img src="/content/images/spongebob-rainbow.gif" alt="SVG Success" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/spongebob-rainbow.gif" alt="手写 SVG 基础图形渲染示意" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
+### 2.3 椭圆 `<ellipse>`、线条 `<line>` 与多边形 `<polygon>`
 
-### 2.3 椭圆 `<ellipse>`、多边形 `<polygon>` 和线条 `<line>`
+其余几个常用基础图元的属性逻辑也很一致：
+- `<ellipse>`：与 `<circle>` 类似，区别是把单一半径拆成了水平半径 `rx` 和垂直半径 `ry`。
+- `<line>`：连接起点 `(x1, y1)` 与终点 `(x2, y2)` 的直线段（直线没有内部面积，必须指定 `stroke` 才能显示）。
+- `<polygon>`：接收一串顶点坐标 `points="x,y x,y x,y"`，依次连线并自动将最后一个点与起点闭合。
 
-这几个兄弟也大同小异：
-- `ellipse` 只是把半径拆成了水平的 `rx` 和垂直的 `ry`。
-- `line` 就是指定起点 `(x1, y1)` 和终点 `(x2, y2)`。
-- `polygon` 接收一堆 `points="x,y x,y x,y"`，把它们连成闭合图形。
-
-让我们把它们凑在一起开个会：
+把这三种图元放到同一块画布里对比一下：
 
 ```html
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px;">
@@ -113,35 +110,36 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <ellipse cx="80" cy="100" rx="50" ry="80" fill="#00FF7F" />
   <line x1="160" y1="20" x2="240" y2="180" stroke="#FF1493" stroke-width="8" stroke-linecap="round" />
   <polygon points="320,20 270,180 370,180" fill="#00BFFF" />
 </svg>
 
-恭喜你，你已经掌握了 SVG 80% 的日常用法！
-但是，真正让开发者掉头发的，是那个传说中的大魔王—— `<path>`。
+以上这几种基础形状足以覆盖日常开发中约 80% 的简单几何需求。不过在实际项目里，只要打开 Figma 或 Illustrator 导出的图标源码，出现频率最高的往往是更通用的 `<path>`。
 
 ---
 
-## 第三章：大魔王 `<path>` 彻底解密
+## 三、读懂 `<path>` 路径指令
 
-当你从 Figma 导出一个复杂的图标时，你几乎看不到 rect 或者 circle，满眼都是 `<path>`。
-`<path>` 是 SVG 里的万能画笔，它可以画出任何形状。它的核心是 `d` 属性（data 的意思）。
+设计工具导出复杂图标时，为了统一布尔运算和节点编辑结果，通常会把图形转换成 `<path>`。`<path>` 可以表达任意直线、折线、弧线与曲线组合，核心全在 `d` 属性（即 path data）中。
 
-`d` 属性里的一串乱码，其实是一系列绘图指令。记住以下规则：
-- **大写字母**：绝对坐标（相对于整个画布的起点 `0,0`）
-- **小写字母**：相对坐标（相对于当前画笔所在的位置）
+`d` 属性里看似杂乱的字母与数字，本质上是一组顺序执行的画笔指令。阅读时先抓住一条大小写区分规则：
+- **大写字母**：使用**绝对坐标**，数值相对于当前坐标系原点 `(0, 0)` 计算。
+- **小写字母**：使用**相对坐标**，数值相对于画笔上一个停留点的偏移量计算。
 
-### 3.1 移动 (M/m) 和 直线 (L/l)
+### 3.1 移动（M/m）与直线（L/l/H/V/Z）
 
-- `M x y` (Move to)：把画笔抬起来，移动到坐标 `(x,y)`，不留下痕迹。
-- `L x y` (Line to)：从当前点画一条直线到坐标 `(x,y)`。
-- `H x` / `V y`：水平画直线 / 垂直画直线。
-- `Z` / `z` (Close path)：把当前点和起点连起来，闭合图形。
+直线类路径由以下四个基础命令构成：
+- `M x y`（Move to）：抬起画笔移动到 `(x, y)`，只改变起点，不绘制线条。
+- `L x y`（Line to）：从当前点向 `(x, y)` 画一条直线。
+- `H x` / `V y`（Horizontal / Vertical line to）：沿水平方向画线到 `x`，或沿垂直方向画线到 `y`。
+- `Z` / `z`（Close path）：从当前点拉一条直线回到本段子路径的起点，闭合轮廓（闭合命令无坐标参数，大小写效果相同）。
 
-咱们来手写一个“房子”图标：
+用这几个指令手写一个带屋檐的“房子”图标：
+
 ```html
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px;">
   <!--
@@ -159,22 +157,24 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 100 30 L 170 100 L 150 100 L 150 170 L 50 170 L 50 100 L 30 100 Z" 
         fill="#E06C75" stroke="#ABB2BF" stroke-width="4" stroke-linejoin="round" />
 </svg>
 
-哇！这简直是在用代码写生！
+顺着注释里的 8 个坐标点走一遍，就能看清 `<path>` 其实就是按顺序落点连线，配合 `stroke-linejoin="round"` 还能让折角自动变圆润。
 
-### 3.2 贝塞尔曲线 (C/Q) 和 圆弧 (A)
+### 3.2 贝塞尔曲线（C/Q）与圆弧（A）
 
-直线太生硬了，我们需要优美的曲线。这时候你需要了解贝塞尔曲线。
-- `C x1 y1, x2 y2, x y` (三次贝塞尔曲线)：需要两个控制点。
-- `Q x1 y1, x y` (二次贝塞尔曲线)：只需要一个控制点。
-- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y` (圆弧)：这个参数极其复杂。
+绘制平滑曲线时，`<path>` 主要依赖贝塞尔曲线和椭圆弧命令：
+- `C x1 y1, x2 y2, x y`（三次贝塞尔曲线）：分别指定起点控制点 `(x1, y1)`、终点控制点 `(x2, y2)` 和曲线终点 `(x, y)`，灵活性最高，设计软件导出的曲线绝大多数都是 `C`。
+- `Q x1 y1, x y`（二次贝塞尔曲线）：共用一个控制点 `(x1, y1)` 牵引起点到终点 `(x, y)` 的弯曲方向，适合对称或单向弧度。
+- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y`（椭圆圆弧）：依次包含水平/垂直半径、旋转角、大弧标志位、顺逆时针标志位以及终点共 7 个参数，手写成本较高，通常借助可视化编辑器调整。
 
-我们用 `Q`（二次贝塞尔）画一片叶子：
+下面用两段对称的 `Q`（二次贝塞尔曲线）拼出一片叶子：
+
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
   <!--
@@ -187,15 +187,16 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 50 150 Q 50 50, 150 50 Q 150 150, 50 150" 
         fill="#98C379" stroke="#3E4451" stroke-width="4" />
 </svg>
 
-### 3.3 实战：画一个完整的 Logo
+### 3.3 实战：组合绘制 SVGDO 图标
 
-结合前面的路径、图形和变换（Transform），我们来看一个稍复杂的实战：画出我们网站的精美 Logo！
+把前面讲过的三次贝塞尔路径、基础几何图元与 `transform` 几何变换结合起来，我们可以直接用二十来行代码拼出 SVGDO 站点的矢量 Logo（一条带锚点与控制柄的钢笔曲线，加上倾斜的光标箭头）：
 
 ```html
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -216,7 +217,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 22 58 C 45 90, 65 15, 95 35" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"></path>
   <rect x="42" y="65" width="12" height="12" rx="2" fill="#f97316" stroke="#1e293b" stroke-width="3"></rect>
@@ -227,26 +229,25 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </g>
 </svg>
 
-当你掌握了 Path 和组合，你就像掌握了魔法，可以在浏览器里凭空变出任何东西！
+再复杂的矢量插画拆到底，也都是这类基础图元、`<path>` 路径和坐标变换的组合。
 
 <div align="center">
-  <img src="/content/images/mind-blown.gif" alt="SVG Magic" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/mind-blown.gif" alt="通过 Path 与分组变换组合复杂矢量图标" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
 ---
 
-## 第四章：SVG 的宇宙坐标系 —— viewBox 彻底图解
+## 四、理解 SVG 坐标系与 `viewBox`
 
-如果你曾经尝试把一段别人写好的 SVG 代码复制到自己的项目中，你可能会发现：**怎么图形变得超级大？怎么图形被切掉了一半？怎么全都不见了？**
-这一切的罪魁祸首，都是因为你不懂 SVG 的坐标系，尤其是 `viewBox` 这个史诗级的属性。
+不少人在项目里粘贴第三方 SVG 图标时都踩过类似的坑：改了 `width` 和 `height`，结果图形只露出左上角一小块，或者缩在角落里留出大片空白，甚至直接消失在视野外。问题几乎都出在没有区分**视口尺寸**与 `viewBox` **用户坐标系**。
 
-### 4.1 width/height vs viewBox
+### 4.1 `width` / `height` 与 `viewBox` 的映射关系
 
-在最外层的 `<svg>` 标签上，我们通常会写 `width` 和 `height`。这代表的是 SVG 在浏览器页面里占据的**物理空间（视口Viewport）**。
-你可以把它想象成你家窗户的大小。
+最外层 `<svg>` 标签上通常同时存在这两组参数：
+- `width` 和 `height`：决定 SVG 元素在网页布局中占据的**实际渲染尺寸（视口 Viewport）**，好比墙上窗户的物理宽高。
+- `viewBox="min-x min-y width height"`：定义 SVG 内部绘图所用的**逻辑坐标范围（用户坐标系）**，规定从内部坐标 `(min-x, min-y)` 开始、截取多宽多高的一块区域，等比缩放并铺满外层视口。
 
-而 `viewBox="min-x min-y width height"` 则代表了 SVG 内部的**虚拟宇宙坐标系**。
-你可以把它想象成你通过窗户看向外面的风景的缩放比例和视野范围。
+看一个具体的映射例子：
 
 ```html
 <!-- 物理空间是 200x200，但内部坐标系被映射到了 0 到 100 -->
@@ -257,28 +258,29 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="200" height="200" viewBox="0 0 100 100" style="background: #e2e8f0; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="0" y="0" width="50" height="50" fill="#3b82f6" />
 </svg>
 
-看到了吗？虽然我们给 `rect` 设置的宽度是 50，但它在视觉上占据了 100 像素！这就是 `viewBox` 缩放的魔法。掌握了它，你的图标就能做到**真正的响应式**。
+代码里 `<rect>` 的 `width` 写的是 `50`（不带单位时即内部逻辑单位），由于外层 `200 × 200` 像素的视口对应 `0 0 100 100` 的 `viewBox`，`1` 个内部单位换算为 `2px`，因此矩形最终在屏幕上渲染为 `100 × 100` 像素。组件库里的响应式图标只要保留完整的 `viewBox`，外层无论用 CSS 改成 `16px` 还是 `64px`，内部图形都会自动按比例伸缩。
 
 ---
 
-## 第五章：代码复用大师 —— `<g>`、`<defs>` 与 `<use>`
+## 五、结构复用：`<g>`、`<defs>` 与 `<use>`
 
-在写 HTML 时，我们会把重复的代码抽离成组件。在 SVG 中，同样有代码复用的机制。不要再复制粘贴一长串的 `<path>` 了！
+写前端页面时我们会把重复的 UI 封装成组件，SVG 内部也提供了原生的分组与节点复用机制，避免在文档里成段复制相同的 `<path>`。
 
 ### 5.1 `<g>` 分组标签
 
-`<g>` 代表 Group（分组）。它不仅能让代码更整洁，更重要的是，你可以把变换（`transform`）、颜色、透明度等属性应用在整个组上。刚才画 Logo 的时候，我们就用 `<g>` 统一给指针图标加了旋转和缩放。
+`<g>`（Group）用于将多个图形归为一个逻辑组。除了让层级结构清晰，写在 `<g>` 上的 `fill`、`stroke`、`opacity` 和 `transform` 等属性都会由组内所有子元素继承。前面 3.3 节绘制 Logo 右下角的指针时，就是利用 `<g>` 一次性完成了平移、放大和旋转。
 
-### 5.2 `<defs>` 与 `<use>`：SVG 里的“组件化”
+### 5.2 `<defs>` 与 `<use>` 模板复用
 
-`<defs>` (Definitions) 就像是一个仓库。你放在里面的任何图形都不会被直接渲染出来，直到你用 `<use>` 把它们“召唤”出来。
+`<defs>`（Definitions）专门用来存放可复用的图形模板、渐变或滤镜。写在 `<defs>` 内部的节点不会直接绘制到画布上；需要显示时，通过 `<use href="#id" />` 引用对应的 `id` 即可实例化，并且每个实例都可以单独指定坐标偏移与变换。
 
-这在画重复图案（比如网格、星空、树林）时简直是神器！
+绘制网格背景、星空点缀或图表重复标记时，这种写法非常省代码：
 
 ```html
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -298,7 +300,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <g id="star">
@@ -312,15 +315,17 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   <use href="#star" x="260" y="100" />
 </svg>
 
-这不仅减少了海量代码，还极大优化了渲染性能！
+把重复几何体收进 `<defs>` 后，SVG 文件体积能大幅缩减，浏览器通过 Shadow DOM 共享几何定义也能减轻解析开销。这也是前端早期广泛使用的 SVG Sprite 图标方案的底层机制。
 
 ---
 
-## 第六章：文本的艺术 —— `<text>` 与 `<textPath>`
+## 六、SVG 文本排版：`<text>` 与 `<textPath>`
 
-你以为 SVG 只能画几何图形吗？错！SVG 对文本的支持强大到令人发指。它渲染的文本不仅能被搜索引擎爬取，能被用户选中复制，而且支持各种骚操作。
+除了几何图形，SVG 也原生支持真实文本节点。与转曲成 `<path>` 的轮廓字或 Canvas 绘制的像素字不同，`<text>` 渲染出来的文字依然保留文本语义：搜索引擎可以正常抓取索引，用户也能直接用鼠标选中复制，同时还能应用矢量描边、渐变填充和曲线排版。
 
-### 6.1 基础文本渲染
+### 6.1 基础文本与基线对齐
+
+使用 `<text>` 时有一处细节容易忽略：`y` 属性对应的位置是字体的**基线（baseline）**，而非文字盒子的顶部；水平居中对齐则通过 `text-anchor="middle"` 控制（与 CSS 的 `text-align: center` 作用相近）：
 
 ```html
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -331,16 +336,17 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <text x="150" y="55" font-size="32" font-family="sans-serif" font-weight="bold" fill="#ec4899" text-anchor="middle">
     Hello SVG Text!
   </text>
 </svg>
 
-### 6.2 路径排版文本 (Text on Path)
+### 6.2 沿路径排布文本（`<textPath>`）
 
-这是 SVG 独步武林的一项绝技！你可以让文字沿着任意复杂的 `<path>` 路径进行排版，这在 CSS 里面极其难以实现，而在 SVG 中只需两行代码！
+如果要在纯 HTML + CSS 里让一行文字贴合任意曲线排布，通常得把每个字符拆成独立标签逐个计算旋转角；而在 SVG 中，只要在 `<text>` 内嵌套 `<textPath>` 并指向一条 `<path>` 的 `id`，浏览器就会自动计算每个字形的切线角度：
 
 ```html
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
@@ -361,7 +367,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <path id="curve" d="M 30 100 Q 150 20, 270 100" fill="transparent" stroke="#334155" />
@@ -374,15 +381,17 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </text>
 </svg>
 
+徽章印章环绕字、地图河流标注以及动态弧形标题，基本都是基于 `<textPath>` 实现的。
+
 ---
 
-## 第七章：色彩与质感 —— 渐变（Gradients）与滤镜（Filters）
+## 七、渐变与滤镜：`<linearGradient>` 与 `<filter>`
 
-只有纯色填充的 SVG 是没有灵魂的，现代网页设计要求质感、阴影、渐变。这些在 SVG 里都可以完美实现。
+单靠纯色填充很难做出丰富的层次感。现代界面常见的对角渐变、柔和弥散阴影和外发光效果，都可以通过 SVG 的渐变与滤镜基元在矢量层直接合成。
 
 ### 7.1 线性渐变 `<linearGradient>`
 
-和组件类似，渐变也需要定义在 `<defs>` 标签里，然后再通过 `url(#id)` 的方式应用到图形上。
+渐变与复用模板一样声明在 `<defs>` 中，内部用 `<stop>` 指定色标位置（`offset`）和颜色（`stop-color`），之后在目标图形的 `fill` 或 `stroke` 属性上通过 `url(#id)` 引用：
 
 ```html
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
@@ -402,7 +411,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <linearGradient id="cyberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -416,9 +426,11 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </text>
 </svg>
 
-### 7.2 高级发光滤镜 `<filter>`
+### 7.2 高斯模糊与霓虹发光滤镜 `<filter>`
 
-这里是真正的高端局。我们使用 `<feGaussianBlur>` 和 `<feMerge>` 来实现炫酷的霓虹发光效果！
+SVG 的 `<filter>` 支持管线式图像合成：可以把原图（`SourceGraphic`）送入多个滤镜基元分别处理，再把中间结果叠合输出。
+
+下面的例子用两层不同半径的 `<feGaussianBlur>`（`stdDeviation` 分别为 `5` 和 `15`）生成内外两圈光晕，再通过 `<feMerge>` 将两层光晕垫在清晰原图下方，合成自然的霓虹灯发光质感：
 
 ```html
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
@@ -445,7 +457,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -463,16 +476,17 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </text>
 </svg>
 
+注意 `<filter>` 上设置的 `x="-50%" y="-50%" width="200%" height="200%"`：SVG 滤镜默认的裁剪区域比原图形略大一点（`-10%` 到 `120%`），如果模糊半径较大却不扩大滤镜边界，外圈光晕边缘就会出现生硬的直线裁切痕。
 
 ---
 
-## 第八章：让 SVG 活起来 —— SMIL 动画进阶
+## 八、SVG 原生 SMIL 动画
 
-如果你觉得 CSS 动画不够用，SVG 原生内置的 SMIL（Synchronized Multimedia Integration Language）绝对会震撼你。
+平时给内联 SVG 做动效，很多人的第一反应是写 CSS `@keyframes`。但如果 SVG 需要作为独立资源嵌入（或者希望动效直接封装在 SVG 文件内部），SVG 原生支持的 SMIL（Synchronized Multimedia Integration Language）动画标签非常实用。
 
-### 8.1 基础属性动画
+### 8.1 基础变换与交互动画（`<animateTransform>` 与 `<set>`）
 
-来看个例子，我们画一个太阳，不仅会自动旋转，当鼠标放上去时还会变色！这次我们直接使用 SVG 原生的 `<animateTransform>` 和 `<set>` 标签，不需要写任何 CSS：
+下面画一个持续自转的太阳图标，并且在鼠标移入中心圆盘时切换填充色。整个过程直接通过 `<animateTransform>` 和 `<set>` 标签声明，零外部 CSS 与 JS 代码：
 
 ```html
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -487,7 +501,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果 (鼠标悬停在太阳中心看看)】**
+浏览器实际渲染效果（可将鼠标悬停在太阳中心查看变色）：
+
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <g>
     <path d="M 100 20 L 100 180 M 20 100 L 180 100 M 45 45 L 155 155 M 45 155 L 155 45" 
@@ -499,15 +514,13 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </g>
 </svg>
 
-太酷了不是吗？！完全不依赖任何外部 JS 库或 CSS 样式表，直接在 SVG 内部实现了复杂的交互状态。
+注意 `rotate` 参数里的 `0 100 100` 和 `360 100 100`：后两个数字显式指定了绕画布中心 `(100, 100)` 旋转；如果省略旋转中心，SVG 默认会绕左上角原点 `(0, 0)` 公转。
 
-### 8.2 终极装X技巧：描边动画 (Stroke Dasharray Animation)
+### 8.2 路径描边动画（`stroke-dasharray` 与 `stroke-dashoffset`）
 
-要说 SVG 动画里最经典的，绝对是“描边动画”。它能实现一种“线条正在慢慢画出来”的极具科技感的效果。
-
-核心原理就两个属性：
-- `stroke-dasharray`: 把实线变成虚线。如果你把它设置得非常大，大到覆盖整条路径，那它就是一条全长的实线加一段全长的空白。
-- `stroke-dashoffset`: 改变虚线的起始偏移量。通过动态改变这个偏移，就能形成绘制动画。
+落地页里常见的“线条一笔一画勾勒出来”的动效，底层其实只用到了两个描边属性：
+- `stroke-dasharray`：定义虚线的“实线长度”与“空白间隔”。当把这个值设得大于等于整条路径的总长度（例如 `600`）时，路径就变成了一段足以覆盖全长的实线，紧跟一段同样长的空白。
+- `stroke-dashoffset`：控制虚线起点的偏移量。初始把偏移量也设为 `600`，空白段正好盖住整条路径；随着动画把偏移量推进到 `0`，实线段便从头到尾逐步显露出来。
 
 ```html
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
@@ -518,16 +531,19 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 20 75 Q 70 20, 150 75 T 280 75" fill="transparent" stroke="#00FFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600">
     <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" repeatCount="indefinite" />
   </path>
 </svg>
 
-### 8.3 路径运动动画 `<animateMotion>`
+在真实工程里，如果事先不知道复杂 `<path>` 的精确周长，可以在 JS 中调用 `pathElement.getTotalLength()` 读取实际长度，或者直接在路径上设置 `pathLength="1"` 将总长归一化再做偏移。
 
-如果你想让一个物体沿着特定的轨迹运动，在以前你可能需要写几百行的 JS 计算物理运动。但是在 SVG 中，一行 `<animateMotion>` 就能搞定！
+### 8.3 沿轨迹运动动画 `<animateMotion>`
+
+想让某个节点沿着不规则曲线往复运动（比如拓扑图上的数据流光点、物流轨迹指示器），如果纯靠 JS 逐帧插值计算曲线坐标会相当繁琐。放到 SVG 里，只需用 `<animateMotion>` 搭配 `<mpath>` 绑定目标路径即可：
 
 ```html
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
@@ -543,7 +559,8 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
 </svg>
 ```
 
-**【前端直接渲染效果】**
+浏览器实际渲染效果：
+
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
   <path id="motionPath" d="M 20 75 Q 150 -50, 280 75 Q 150 200, 20 75" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" />
   <circle r="8" fill="#10b981">
@@ -553,17 +570,14 @@ SVG 提供了一些预设的“画笔”，可以让你轻松画出基本的几�
   </circle>
 </svg>
 
-
 ---
 
-## 第九章：总结 —— 掌握矢量魔法
+## 九、写在最后
 
-从简单的空白画布，到复杂的贝塞尔曲线；从静态的颜色填充，到酷炫的霓虹发光；从单调的形状，到无限循环的 SMIL 原生动画……如果你从头到尾认真阅读并实践了这篇文章的所有代码，毫无疑问，你已经跨越了“看不懂 SVG 火星文”的恐惧阶段。
+从空白画布、基础图元到 `<path>` 贝塞尔曲线，再到 `viewBox` 坐标映射、`<defs>` 节点复用、滤镜管线与原生 SMIL 动画，把这一套核心机制串起来之后，再打开设计工具导出的 SVG 源码，基本一眼就能看明白每一段标签各自负责什么。
 
-你看，这一切的交互效果、绘制动画、光影滤镜，都没有离开最原生的 DOM API 和最基础的数学矩阵计算。抛弃那些动辄几十上百 KB 的第三方动画库吧！深入了解 SVG 的底层逻辑，你一个人就能在浏览器里纯手撸出一个小型的 Figma。
-
-去尝试吧，你绝对会为原生 Web 技术的强大而感到深深的震撼。
+很多日常项目里的轻量图标动效、流程图连线或矢量图形编辑需求，并不一定要引入几十上百 KB 的第三方图形库。依靠浏览器原生的 SVG DOM API 与基础坐标变换，就能写出足够轻量、好维护的矢量交互界面，这也是我们构建 SVGDO 在线编辑器时的底层思路。不妨挑一个手头项目里的图标，试着直接改改它的源码和路径参数，很快就能摸清其中的门道。
 
 <div align="center">
-  <img src="/content/images/cat-typing.gif" alt="Crazy Coding" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/cat-typing.gif" alt="使用原生 SVG 编写矢量图形与交互动画" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>

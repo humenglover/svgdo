@@ -1,31 +1,28 @@
-# SVG入門から挫折、そして神モードへ：万字越えの徹底解説でベクター世界を完全征服
+# SVGの基礎から応用まで：コードで理解するベクター描画とアニメーション
 
-*この記事では、最もハードコアで実践的な言葉を使って、SVGの核心に迫ります。*
+*実際のコードとブラウザ上での描画結果を並べながら、SVGの仕組みを順を追って確認していきます。*
 
-もしあなたがフロントエンド開発者、もしくはコードにこだわりを持つデザイナーなら、SVG（Scalable Vector Graphics）に対して愛憎入り混じった感情を抱いていることでしょう。
-愛しているのは、SVGがクリアでシャープ、軽量でCSSやJSで自由自在に操れるから。
-憎んでいるのは、SVGファイルを開いたときに画面中に表示される `<path d="M... C... Z">` がまるで火星語のようで、見ただけで髪の毛が抜け落ちていくから。
+フロントエンド開発やUI実装に関わっていると、SVG（Scalable Vector Graphics）はとても頼りになる存在です。解像度に依存せずシャープに表示でき、ファイルも軽量で、CSSやJavaScriptから直接制御できます。
+
+一方で、SVGファイルを開いたときに並ぶ `<path d="M... C... Z">` のような文字列は、初めて見ると意図を読み取りにくく、苦手意識を持つ人も少なくありません。
 
 <div align="center">
-  <img src="/content/images/angry-typing.gif" alt="SVG Headache" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/angry-typing.gif" alt="複雑なpath属性に戸惑う開発者のGIF" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
-しかし、今日でその恐怖に終止符を打ちます！最も直感的なコードとブラウザのリアルタイムレンダリング効果を使って、SVGを一歩ずつ完全に征服していきましょう。
+この記事では、基本的な図形から `viewBox`、再利用、テキスト、フィルター、SMILアニメーションまでをコード付きで整理します。手元で数値を変えながら試す際の基礎リファレンスとして活用してください。
 
-## 第1章：SVGとは何か？（なぜPNGではダメなのか？）
+## 1. SVGとは何か：PNG（ビットマップ）との違い
 
-SVGは決して神秘的なハイテク技術ではありません。本質的には単なる **XMLファイル** です。
-そうです、HTMLと同じように、どんなテキストエディタでも開けて、タグを使って図形を記述できるのです。
+SVGの本質はXMLファイルです。HTMLと同じようにテキストエディタで直接開いて編集でき、タグと属性で図形の構造を記述します。
 
-**なぜPNGではダメなのか？**
-PNGはピクセル画像（ビットマップ）です。PNGを拡大すると、モザイクアートのようにピクセルが目立ってきます。
-一方、SVGはベクター画像です。SVGが記録しているのは「座標(10,10)に半径5の円を描く」という数式です。そのため、何倍に拡大しても、ブラウザが再計算して円をレンダリングするので、決してぼやけることがありません！
+PNGなどのビットマップ画像と大きく異なるのは、描画データの持ち方です。PNGは各ピクセルの色情報を保存しているため、拡大するとピクセルの輪郭が目立ち、ぼやけて見えます。一方、SVGは「座標 (10, 10) に半径 5 の円を描く」といった計算式に近い情報を記録します。拡大・縮小してもブラウザがその都度再計算してレンダリングするため、どの倍率でも鮮明さを保てます。
 
-最も直感的な例を見てみましょう。
+まずは最小構成のコードから見てみましょう。
 
-### 1.1 最初のSVG
+### 1.1 最初のSVGキャンバスを作る
 
-まずは手書きで最もシンプルなSVGを書いてみましょう。キャンバスが必要です。
+描画の土台となる `<svg>` 要素を用意します。
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -33,21 +30,21 @@ PNGはピクセル画像（ビットマップ）です。PNGを拡大すると�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;"></svg>
 
-これが空のキャンバスです。何もありませんが、無限の可能性を秘めています。
+この時点ではまだ何も描かれていない空のキャンバスです。ここから基本図形を順番に配置していきます。
 
 ---
 
-## 第2章：基本図形 —— 幾何学マスターへの道
+## 2. 基本図形の描き方
 
-SVGには、基本的な幾何学図形を簡単に描くための「ペン」があらかじめ用意されています。
+SVGには、よく使う幾何学図形を簡潔に記述するための専用要素が用意されています。
 
 ### 2.1 長方形 `<rect>`
 
-`<rect>` タグは長方形を描くために使います。指定する必要があるのは：
-- `x`, `y`：左上隅の座標（SVGでは左上が (0,0)）
+`<rect>` 要素で長方形を描きます。主に使う属性は次のとおりです。
+- `x`, `y`：左上隅の座標（SVGでは左上が (0, 0)）
 - `width`, `height`：幅と高さ
 - `fill`：塗りつぶし色
 - `rx`, `ry`：角丸の半径
@@ -58,18 +55,18 @@ SVGには、基本的な幾何学図形を簡単に描くための「ペン」�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="50" y="25" width="200" height="100" rx="20" fill="#FF7F50" />
 </svg>
 
-ほら！たった1行のコードで、角丸のオレンジ色の長方形が描けました！Canvasを使うよりずっと簡単ですね。
+たった1行のマークアップで、角丸の長方形が表示されました。Canvas APIでコンテキストを取得して描画する手順と比べると、かなり直感的です。
 
 ### 2.2 円 `<circle>`
 
-円を描くのはさらに簡単です。指定するのは：
-- `cx`, `cy`：円の中心座標 (Center X, Center Y)
-- `r`：半径 (Radius)
+円を描く場合は、中心座標と半径だけを指定します。
+- `cx`, `cy`：円の中心座標（Center X, Center Y）
+- `r`：半径（Radius）
 
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
@@ -77,28 +74,28 @@ SVGには、基本的な幾何学図形を簡単に描くための「ペン」�
 </svg>
 ```
 
-*ここでは `stroke`（線）と `stroke-width`（線の幅）を追加しています。*
+*ここでは枠線を描くために `stroke`（線色）と `stroke-width`（線幅）を追加しています。*
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <circle cx="100" cy="100" r="60" fill="#4169E1" stroke="#FFD700" stroke-width="10" />
 </svg>
 
-自分の手でコードを書いて完璧な円が描けた瞬間、もう天にものぼる気分です！
+シンプルな属性の組み合わせだけでも、塗りつぶしと太い枠線を持つ図形を手軽に作れます。
 
 <div align="center">
-  <img src="/content/images/spongebob-rainbow.gif" alt="SVG Success" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/spongebob-rainbow.gif" alt="円を描画できた場面のリアクションGIF" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
 
 ### 2.3 楕円 `<ellipse>`、多角形 `<polygon>`、線 `<line>`
 
-これらの兄弟もやることはほぼ同じです：
-- `ellipse` は半径を水平方向の `rx` と垂直方向の `ry` に分割しただけ。
-- `line` は始点 `(x1, y1)` と終点 `(x2, y2)` を指定するだけ。
-- `polygon` は `points="x,y x,y x,y"` を受け取って、それらを結んで閉じた図形を作る。
+ほかの基本図形も考え方は同じです。
+- `ellipse` は円の半径を水平方向の `rx` と垂直方向の `ry` に分けた要素です。
+- `line` は始点 `(x1, y1)` と終点 `(x2, y2)` を指定して直線を引きます。
+- `polygon` は `points="x,y x,y x,y"` に並べた頂点を結び、自動で閉じた図形にします。
 
-これらを全部まとめて会議させてみましょう：
+3つを同じキャンバスに並べて確認してみましょう。
 
 ```html
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px;">
@@ -113,35 +110,35 @@ SVGには、基本的な幾何学図形を簡単に描くための「ペン」�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="400" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <ellipse cx="80" cy="100" rx="50" ry="80" fill="#00FF7F" />
   <line x1="160" y1="20" x2="240" y2="180" stroke="#FF1493" stroke-width="8" stroke-linecap="round" />
   <polygon points="320,20 270,180 370,180" fill="#00BFFF" />
 </svg>
 
-おめでとうございます！これでSVGの日常的な使い方の80%をマスターしました！
-でも、開発者を本当に悩ませるのは、伝説の大魔王—— `<path>` です。
+ここまでで、日常的に扱うSVGの基本図形の大半は押さえられます。続いて、複雑な形状を表現するために避けて通れない `<path>` を見ていきます。
 
 ---
 
-## 第3章：大魔王 `<path>` を完全解説
+## 3. `<path>` 要素の読み方と書き方
 
-Figmaから複雑なアイコンをエクスポートすると、rectやcircleはほとんど見当たらず、目に入るのは `<path>` ばかりです。
-`<path>` はSVGの中でも万能ペンで、どんな形状でも描くことができます。その核心は `d` 属性（dataの意味）です。
+Figmaなどからアイコンやイラストを書き出すと、`rect` や `circle` よりも `<path>` が中心に出力されるケースが多くあります。`<path>` は直線や曲線を自由に組み合わせられる汎用要素で、形状の本体は `d` 属性（data）に記述します。
 
-`d` 属性の中の一見乱雑な文字列は、実は一連の描画命令です。以下のルールを覚えておきましょう：
-- **大文字**：絶対座標（キャンバスの原点 `0,0` を基準）
-- **小文字**：相対座標（現在のペン位置を基準）
+`d` 属性の文字列は一連の描画コマンドです。まず大文字と小文字のルールを覚えておくと読みやすくなります。
+- 大文字：絶対座標（キャンバスの原点 `0,0` を基準）
+- 小文字：相対座標（現在のペン位置を基準）
 
-### 3.1 移動 (M/m) と直線 (L/l)
+### 3.1 移動（M/m）と直線（L/l）
 
-- `M x y` (Move to)：ペンを持ち上げて、座標 `(x,y)` に移動する。線は引かれない。
-- `L x y` (Line to)：現在の点から座標 `(x,y)` まで直線を引く。
-- `H x` / `V y`：水平直線 / 垂直直線を引く。
-- `Z` / `z` (Close path)：現在の点と始点を結んで、図形を閉じる。
+直線ベースのパスでよく使うコマンドは次のとおりです。
+- `M x y`（Move to）：ペンを持ち上げて座標 `(x,y)` へ移動します。線は引きません。
+- `L x y`（Line to）：現在の位置から座標 `(x,y)` まで直線を引きます。
+- `H x` / `V y`：水平方向 / 垂直方向の直線を引きます。
+- `Z` / `z`（Close path）：現在の点と始点を結んでパスを閉じます。
 
-では「家」のアイコンを手書きしてみましょう：
+これらを使って「家」のシルエットを書いてみます。
+
 ```html
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px;">
   <!--
@@ -159,22 +156,23 @@ Figmaから複雑なアイコンをエクスポートすると、rectやcircle�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="200" height="200" style="background: #282c34; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 100 30 L 170 100 L 150 100 L 150 170 L 50 170 L 50 100 L 30 100 Z" 
         fill="#E06C75" stroke="#ABB2BF" stroke-width="4" stroke-linejoin="round" />
 </svg>
 
-すごい！まるでコードでスケッチを描いているようです！
+座標を1つずつ追ってみると、紙の上で一筆書きをしているのと同じ手順だとわかります。
 
-### 3.2 ベジェ曲線 (C/Q) と円弧 (A)
+### 3.2 ベジェ曲線（C/Q）と円弧（A）
 
-直線だけでは味気ありません。優雅な曲線が必要です。そこでベジェ曲線を理解しましょう。
-- `C x1 y1, x2 y2, x y` (三次ベジェ曲線)：2つの制御点が必要。
-- `Q x1 y1, x y` (二次ベジェ曲線)：1つの制御点だけでOK。
-- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y` (円弧)：パラメータが非常に複雑。
+滑らかな輪郭を描くには曲線コマンドを使います。
+- `C x1 y1, x2 y2, x y`（三次ベジェ曲線）：2つの制御点で曲率を指定します。
+- `Q x1 y1, x y`（二次ベジェ曲線）：1つの制御点で曲率を指定します。
+- `A rx ry x-axis-rotation large-arc-flag sweep-flag x y`（円弧）：楕円の一部を描くコマンドで、引数が多い分慣れが必要です。
 
-`Q`（二次ベジェ）で葉っぱを描いてみます：
+ここでは扱いやすい `Q`（二次ベジェ曲線）を使って葉の形を描きます。
+
 ```html
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px;">
   <!--
@@ -187,15 +185,15 @@ Figmaから複雑なアイコンをエクスポートすると、rectやcircle�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="200" height="200" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 50 150 Q 50 50, 150 50 Q 150 150, 50 150" 
         fill="#98C379" stroke="#3E4451" stroke-width="4" />
 </svg>
 
-### 3.3 実践：ロゴを描いてみる
+### 3.3 実践例：SVGDOのロゴを組み立てる
 
-ここまでのパス、図形、そしてトランスフォーム（Transform）を組み合わせて、もう少し複雑な実践をしてみましょう。当サイトの美しいロゴを描きます！
+ここまでのパス、基本図形、`transform` を組み合わせて、実際にSVGDOのロゴを記述してみます。
 
 ```html
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -216,7 +214,7 @@ Figmaから複雑なアイコンをエクスポートすると、rectやcircle�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="120" height="120" viewBox="0 0 120 120" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 22 58 C 45 90, 65 15, 95 35" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"></path>
   <rect x="42" y="65" width="12" height="12" rx="2" fill="#f97316" stroke="#1e293b" stroke-width="3"></rect>
@@ -227,26 +225,23 @@ Figmaから複雑なアイコンをエクスポートすると、rectやcircle�
   </g>
 </svg>
 
-Pathと組合せをマスターすれば、魔法を手に入れたも同然。ブラウザの中に何でも自在に作り出せます！
+パスとグループ化、座標変換を押さえておくと、ロゴやアイコンレベルの表現はコードベースで自在に調整できます。
 
 <div align="center">
-  <img src="/content/images/mind-blown.gif" alt="SVG Magic" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/mind-blown.gif" alt="パスとグループ化の組み合わせに驚くリアクションGIF" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>
 
 ---
 
-## 第4章：SVGの宇宙座標系 —— viewBoxを完全図解
+## 4. 座標系と `viewBox` の仕組み
 
-誰かが書いたSVGコードを自分のプロジェクトにコピーしたとき、こんな経験はありませんか？**「図形がめちゃくちゃデカくなる！」「図形が半分に切れてる！」「全部消えた！」**
-これらすべての原因は、SVGの座標系、特に `viewBox` というとてつもなく重要な属性を理解していないからです。
+外部からSVGをプロジェクトにコピーしたとき、「異常に大きく表示される」「端が切れる」「何も見えない」といったトラブルがよく起きます。原因の大半は、表示領域のサイズと `viewBox` の関係を誤解していることにあります。
 
-### 4.1 width/height と viewBox
+### 4.1 `width` / `height` と `viewBox` の関係
 
-最も外側の `<svg>` タグには、通常 `width` と `height` を書きます。これはSVGがブラウザページ上で占める**物理スペース（ビューポート）**を表します。
-これをあなたの家の窓の大きさだと考えてください。
+最外層の `<svg>` に指定する `width` と `height` は、ページ上で占有する表示領域（ビューポート）の大きさです。窓枠そのもののサイズとイメージすると分かりやすくなります。
 
-一方、`viewBox="min-x min-y width height"` はSVG内部の**仮想宇宙座標系**を表します。
-これは窓から見える外の風景のズーム倍率と視野範囲だと思ってください。
+一方、`viewBox="min-x min-y width height"` はSVG内部の仮想座標系を定義します。窓からどの範囲を切り出して、どの倍率で映すかを決める設定です。
 
 ```html
 <!-- 物理スペースは200x200だが、内部座標系が0〜100にマッピングされている -->
@@ -257,28 +252,28 @@ Pathと組合せをマスターすれば、魔法を手に入れたも同然。�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="200" height="200" viewBox="0 0 100 100" style="background: #e2e8f0; border-radius: 12px; display: block; margin: 20px auto;">
   <rect x="0" y="0" width="50" height="50" fill="#3b82f6" />
 </svg>
 
-わかりましたか？`rect` の幅は50と指定したのに、視覚的には100ピクセル占有しています！これが `viewBox` のスケーリングマジックです。これをマスターすれば、あなたのアイコンは**真のレスポンシブ**を実現できます。
+`rect` の幅は `50` と指定していますが、`viewBox` の幅が `100` で、表示幅が `200px` あるため、画面上では `100px` 分の幅として描画されます。この仕組みを理解して `viewBox` を正しく設定しておけば、アイコンや図版をレスポンシブに伸縮させられます。
 
 ---
 
-## 第5章：コード再利用の達人 —— `<g>`、`<defs>` と `<use>`
+## 5. 要素のグループ化と再利用：`<g>`、`<defs>`、`<use>`
 
-HTMLを書くときは、繰り返しのコードをコンポーネントとして抽出します。SVGにも、コードを再利用する仕組みがあります。長ったらしい `<path>` のコピペはもうやめましょう！
+HTMLやフロントエンド開発で共通部分をコンポーネント化するのと同じように、SVGにも図形を整理・再利用するための仕組みがあります。同じ `<path>` を何度もコピペする必要はありません。
 
-### 5.1 `<g>` グループタグ
+### 5.1 `<g>` によるグループ化
 
-`<g>` は Group（グループ）を表します。コードをきれいにするだけでなく、トランスフォーム（`transform`）、色、透明度などの属性をグループ全体に適用できます。先ほどロゴを描いたときも、`<g>` を使ってポインターアイコンにまとめて回転と拡大縮小を適用しました。
+`<g>` は複数の要素をひとまとめにするコンテナです。コードの見通しが良くなるだけでなく、`transform`・塗りつぶし・透明度といった属性をグループ全体に一括適用できます。先ほどのSVGDOロゴでも、ポインター部分の移動・拡大・回転を `<g>` でまとめて指定しています。
 
-### 5.2 `<defs>` と `<use>`：SVGにおける「コンポーネント化」
+### 5.2 `<defs>` と `<use>` による定義の再利用
 
-`<defs>` (Definitions) は倉庫のようなものです。中に置かれた図形は直接レンダリングされず、`<use>` で「召喚」されて初めて描画されます。
+`<defs>`（Definitions）は描画しないリソースを格納しておく領域です。この中に置いた図形は単体では画面に表示されず、`<use>` から `href="#id"` で参照したときに初めて描画されます。
 
-これは繰り返しパターン（グリッド、星空、森など）を描くときにまさに神機能です！
+グリッド、星空、背景パターンなど、同じ形状を繰り返し配置したい場合に有効です。
 
 ```html
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -298,7 +293,7 @@ HTMLを書くときは、繰り返しのコードをコンポーネントとし�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <g id="star">
@@ -312,15 +307,15 @@ HTMLを書くときは、繰り返しのコードをコンポーネントとし�
   <use href="#star" x="260" y="100" />
 </svg>
 
-これでコード量が劇的に減り、レンダリングパフォーマンスも大幅に向上します！
+定義を一箇所にまとめることでマークアップ量が減り、保守性も上がります。
 
 ---
 
-## 第6章：テキストアート —— `<text>` と `<textPath>`
+## 6. SVGでのテキスト描画：`<text>` と `<textPath>`
 
-SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテキスト処理能力は驚くほど強力です。SVGでレンダリングされたテキストは検索エンジンにクロールされ、ユーザーに選択されてコピーもでき、さらにあらゆる変態的操作が可能です。
+SVGは図形専用ではなく、テキストもネイティブに扱えます。SVG内のテキストは検索エンジンのクロール対象になり、ブラウザ上で選択・コピーもできるため、アクセシビリティやSEOの面でも画像化した文字より有利です。
 
-### 6.1 基本テキストレンダリング
+### 6.1 基本的なテキスト配置
 
 ```html
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
@@ -331,16 +326,16 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="100" style="background: #f0f4f8; border-radius: 12px; display: block; margin: 20px auto;">
   <text x="150" y="55" font-size="32" font-family="sans-serif" font-weight="bold" fill="#ec4899" text-anchor="middle">
     Hello SVG Text!
   </text>
 </svg>
 
-### 6.2 パスに沿ったテキスト (Text on Path)
+### 6.2 パスに沿ったテキスト配置
 
-これはSVGが誇る世界最強の技の一つです！任意の複雑な `<path>` に沿ってテキストを配置できます。CSSでは極めて困難ですが、SVGならたった2行のコードで実現できます！
+SVGならではの機能として、任意の `<path>` に沿って文字を並べる `<textPath>` があります。HTMLとCSSだけで曲線上に文字を配置するのは手間がかかりますが、SVGなら数行で記述できます。
 
 ```html
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
@@ -361,7 +356,7 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #1e293b; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <path id="curve" d="M 30 100 Q 150 20, 270 100" fill="transparent" stroke="#334155" />
@@ -376,13 +371,13 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 
 ---
 
-## 第7章：色彩と質感 —— グラデーション（Gradients）とフィルター（Filters）
+## 7. グラデーションとフィルター：`<linearGradient>` と `<filter>`
 
-単色で塗りつぶしただけのSVGには魂が宿りません。モダンなWebデザインには質感、影、グラデーションが欠かせません。これらはSVGで完璧に実現できます。
+単色の塗りつぶしだけでなく、グラデーションやぼかし・発光といった質感表現もSVG標準の要素で実装できます。
 
 ### 7.1 線形グラデーション `<linearGradient>`
 
-コンポーネントと同様に、グラデーションも `<defs>` タグ内で定義し、`url(#id)` の形で図形に適用します。
+グラデーションも `<defs>` 内で定義し、対象要素の `fill` などから `url(#id)` で参照します。
 
 ```html
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
@@ -402,7 +397,7 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="120" style="background: #f8fafc; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <linearGradient id="cyberGradient" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -416,9 +411,9 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
   </text>
 </svg>
 
-### 7.2 ハイレベル発光フィルター `<filter>`
+### 7.2 発光表現をつくる `<filter>`
 
-ここからが本当のハイレベルな領域です。`<feGaussianBlur>` と `<feMerge>` を使って、クールなネオン発光効果を実現します！
+`<feGaussianBlur>` で複数のぼかしレイヤーを作り、`<feMerge>` で元の図形と重ね合わせることで、ネオンのような発光効果を実現できます。
 
 ```html
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
@@ -445,7 +440,7 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #0f172a; border-radius: 12px; display: block; margin: 20px auto;">
   <defs>
     <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -466,13 +461,13 @@ SVGは幾何学図形しか描けないと思ったら大間違い！SVGのテ�
 
 ---
 
-## 第8章：SVGに命を吹き込む —— SMILアニメーション高度編
+## 8. SMILによるSVGネイティブのアニメーション
 
-CSSアニメーションでは物足りないと感じたら、SVGネイティブのSMIL（Synchronized Multimedia Integration Language）にきっと震撼させられるでしょう。
+CSSアニメーションとは別に、SVGはSMIL（Synchronized Multimedia Integration Language）によるアニメーションを標準で備えています。
 
-### 8.1 基本属性アニメーション
+### 8.1 属性アニメーション（`<animateTransform>` と `<set>`）
 
-例を見てみましょう。太陽を描いて、自動回転させるだけでなく、マウスを乗せると色が変わります！今回はSVGネイティブの `<animateTransform>` と `<set>` タグを直接使い、CSSは一切不要です：
+次の例では、`<animateTransform>` で太陽全体を回転させつつ、中央の円にマウスホバーしたときの色変化を `<set>` で切り替えています。CSSやJavaScriptは使っていません。
 
 ```html
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
@@ -487,7 +482,7 @@ CSSアニメーションでは物足りないと感じたら、SVGネイティ�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング（太陽の中心にマウスを乗せてみてください）】**
+**描画結果（太陽の中心にマウスカーソルを重ねてみてください）**
 <svg width="200" height="200" style="background: #1e1e2f; border-radius: 12px; display: block; margin: 20px auto;">
   <g>
     <path d="M 100 20 L 100 180 M 20 100 L 180 100 M 45 45 L 155 155 M 45 155 L 155 45" 
@@ -499,15 +494,15 @@ CSSアニメーションでは物足りないと感じたら、SVGネイティ�
   </g>
 </svg>
 
-めちゃくちゃカッコいいでしょ？！外部のJSライブラリやCSSスタイルシートに一切依存せず、SVG内部だけで複雑なインタラクション状態を実現しています。
+外部のJavaScriptライブラリや追加のスタイルシートを読み込まなくても、SVGファイル単体でインタラクティブな状態変化を完結できます。
 
-### 8.2 究極のキメ技：ストロークアニメーション (Stroke Dasharray Animation)
+### 8.2 ストロークアニメーション（`stroke-dasharray` / `stroke-dashoffset`）
 
-SVGアニメーションの中で最も古典的と言えば、間違いなく「ストロークアニメーション」です。「線がゆっくりと描かれていく」という、とてもテクノロジー感のある効果を実現できます。
+SVGアニメーションの定番表現として、線が少しずつ描かれていくストロークアニメーションがあります。
 
-核心となる原理はたった2つの属性：
-- `stroke-dasharray`: 実線を破線に変換します。パス全体をカバーする大きな値を設定すると、全長の実線と全長の空白になります。
-- `stroke-dashoffset`: 破線の開始オフセットを変更します。このオフセットを動的に変化させることで、描画アニメーションが生まれます。
+使うのは次の2つの属性だけです。
+- `stroke-dasharray`：実線を破線に変換します。パス全体より長い値を指定すると、「全長分の実線」と「全長分の空白」が交互に並ぶ状態になります。
+- `stroke-dashoffset`：破線の開始位置をずらします。この値を連続的に変化させると、線が描画されたり消えたりする動きになります。
 
 ```html
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
@@ -518,16 +513,16 @@ SVGアニメーションの中で最も古典的と言えば、間違いなく�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #000; border-radius: 12px; display: block; margin: 20px auto;">
   <path d="M 20 75 Q 70 20, 150 75 T 280 75" fill="transparent" stroke="#00FFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600">
     <animate attributeName="stroke-dashoffset" values="600;0;600" dur="4s" repeatCount="indefinite" />
   </path>
 </svg>
 
-### 8.3 パス運動アニメーション `<animateMotion>`
+### 8.3 パスに沿った移動アニメーション `<animateMotion>`
 
-物体を特定の軌道に沿って動かしたい場合、以前は数百行のJSで物理運動を計算する必要がありました。しかしSVGでは、たった1行の `<animateMotion>` で完了します！
+要素を任意の軌道に沿って動かしたい場合、JavaScriptで座標を毎フレーム計算する代わりに、`<animateMotion>` を使えば宣言的に記述できます。
 
 ```html
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
@@ -543,7 +538,7 @@ SVGアニメーションの中で最も古典的と言えば、間違いなく�
 </svg>
 ```
 
-**【フロントエンド直接レンダリング】**
+**描画結果**
 <svg width="300" height="150" style="background: #f0fdf4; border-radius: 12px; display: block; margin: 20px auto;">
   <path id="motionPath" d="M 20 75 Q 150 -50, 280 75 Q 150 200, 20 75" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" />
   <circle r="8" fill="#10b981">
@@ -556,14 +551,14 @@ SVGアニメーションの中で最も古典的と言えば、間違いなく�
 
 ---
 
-## 第9章：まとめ —— ベクター魔法を掌握する
+## 9. まとめ
 
-シンプルな空のキャンバスから複雑なベジェ曲線へ、静的な色の塗りつぶしからクールなネオン発光へ、単調な図形から無限ループするSMILネイティブアニメーションへ……この記事のすべてのコードを最初から最後まで真剣に読み、実際に試したのであれば、もう「SVGの火星語が読めない」という恐怖の段階は完全に乗り越えたと言っても過言ではありません。
+空のキャンバスから始めて、基本図形、`<path>` のベジェ曲線、`viewBox` の座標系、`<defs>` / `<use>` による再利用、テキスト配置、グラデーションとフィルター、そしてSMILアニメーションまでを順に見てきました。
 
-ほら、これらすべてのインタラクション効果、描画アニメーション、ライティングフィルターは、ごくごくネイティブなDOM APIと基礎的な数学の行列計算だけで実現されているのです。数十〜数百KBもあるサードパーティのアニメーションライブラリはもうゴミ箱に捨てましょう！SVGの低レベルロジックを深く理解すれば、あなた一人でブラウザの中にミニチュア版Figmaをゼロから作り上げることだってできます。
+こうした表現やインタラクションは、数十〜数百KBの外部アニメーションライブラリを追加しなくても、ブラウザ標準のDOMとSVG仕様だけで実装できます。`<path>` や `viewBox` の構造が読めるようになると、デザインツールから書き出したSVGの調整や軽量化、あるいはブラウザ上でのベクターエディタ実装の土台としても役立ちます。
 
-さあ、挑戦してみてください。ネイティブWeb技術の圧倒的なパワーに、きっと深い衝撃を受けるはずです。
+まずは気になるサンプルの座標や色、`dur` の値を書き換えて、動きの違いを確かめてみてください。
 
 <div align="center">
-  <img src="/content/images/cat-typing.gif" alt="Crazy Coding" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
+  <img src="/content/images/cat-typing.gif" alt="キーボードを操作する猫のGIF" style="border-radius: 12px; max-width: 100%; margin: 20px auto; display: block;" />
 </div>

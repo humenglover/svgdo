@@ -1,22 +1,16 @@
----
+# Interacción con SVG y JS: gráficos vectoriales con clic, arrastre y resaltado
 
-# Interacción SVG + JS: Gráficos Vectoriales en los que se puede Hacer Clic, Arrastrar y Resaltar
+Cuando te toca construir un gráfico interactivo (un mapa de topología de una sala de servidores, un plano de asientos de un teatro o un editor sencillo de pósteres en el navegador), lo primero que suele venir a la cabeza es usar Canvas o meter una librería pesada como Fabric.js o Konva.
 
-Cuando recibes el encargo de crear "gráficos interactivos" (como un mapa de topología de una sala de servidores, un sistema de asientos de un teatro o un simple editor de pósteres en línea), ¿cuál es tu primera reacción?
+Sin embargo, si solo necesitas detectar clics, arrastrar elementos y resaltar selecciones, SVG nativo con JavaScript plano resuelve el problema con mucho menos peso. No hay dependencias grandes ni contextos de renderizado aparte, porque un SVG insertado en la página forma parte del propio DOM.
 
-Para muchos, el primer instinto es: "Usemos Canvas", o simplemente incluir una enorme biblioteca de gráficos de terceros (como Fabric.js, Konva, etc.).
+Vamos a repasar cómo armar esa capa de interacción desde cero y cuáles son los detalles que suelen dar problemas al principio.
 
-Pero en realidad, si solo necesitas implementar <strong>clics, arrastres y resaltados de elementos</strong>, SVG nativo combinado con JavaScript puro es una herramienta increíblemente afilada y eficiente. Sin dependencias pesadas, sin contextos de renderizado complejos, porque SVG es fundamentalmente solo el DOM.
+## SVG no es una imagen estática
 
-Hoy, vamos a hablar sobre cómo programar a mano un motor SVG interactivo desde cero. No te asustes; la lógica es en realidad increíblemente sencilla.
+Estamos acostumbrados a incrustar SVG como si fuera un archivo de mapa de bits: `<img src="logo.svg" />`. Cuando lo haces así, el navegador lo trata como una caja cerrada; no puedes consultar sus nodos internos ni escuchar un clic sobre una forma concreta.
 
----
-
-## Rompiendo el Mito: SVG NO es una Imagen
-
-Estamos demasiado acostumbrados a usar SVG como una imagen: `<img src="logo.svg" />`. Si haces esto, el SVG está muerto. El navegador lo trata como un bloque cerrado de píxeles; no puedes acceder a nada en su interior, y mucho menos vincular un evento de clic a una ruta específica.
-
-Para que SVG cobre vida, la primera regla es: <strong>Debes insertarlo (inline) en el HTML</strong>.
+Para interactuar con cada pieza, el primer paso es insertar el código SVG directamente en el HTML (inline):
 
 ```html
 <div id="editor">
@@ -27,29 +21,21 @@ Para que SVG cobre vida, la primera regla es: <strong>Debes insertarlo (inline) 
 </div>
 ```
 
-Una vez que incrustas el código directamente en el árbol DOM, ocurre la magia. Ese `<circle>` y `<path>` no son diferentes de las etiquetas estándar `<div>` o `<button>`. Puedes capturarlos usando `document.querySelector('circle')`, vincular oyentes con `addEventListener`, e incluso pasar el ratón por encima (hover) con CSS.
+Una vez dentro del árbol DOM, `<circle>` y `<path>` se comportan igual que un `<div>` o un `<button>`. Puedes seleccionarlos con `document.querySelector('circle')`, añadir listeners con `addEventListener` y aplicar estados hover con CSS. Toda la interactividad parte de aquí.
 
-Esta es la única base para toda nuestra interactividad.
+## Identificar elementos: asignar IDs propios al SVG
 
----
+Si recibes un SVG complejo exportado desde Figma con cientos de trazados mezclados, lo normal es que muchos nodos no tengan `id` o arrastren nombres poco útiles como `Rectangle_12_copy`.
 
-## Estableciendo un Sistema de Identidad: Emitiendo "Tarjetas de Identidad" a los Elementos
+Para que tu código sepa exactamente qué elemento ha tocado el usuario, antes de montar el SVG en el contenedor conviene recorrer sus nodos y asignar un identificador único (por ejemplo, `data-editor-id`) solo a las etiquetas visibles: `path`, `rect`, `circle`, `ellipse`, `polygon` y `line`.
 
-Supongamos que recibes un SVG increíblemente complejo exportado por un diseñador desde Figma, con cientos de rutas entrelazadas. Es probable que estos elementos no tengan `id`, e incluso si los tienen, serán nombres exasperantes como `Rectangle_12_copy`.
+![Etiquetado de elementos SVG con el atributo data-editor-id](/content/images/interaction-code.png)
 
-Si estamos construyendo un editor, ¿cómo sabe tu código qué elemento ha hecho clic el usuario?
+> **Ojo con las etiquetas internas:** no modifiques nada dentro de `<defs>`, `<clipPath>` o `<mask>`. Son definiciones auxiliares de renderizado, no figuras que el usuario deba arrastrar por el lienzo. Con `<g>` (grupos) también conviene tener cuidado, porque muchas propiedades `transform` se aplican al grupo completo y al arrastrar suele interesar mover todo el conjunto a la vez.
 
-Antes de lanzar el SVG al contenedor para el renderizado, necesitamos escribir un script de recorrido simple para etiquetar todas las etiquetas verdaderamente visuales (como `path`, `rect`, `circle`, `ellipse`, `polygon`, `line`) con un identificador único, como `data-editor-id`.
+## Selección por clic: burbujeo de eventos y líneas finas
 
-![Demostración del etiquetado automático de elementos SVG con data-editor-id](/content/images/interaction-code.png)
-
-> <strong>Advertencia de Trampa:</strong> Nunca toques los elementos dentro de `<defs>`, `<clipPath>`, o `<mask>`. Estas son capas de definición de renderizado de SVG, no entidades físicas que el usuario pueda arrastrar por el lienzo. Además, la etiqueta `<g>` (Grupo) debe manejarse con cuidado; muchas transformaciones complejas (`transform`) se adjutan a grupos, y cuando arrastramos, a menudo arrastramos todo el grupo junto.
-
----
-
-## Selección por Clic: Burbujeo Molesto y Áreas Invisibles
-
-Debido a que los elementos SVG son nodos DOM, vincular eventos de clic a ellos parece tan simple como beber agua:
+Como cada figura es un nodo DOM, escuchar un clic es tan directo como esto:
 
 ```javascript
 element.addEventListener('pointerdown', (e) => {
@@ -57,29 +43,23 @@ element.addEventListener('pointerdown', (e) => {
 });
 ```
 
-Pero en la práctica, inmediatamente caerás en dos trampas.
+Al probarlo en un caso real aparecen enseguida dos problemas habituales.
 
-<strong>La primera trampa es el burbujeo de eventos (event bubbling).</strong> 
-Cuando haces clic en una ruta, el evento se dispara primero en este `<path>`, luego burbujeea hasta su `<g>` padre, y finalmente llega al `<svg>` más externo. Por lo general, vinculamos un evento de clic al `<svg>` para "deseleccionar" (hacer clic en un espacio vacío borra la selección). Si no detienes el burbujeo (`e.stopPropagation()`), en el momento en que el usuario hace clic en un elemento, el evento burbujeea a la capa superior, activando instantáneamente la deselección. Miras la pantalla, sintiendo que tu clic se desvaneció en el aire.
+El primero es el burbujeo de eventos (event bubbling). Cuando haces clic en un trazado, el evento se dispara en ese `<path>`, sube al `<g>` padre y termina en el `<svg>` exterior. Como es muy común poner un listener en el `<svg>` para limpiar la selección al pinchar en un espacio vacío, si no llamas a `e.stopPropagation()` en la figura, el clic subirá al contenedor y deseleccionará el elemento en el mismo instante en que lo acababas de elegir.
 
-<strong>La segunda trampa es "las líneas finas son imposibles de clicar".</strong> 
-Si hay una línea extremadamente fina con `stroke-width="1"`, el usuario debe poseer una precisión de ratón a nivel de francotirador para hacer clic en ella. En SVG, hay una solución increíblemente elegante: superponer una "ruta fantasma" completamente transparente (`stroke="transparent"`) pero muy gruesa (ej. `stroke-width="20"`) diseñada específicamente para atrapar los eventos del ratón.
+El segundo problema son las líneas muy finas. En un trazado con `stroke-width="1"`, acertar con el ratón resulta incómodo. Una solución práctica en SVG es duplicar esa geometría con un trazado transparente (`stroke="transparent"`) y un grosor mayor (por ejemplo, `stroke-width="20"`) dedicado únicamente a capturar eventos del puntero.
 
-![Demostración del Mecanismo de Interacción SVG](/content/images/svg-interaction.png)
+![Ejemplo del mecanismo de selección y área de clic en SVG](/content/images/svg-interaction.png)
 
----
+## Arrastre y coordenadas con getScreenCTM()
 
-## La Ley Fundamental del Arrastre: Las Coordenadas son los Reyes
+El patrón de arrastre es el de siempre: `pointerdown` guarda el punto inicial, `pointermove` calcula el desplazamiento (delta) y `pointerup` cierra la operación.
 
-Todos conocen la lógica de arrastre de memoria: `pointerdown` registra el punto de inicio, `pointermove` calcula la diferencia (delta), y `pointerup` finaliza la acción.
+El fallo típico en SVG es sumar directamente la diferencia de píxeles del ratón en pantalla a los atributos `x` e `y` del elemento. En cuanto hay zoom o transformaciones, la figura deja de seguir al cursor.
 
-Pero en SVG, si tomas directamente la diferencia de píxeles del ratón moviéndose en la pantalla (Screen Coordinate) y la aplicas a la fuerza a los atributos `x` e `y` de un elemento SVG, encontrarás que el elemento <strong>vuela instantáneamente fuera del sistema solar</strong>.
+Pasa porque el espacio de coordenadas de la pantalla y el del SVG no coinciden. El SVG tiene su propio `viewBox`, la página puede tener zoom y el elemento puede estar dentro de uno o varios grupos `<g>` con `transform: scale(0.5)`.
 
-¿Por qué? Porque el sistema de coordenadas de la pantalla y el sistema de coordenadas interno de SVG son dos bestias diferentes. SVG tiene su propio `viewBox`, tu página web podría estar ampliada, y el elemento en sí podría estar anidado dentro de varios grupos `<g>` con `transform: scale(0.5)`.
-
-<strong>La única respuesta correcta es usar `getScreenCTM()`.</strong> 
-
-Este es un método nativo proporcionado por SVG, que significa Matriz de Transformación Actual (Current Transform Matrix). Al recuperar la matriz de transformación de coordenadas entre el elemento y sus padres, puedes mapear perfectamente el "movimiento de la pantalla" del ratón al "movimiento de coordenadas interno de SVG".
+Para convertir correctamente ese desplazamiento necesitas `getScreenCTM()`, el método nativo que devuelve la matriz de transformación actual (Current Transform Matrix) entre el sistema de coordenadas interno del elemento y la pantalla:
 
 ```javascript
 // Obtener la matriz de transformación del elemento actual
@@ -89,29 +69,25 @@ const svgDx = screenDx / ctm.a;
 const svgDy = screenDy / ctm.d;
 ```
 
-Esta es la lógica central del motor de arrastre que construimos para [SVG do.](/es). Siempre que el cálculo de la matriz sea correcto, no importa cuán profundamente anidado o ampliado esté el lienzo, el elemento se pegará a tu cursor sin fallas.
+Esta es la base del motor de arrastre que usamos en [SVGDO](/es). Mientras apliques la matriz correcta, el elemento sigue al puntero sin importar qué nivel de anidamiento o zoom tenga el lienzo.
+
+## Estados de resaltado con un cuadro delimitador
+
+Cuando el usuario selecciona una figura, necesita una señal visual clara de qué está activo.
+
+![Resaltado de una figura SVG seleccionada mediante cuadro delimitador](/content/images/clean-highlight-demo.png)
+
+Cambiar directamente el `stroke` del elemento por un azul llamativo funciona a corto plazo, pero altera el diseño original y te obliga a guardar el color previo para restaurarlo al deseleccionar.
+
+Suele ser mucho más limpio dibujar un cuadro delimitador (Bounding Box) por encima. Con `getBoundingClientRect()` puedes obtener las dimensiones y generar un `<rect>` dinámico sin relleno y con borde azul superpuesto al elemento. A partir de ahí, añadir cuatro pequeños tiradores en las esquinas para redimensionar es directo.
+
+## Por dónde empezar
+
+Todas estas interacciones se apoyan en APIs del DOM y en una matriz de transformación nativa del navegador. Antes de añadir una librería de gráficos pesada para un editor o un diagrama interactivo, merece la pena comprobar si con SVG nativo y unas pocas decenas de líneas de JavaScript ya cubres todo lo que necesitas.
 
 ---
 
-## Implementación Elegante de los Estados de Resaltado
+### Guías relacionadas
 
-Cuando un usuario selecciona un elemento, tienes que dar algún tipo de respuesta visual, ¿verdad?
-
-![Demostración del Mecanismo de Selección y Resaltado SVG](/content/images/clean-highlight-demo.png)
-
-El enfoque más brutal es cambiar directamente su `stroke` (trazo) a un azul brillante. Pero esto destruye el color original del diseñador, y tienes que recordar laboriosamente el color original para restaurarlo más tarde.
-
-<strong>Un enfoque mucho más elegante es: Dibujar un Cuadro Delimitador (Bounding Box).</strong>
-
-SVG proporciona una API increíblemente poderosa: `getBoundingClientRect()`. Una vez que seleccionas un elemento, generas dinámicamente un elemento `<rect>` sin relleno y con un trazo azul brillante, superponiéndolo encima del elemento original. Incluso puedes dibujar cuatro pequeños puntos en las esquinas de este cuadro delimitador, creando los clásicos tiradores de redimensionamiento.
-
-## Conclusión
-
-¿Lo ves? Todas estas interacciones nunca abandonaron las API de DOM y las matrices matemáticas más fundamentales. Deshazte de esas pesadas bibliotecas de terceros, comprende profundamente la lógica subyacente de SVG, y podrás codificar a mano un mini Figma en el navegador tú solo. Ve a intentarlo; te maravillarás absolutamente con el poder de las tecnologías web nativas.
-
----
-
-### Guías Relacionadas
-
-- [Animación SVG Avanzada y Morphing](/resources/svg-advanced-animation)
-- [Guía de Filtros y Efectos Visuales SVG](/resources/svg-filters-and-effects)
+- [Animación SVG avanzada y morphing](/resources/svg-advanced-animation)
+- [Guía de filtros y efectos visuales SVG](/resources/svg-filters-and-effects)

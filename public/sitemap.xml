@@ -62,6 +62,66 @@
     <lastmod>2026-12-15</lastmod>
   </url>
   <url>
+    <loc>https://svgdo.com/en/svg-editor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-editor"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-editor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-editor"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-editor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-editor"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-editor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-editor"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-editor</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-editor"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-editor"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://svgdo.com/en/svg-to-png</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-png"/>
@@ -70,8 +130,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/svg-to-png</loc>
@@ -82,8 +142,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/svg-to-png</loc>
@@ -94,8 +154,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/svg-to-png</loc>
@@ -106,8 +166,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/svg-to-png</loc>
@@ -118,8 +178,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-png"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-png"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/en/svg-optimizer</loc>
@@ -130,8 +190,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/svg-optimizer</loc>
@@ -142,8 +202,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/svg-optimizer</loc>
@@ -154,8 +214,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/svg-optimizer</loc>
@@ -166,8 +226,8 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/svg-optimizer</loc>
@@ -178,8 +238,368 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-optimizer"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-optimizer"/>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-color-changer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-color-changer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-color-changer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-color-changer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-color-changer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-color-changer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-color-changer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-color-changer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-color-changer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-color-changer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-color-changer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-wave-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-wave-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-wave-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-wave-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-wave-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-wave-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-wave-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-wave-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-wave-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-wave-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-wave-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-gradient-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-gradient-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-gradient-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-gradient-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-gradient-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-gradient-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-gradient-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-pattern-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-pattern-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-pattern-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-pattern-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-pattern-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-pattern-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-pattern-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-resizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-resizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-resizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-resizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-resizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-resizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-resizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-resizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-resizer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-resizer"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-resizer"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-to-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-to-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-to-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-to-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-to-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-to-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-to-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/en/svg-viewer</loc>
@@ -191,7 +611,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/zh/svg-viewer</loc>
@@ -203,7 +623,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ja/svg-viewer</loc>
@@ -215,7 +635,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/ko/svg-viewer</loc>
@@ -227,7 +647,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/es/svg-viewer</loc>
@@ -239,7 +659,367 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-viewer"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/image-to-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/image-to-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/image-to-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/image-to-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/image-to-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/image-to-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/image-to-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/image-to-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/image-to-svg</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/image-to-svg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/image-to-svg"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-qr-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-qr-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-qr-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-qr-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-qr-code</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-qr-code"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-qr-code"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-blob-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-blob-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-blob-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-blob-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-blob-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-blob-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-blob-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-blob-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-blob-generator</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-blob-generator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-blob-generator"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-text-path</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-text-path"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-text-path</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-text-path"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-text-path</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-text-path"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-text-path</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-text-path"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-text-path</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-text-path"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-text-path"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-icons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-icons"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-icons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-icons"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-icons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-icons"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-icons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-icons"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-icons</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-icons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-icons"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/en/svg-sprite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-sprite"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/zh/svg-sprite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-sprite"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ja/svg-sprite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-sprite"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/ko/svg-sprite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-sprite"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://svgdo.com/es/svg-sprite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://svgdo.com/en/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://svgdo.com/zh/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://svgdo.com/ja/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://svgdo.com/ko/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://svgdo.com/es/svg-sprite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://svgdo.com/en/svg-sprite"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://svgdo.com/en/resources</loc>

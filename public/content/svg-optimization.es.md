@@ -1,71 +1,73 @@
----
+# Guía de optimización de SVG: cómo reducir el tamaño sin romper los gráficos
 
-# Guía de Optimización de SVG: Comprime los SVG al Mínimo (Evita Desastres Frontend)
+Más de una vez te habrá pasado: alguien de diseño te manda por Slack un archivo llamado `icon-home-final-v3.svg`, miras cuánto pesa y te encuentras con 5 MB.
 
-Todo ingeniero frontend, en algún momento de su carrera, inevitablemente experimentará un momento que hará que su presión arterial se dispare: un diseñador envía casualmente un archivo llamado `icon-home-final-v3.svg` a través de Slack. Miras el tamaño del archivo: **5MB**.
+![Reacción habitual al recibir un SVG de 5 MB](/content/images/designer-svg-meme.jpg)
+*Cuando un icono sencillo llega exportado como un SVG de 5 MB.*
 
-![Tu expresión al recibir un SVG de 5MB de un diseñador](/content/images/designer-svg-meme.jpg)
-*(El momento exacto en que el alma de un ingeniero frontend abandona su cuerpo al recibir un SVG gigante)*
+Lo añades al proyecto, recargas la página y el hilo principal del navegador se queda congelado unos 2 segundos. Abres el archivo para ver qué pasa y encuentras miles de líneas de metadatos generados por Adobe Illustrator, capas de boceto ocultas y hasta un mapa de bits de 4 MB incrustado en Base64.
 
-Sudando profusamente, lo metes en tu base de código y actualizas la página, solo para encontrar que todo el hilo de renderizado del navegador está completamente congelado durante 2 segundos. Abres el código para inspeccionarlo y ¡guau! ¡Está repleto de miles de líneas de metadatos autogenerados de Adobe Illustrator, capas de bocetos ocultas e incluso una imagen de mapa de bits Base64 de ultra alta definición de 4MB incrustada en su interior!
-
-La esencia de SVG (Gráficos Vectoriales Escalables) es código basado en texto. Usar directamente SVG "crudos" exportados de herramientas de diseño sin ninguna restricción equivale a plantar una bomba de tiempo en el rendimiento de tu página web. Hoy, vamos a profundizar en cómo comprimir los SVG al mínimo absoluto, como un fanático obsesivo de la limpieza del código.
+Un SVG es código de texto plano. Meter en producción los archivos tal como salen de la herramienta de diseño penaliza el tiempo de carga y el renderizado. Aquí tienes qué es lo que suele inflar un SVG y cómo limpiarlo de forma sistemática.
 
 ---
 
-## ¿Por qué tu SVG es tan masivo? (La Exhibición del Código Basura)
+## Por qué un SVG acaba pesando tanto
 
-Muchos principiantes no entienden: ¿por qué el código de un icono visualmente simple como una "lupa de búsqueda" puede extenderse a cientos de líneas? Los culpables suelen ser estos tres:
+Cuando abres el código de una simple lupa de búsqueda y ves cientos de líneas, el problema casi siempre viene de los mismos tres sitios:
 
-1. **Los Malvados Metadatos del Software de Diseño**: Para que te sea más fácil seguir editando la próxima vez, software como Illustrator o Sketch meterá cantidades masivas de etiquetas patentadas en el SVG exportado. Piensa en `<i:pgf>`, `<metadata>` y `id="Layer_1_copy_final"`. Estos son absolutamente inútiles para el renderizado del navegador y puramente desperdician espacio.
-2. **Precisión Decimal Alucinante**: Para una precisión absoluta, el software de diseño puede exportar coordenadas con 7 decimales, como `d="M10.1234567 15.7654321..."`. Al mostrar un icono de 24px en una página web, cualquier cosa más allá de 3 decimales es indistinguible a simple vista. Los números adicionales puramente desperdician ancho de banda.
-3. **Capas de Basura Ocultas**: Los diseñadores pueden ocultar ciertas líneas de guía o capas de bocetos descartadas mientras dibujan. Si no se limpian deliberadamente durante la exportación, estos elementos `<path>` redundantes con `display="none"` se seguirán escribiendo en el código.
+1. Metadatos del software de diseño: para poder reabrir el archivo y seguir editándolo, programas como Illustrator o Sketch guardan etiquetas propias dentro del SVG exportado, como `<i:pgf>`, `<metadata>` o `id="Layer_1_copy_final"`. Al navegador no le sirven para renderizar nada y solo añaden peso.
+2. Exceso de decimales en las coordenadas: muchas herramientas exportan con 7 decimales, por ejemplo `d="M10.1234567 15.7654321..."`. En un icono de 24 px, cualquier cifra más allá del tercer decimal no se aprecia a simple vista y solo gasta ancho de banda.
+3. Capas ocultas que no se limpiaron: si durante el diseño se ocultaron guías o borradores y no se borraron antes de exportar, esos elementos `<path>` con `display="none"` siguen viajando en el archivo final.
 
-![Cómo se siente cuando eliminas manualmente miles de líneas de rutas de basura](/content/images/delete-path-meme.jpg)
-*(La extrema satisfacción cuando eliminas despiadadamente los `<path>` inútiles en tu editor y ves caer el tamaño del archivo de 1MB a 2KB)*
-
----
-
-## El Arma Definitiva: Herramientas de Compresión Profunda
-
-Eliminar el código manualmente es satisfactorio, por supuesto, pero en el desarrollo ágil real, no tenemos tiempo para revisar el código línea por línea. Es exactamente por esto que construimos un **poderoso motor de optimización automatizado** directamente en nuestro Editor SVG.
-
-Deberías abrir nuestro Editor SVG ahora mismo, arrastrar ese tumor de 5MB de un SVG en él y hacer clic en el botón **Split View** (Vista Dividida) en la parte superior izquierda.
-
-![Usando el modo Aggressive para una compresión profunda en el editor](/content/images/svg-optimization-panel.png)
-*(Simplemente cambia al modo Aggressive en el panel izquierdo y el código redundante se desvanecerá instantáneamente en el aire)*
-
-Verás un panel de **Optimize** crucial a la izquierda. Aquí hay dos modos, que representan diferentes filosofías de compresión:
-
-### 1. Modo Seguro (Safe)
-Esta es la mejor estrategia defensiva. Elimina inteligentemente todas las declaraciones XML, espacios en blanco, comentarios y metadatos de software inútiles. Al mismo tiempo, simplifica los atributos inútiles `fill="none"` y convierte los valores de color a sus formas más cortas (por ejemplo, `#FFFFFF` se convierte en `#fff`, o incluso en la palabra `white` en algunos casos).
-Usando este modo, el tamaño del archivo generalmente **cae un 30% al instante**, y está garantizado que nunca romperá la apariencia visual de tu gráfico.
-
-### 2. Modo Agresivo (Compresión Profunda)
-Si el Modo Seguro es la limpieza de primavera, el Modo Agresivo es derribar la casa y reconstruirla.
-Cuando habilitas el modo Agresivo, el motor de optimización no solo limpia los metadatos, sino que también ejecuta reducciones de dimensionalidad matemática aterradoras:
-- **Redondeo de Precisión de Coordenadas**: Trunca por la fuerza los lugares decimales de todos los puntos de coordenadas a una precisión razonable (por ejemplo, manteniendo solo 1~2 decimales).
-- **Fusionar Rutas (Merge Paths)**: Si hay varios gráficos conectados con el mismo color, utiliza algoritmos de operación booleana para fusionar brutalmente múltiples `<path>` en una sola ruta minimalista.
-- **Colapso de Transformación de Matriz**: Calcula y aplana a fondo grupos complejos de `<g transform="translate(...)">`, aplicándolos directamente a las coordenadas del nodo interno, eliminando así un montón de etiquetas `<g>` externas.
-Usando este modo, el tamaño del archivo a menudo **cae en picado de un 60% a un 80%**. La desventaja es que un número extremadamente pequeño de ilustraciones estructuralmente complejas podría sufrir un nivel de deformación sutil de 1 píxel.
+![Sensación al limpiar rutas innecesarias de un SVG](/content/images/delete-path-meme.jpg)
+*Limpiar elementos `<path>` innecesarios puede bajar un archivo de 1 MB a 2 KB.*
 
 ---
 
-## Mejores Prácticas en la Ingeniería Frontend
+## Optimización automática con dos niveles de compresión
 
-Además de utilizar herramientas online para rescates de emergencia, ¿qué deberíamos hacer en un flujo de trabajo de proyecto formal?
+Editar un SVG a mano sirve para salir del paso una vez, pero en el día a día no compensa revisar archivo por archivo. Por eso en SVGDO integramos un motor de optimización que puedes probar al momento.
 
-En primer lugar, **nunca confirmes (commit) los SVG sin procesar en tu repositorio de Git**. Esto no solo desperdicia espacio en el control de versiones, sino que también contamina tu proyecto.
+Puedes abrir SVGDO, arrastrar ese SVG de 5 MB y activar Split View en la parte superior izquierda para comparar el original con el resultado.
 
-Los proyectos frontend modernos (ya sea React, Vue o una arquitectura estándar Webpack/Vite) deben integrar herramientas de compresión automatizadas en su canalización de compilación (Build Pipeline). Por ejemplo, utilizando complementos como `svgo`. Puedes configurar un Git Hook para que cuando un diseñador suba un archivo al directorio de recursos, active automáticamente el proceso de limpieza, convirtiendo sigilosamente un archivo de 5MB en uno de 20KB sin que nadie se dé cuenta.
+![Panel de optimización en modo Aggressive dentro de SVGDO](/content/images/svg-optimization-panel.png)
+*El panel Optimize en modo Aggressive elimina el código redundante en tiempo real.*
 
-Por último, asegúrate de que tu servidor esté configurado con compresión Gzip o Brotli para SVG. Debido a que los SVG son fundamentalmente archivos de texto con una cantidad masiva de etiquetas repetitivas, los algoritmos de compresión de texto hacen milagros con ellos. Por lo general, después de una optimización extrema y luego de la compresión Gzip en la capa de red, el tamaño de transferencia de un icono a través de la red se puede reducir fácilmente a unas pocas docenas de bytes.
+En el panel izquierdo (Optimize) tienes dos modos según cuánto quieras apurar la compresión:
 
-En resumen, deja de dar por sentado los SVG inflados. Como desarrollador frontend con estándares, condensar 100 líneas de código basura en 5 líneas es exactamente donde reside nuestro romance.
+### 1. Modo seguro (Safe)
+
+Es la opción más conservadora. Elimina declaraciones XML, espacios en blanco, comentarios y metadatos del software de diseño. También simplifica atributos `fill="none"` innecesarios y acorta los valores de color (por ejemplo, `#FFFFFF` pasa a `#fff`, o a `white` cuando resulta más corto).
+
+Con este modo el tamaño suele bajar alrededor de un 30% sin alterar el aspecto visual del gráfico.
+
+### 2. Modo agresivo (Aggressive)
+
+Aquí el motor va más allá de la limpieza de metadatos y modifica la geometría para reducir bytes:
+
+- Redondeo de coordenadas: limita los decimales de todos los puntos a una precisión razonable (normalmente entre 1 y 2 decimales).
+- Fusión de trazados (Merge Paths): cuando hay varias formas conectadas con el mismo color, las combina mediante operaciones booleanas para agrupar varios `<path>` en uno solo.
+- Aplanado de transformaciones: calcula y aplica los grupos `<g transform="translate(...)">` directamente sobre las coordenadas internas y elimina los nodos `<g>` envolventes que sobran.
+
+En este modo el peso suele reducirse entre un 60% y un 80%. La contrapartida es que algunas ilustraciones muy complejas pueden mostrar una variación mínima de unos 1 px, así que conviene revisar la vista previa antes de guardar.
 
 ---
 
-### Guías Relacionadas
+## Buenas prácticas en un proyecto frontend
 
-- [Ingeniería de Rendimiento SVG](/resources/svg-performance-engineering)
-- [Arquitectura SVG 100% Frontend](/resources/pictkit-architecture)
+Las herramientas online son útiles para revisar archivos sueltos, pero en un proyecto en marcha conviene automatizar este paso.
+
+Lo primero es evitar subir SVG sin optimizar al repositorio de Git. Mantener archivos inflados en el historial complica las revisiones y hace crecer el repositorio sin necesidad.
+
+En proyectos modernos (React, Vue o cualquier configuración con Webpack o Vite), lo habitual es integrar la optimización en el pipeline de build usando paquetes como `svgo`. También puedes añadir un Git hook para que, cada vez que entre un nuevo recurso en la carpeta de assets, se limpie automáticamente y un archivo de 5 MB quede en unos 20 KB antes del commit.
+
+Por último, revisa que el servidor tenga activa la compresión Gzip o Brotli para el tipo MIME de SVG. Al ser archivos de texto con etiquetas muy repetitivas, responden muy bien a la compresión en transferencia: un icono bien optimizado puede quedarse en unas pocas decenas de bytes por red.
+
+Si un SVG de 100 líneas puede quedar en 5 sin perder calidad, dejarlo sin optimizar es tiempo de carga regalado.
+
+---
+
+### Guías relacionadas
+
+- [Ingeniería de rendimiento SVG](/resources/svg-performance-engineering)
+- [Arquitectura SVG 100% frontend](/resources/pictkit-architecture)

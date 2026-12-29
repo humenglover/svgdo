@@ -1,35 +1,35 @@
-# Guía Práctica para Convertir SVG a PNG: Fondo Transparente y Escala Retina HD
+# Cómo convertir SVG a PNG con fondo transparente y escala Retina
 
-Si todavía estás decidiendo qué formato usar en tu proyecto, consulta primero nuestra comparativa técnica en [SVG vs PNG: Comparativa Técnica y Casos de Uso](/resources/svg-vs-png). Esta guía se centra exclusivamente en el **flujo práctico** para convertir un SVG existente en un PNG nítido y listo para producción, sin bordes borrosos, recortes ni pérdida de transparencia.
+Si todavía estás decidiendo qué formato encaja mejor en tu proyecto, revisa primero nuestra comparativa en [SVG vs PNG: comparativa técnica y casos de uso](/resources/svg-vs-png). Esta guía va directa al proceso práctico para pasar un SVG que ya tienes a un PNG nítido y listo para producción, sin bordes borrosos, recortes raros ni pérdida de transparencia.
 
-![Flujo profesional para convertir SVG a PNG](/content/images/convert-svg-png-meme.jpg)
-*Abandona las capturas de pantalla: la rasterización local en Canvas ofrece PNG exactos al píxel.*
+![Flujo para convertir SVG a PNG en Canvas](/content/images/convert-svg-png-meme.jpg)
+*Evita las capturas de pantalla: rasterizar el SVG en un Canvas local da un PNG limpio y exacto.*
 
 ---
 
-## Por Qué Fallan las Capturas de Pantalla
+## Por qué fallan las capturas de pantalla
 
-Capturar un SVG desde el navegador o una app de diseño genera tres problemas inmediatos:
+Hacer una captura de un SVG desde el navegador o desde una app de diseño suele dar tres problemas desde el primer momento:
 
-1. **Pérdida del canal alfa**: el fondo del lienzo se fusiona con el icono y arruina la transparencia.
-2. **Escalado fraccional del sistema operativo**: pantallas al 125% o 150% suavizan en exceso los trazos de 1px.
-3. **Márgenes inconsistentes**: el recorte manual rompe la alineación óptica entre iconos.
+1. Pérdida del canal alfa: el color de fondo del lienzo se funde con el icono y se pierde la transparencia.
+2. Escalado fraccional del sistema operativo: en pantallas al 125% o 150%, los trazos de 1px se suavizan más de la cuenta y se ven borrosos.
+3. Márgenes desiguales: recortar a mano rompe la alineación óptica cuando tienes varios iconos juntos.
 
 ![Comparativa de nitidez al escalar PNG frente a SVG](/content/images/png-zoom-meme.jpg)
-*Ampliar un PNG pequeño genera pixelación; rasterizar directamente desde la geometría SVG a 2x, 4x u 8x mantiene bordes perfectos.*
+*Agrandar un PNG pequeño pixela los bordes; rasterizar desde la geometría SVG a 2x, 4x u 8x mantiene las líneas limpias.*
 
 ---
 
-## Paso 1: Verifica `viewBox` y Dimensiones Explícitas
+## Paso 1: Revisa `viewBox` y las dimensiones explícitas
 
-Antes de exportar, revisa la etiqueta raíz `<svg>`:
+Antes de exportar, echa un vistazo a la etiqueta raíz `<svg>`:
 
-- **`viewBox`**: define el espacio lógico. Si sobra espacio vacío alrededor del dibujo, usa **Ajustar Bordes** en SVGDO para ajustar el cuadro delimitador automáticamente.
-- **`width` y `height` numéricos**: algunos navegadores requieren dimensiones explícitas en píxeles para dibujar el SVG en un `<canvas>` sin errores.
+- `viewBox`: define el área lógica de coordenadas. Si sobra espacio vacío alrededor del dibujo, usa Ajustar Bordes en SVGDO para ceñir el cuadro delimitador automáticamente.
+- `width` y `height` numéricos: algunos navegadores necesitan dimensiones explícitas en píxeles para pintar el SVG en un `<canvas>` sin errores ni tamaños inesperados.
 
 ---
 
-## Paso 2: Elige la Escala DPI Adecuada (1x, 2x, 4x, 8x)
+## Paso 2: Elige la escala DPI adecuada (1x, 2x, 4x, 8x)
 
 | Destino | Escala Recomendada | Salida (desde SVG 64×64) |
 | --- | --- | --- |
@@ -38,40 +38,40 @@ Antes de exportar, revisa la etiqueta raíz `<svg>`:
 | Móvil Alta Densidad / Redes | **4x** | 256 × 256 px |
 | Impresión / Presentaciones / Tiendas | **8x** | 512 × 512 px |
 
-Usa dimensiones enteras en píxeles para evitar desenfoque subpíxel en líneas rectas.
+Usa siempre dimensiones enteras en píxeles. Así evitas el desenfoque subpíxel en líneas rectas y bordes finos.
 
 ---
 
-## Paso 3: Fondo Transparente vs Fondo Sólido
+## Paso 3: Fondo transparente frente a fondo sólido
 
-- **Fondo transparente**: ideal para iconos de aplicaciones, diapositivas y recursos UI sobre múltiples temas. Comprueba que no exista un `<rect>` blanco oculto detrás del dibujo.
-- **Fondo blanco o personalizado**: recomendado para plataformas que no admiten canal alfa o al exportar en JPEG.
-
----
-
-## Paso 4: Resuelve Fuentes, CSS Externo y `currentColor`
-
-Al cargar un SVG como imagen aislada para rasterizarlo en Canvas, el navegador bloquea hojas CSS externas y fuentes web:
-
-1. **Sustituye `currentColor`**: fuera del DOM de la página se vuelve negro por defecto. Cámbialo por un color HEX explícito desde el panel de **Paleta** en SVGDO.
-2. **Estilos en línea**: convierte las reglas críticas a atributos (`fill`, `stroke`) o inclúyelas en un `<style>` interno.
-3. **Convierte texto a trazados**: si usas tipografías personalizadas en `<text>`, conviértelas a `<path>` antes de rasterizar.
+- Fondo transparente: es la opción habitual para iconos de aplicaciones, diapositivas y recursos de interfaz que van sobre temas claros y oscuros. Asegúrate de que no haya un `<rect>` blanco escondido detrás del dibujo.
+- Fondo blanco o personalizado: conviene en plataformas que no soportan canal alfa o cuando vas a exportar en JPEG.
 
 ---
 
-## Paso 5: Convierte 100% Localmente con SVGDO
+## Paso 4: Resuelve fuentes, CSS externo y `currentColor`
 
-![Panel local de exportación HD en SVGDO](/content/images/svg-to-png-panel.webp)
-*Configura PNG, WebP o JPEG, fondo transparente o personalizado y escala 1x–8x directamente en memoria local.*
+Cuando el navegador carga un SVG como imagen aislada para rasterizarlo en Canvas, bloquea las hojas CSS externas y las fuentes web:
+
+1. Sustituye `currentColor`: fuera del DOM de la página suele renderizarse en negro por defecto. Cámbialo por un color HEX explícito desde el panel de Paleta en SVGDO.
+2. Usa estilos en línea: pasa las reglas necesarias a atributos (`fill`, `stroke`) o mételas dentro de un `<style>` interno en el propio archivo.
+3. Convierte el texto a trazados: si dependes de tipografías personalizadas en etiquetas `<text>`, pásalas a `<path>` antes de rasterizar.
+
+---
+
+## Paso 5: Convierte el archivo en local con SVGDO
+
+![Panel local de exportación en SVGDO](/content/images/svg-to-png-panel.webp)
+*Elige PNG, WebP o JPEG, fondo transparente o personalizado y escala 1x–8x en memoria local, sin subir archivos a un servidor.*
 
 1. Sube tu archivo `.svg`, pega el código o elige un icono de la biblioteca.
-2. Ajusta colores, recorta márgenes o limpia el código si lo necesitas.
-3. Abre la pestaña **Exportar**, elige **PNG**, selecciona el fondo y la escala (**2x / 4x / 8x**), y haz clic en **Exportar PNG**.
+2. Ajusta colores, recorta márgenes o limpia el código si hace falta.
+3. Abre la pestaña Exportar, elige PNG, selecciona el fondo y la escala (2x / 4x / 8x), y haz clic en Exportar PNG.
 
 ---
 
-### Lecturas Relacionadas
+### Lecturas relacionadas
 
-- ¿Dudas entre ambos formatos? Consulta [SVG vs PNG: Comparativa Técnica y Casos de Uso](/resources/svg-vs-png).
-- Reduce el peso de tus vectores antes de publicarlos: [Guía de Optimización SVG](/resources/svg-optimization).
-- Domina todas las herramientas del espacio de trabajo: [Guía Completa del Editor SVGDO](/resources/svg-editor-guide).
+- ¿Dudas entre ambos formatos? Consulta [SVG vs PNG: comparativa técnica y casos de uso](/resources/svg-vs-png).
+- Reduce el peso de tus vectores antes de publicarlos: [Guía de optimización SVG](/resources/svg-optimization).
+- Revisa el resto de herramientas del espacio de trabajo: [Guía completa del editor SVGDO](/resources/svg-editor-guide).
