@@ -2080,18 +2080,23 @@ html:has(.kit-dialog[open]) {
     min-height: 0;
     width: 100%;
     max-width: 100%;
-    padding: 8px 0 calc(64px + var(--safe));
+    padding: 0 0 calc(64px + var(--safe));
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    gap: 8px;
+    gap: 0;
   }
   .kit-work .kit-heading {
     flex: none;
     margin: 0;
-    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+    padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+    background: var(--card);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
     gap: 0;
     touch-action: none;
+  }
+  .kit-work .kit-heading:not(:has(.kit-ctas)) {
+    display: none;
   }
   .kit-work .kit-heading .kit-ctas {
     gap: 8px;
@@ -2132,55 +2137,125 @@ html:has(.kit-dialog[open]) {
   .kit-work.with-icons .kit-display {
     display: contents;
   }
-  /* Frameless breathing preview canvas — width: auto prevents the earlier width: 100% rule from overflowing right margin */
+  /* Full-bleed edge-to-edge canvas with floating frosted-glass pills (Figma / Apple Photos style) */
   .kit-work .kit-grid .kit-preview {
-    width: auto;
+    width: 100%;
     flex: 1 1 0;
-    min-height: 156px;
-    margin-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
+    min-height: 180px;
+    margin: 0;
     display: flex;
     flex-direction: column;
     position: relative;
     top: 0;
     z-index: 1;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    background: var(--card);
-    box-shadow: 0 2px 10px rgba(16, 34, 11, 0.04);
+    border-radius: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     overflow: hidden;
   }
-  .kit-work .kit-preview .kit-bar {
-    flex: none;
-    min-height: 36px;
-    padding: 4px 12px;
-    gap: 6px;
+  .kit-work .kit-preview > .kit-bar {
+    position: absolute;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 3;
+    min-height: 0;
+    padding: 0;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
     touch-action: none;
   }
-  .kit-work .kit-preview .kit-bar b {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--muted);
+  .kit-work .kit-preview > .kit-bar:first-child {
+    top: 10px;
+    justify-content: flex-end;
+  }
+  .kit-work .kit-preview > .kit-bar:first-child:has(.kit-options) {
+    justify-content: space-between;
+  }
+  .kit-work .kit-preview > .kit-bar:last-child {
+    bottom: 10px;
+  }
+  .kit-work .kit-preview .kit-bar > b {
+    display: none;
+  }
+  .kit-work .kit-preview .kit-bar .kit-options {
+    pointer-events: auto;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    border-radius: 999px;
+    box-shadow: 0 2px 10px rgba(16, 34, 11, 0.07);
+    padding: 2px;
+  }
+  .kit-work .kit-preview .kit-bar .kit-options button {
+    border-radius: 999px;
+    min-height: 26px;
+    padding: 2px 11px;
+    font-size: 12px;
   }
   .kit-work .kit-backgrounds {
-    gap: 10px;
+    pointer-events: auto;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    box-shadow: 0 2px 10px rgba(16, 34, 11, 0.07);
   }
   .kit-work .kit-backgrounds button {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border-radius: 999px;
+  }
+  .kit-work .kit-preview .kit-bar > small {
+    pointer-events: none;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 550;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--card) 84%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  }
+  .kit-work .kit-preview .kit-bar > small:empty {
+    display: none;
+  }
+  .kit-work .kit-zoom {
+    pointer-events: auto;
+    gap: 0;
+    padding: 2px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    box-shadow: 0 2px 10px rgba(16, 34, 11, 0.07);
+  }
+  .kit-work .kit-zoom button {
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 11.5px;
+    color: var(--ink);
+    border-radius: 999px;
+  }
+  .kit-work .kit-zoom button:nth-child(2) {
+    min-width: 40px;
   }
   .kit-work .kit-display .kit-image,
   .kit-work.with-icons .kit-image {
     flex: 1 1 0;
     min-height: 0;
     height: auto;
-    border-block: 1px solid var(--line);
+    border-block: 0;
+    padding: 36px 8px;
     touch-action: pan-x pan-y pinch-zoom;
-  }
-  .kit-work .kit-zoom button {
-    min-width: 30px;
-    min-height: 30px;
-    color: var(--ink);
   }
   .kit-work .kit-queue {
     flex: none;
@@ -2262,10 +2337,10 @@ html:has(.kit-dialog[open]) {
   }
   .kit-work .kit-config-title {
     flex: none;
-    min-height: 42px;
-    padding: 12px max(14px, env(safe-area-inset-right)) 5px max(14px, env(safe-area-inset-left));
+    min-height: 40px;
+    padding: 12px max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left));
     gap: 8px;
-    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    border-bottom: 0;
     touch-action: none;
   }
   .kit-work .kit-config-title strong {

@@ -91,7 +91,7 @@ export function ResourcesListClient({
         <SelectMenu
           ariaLabel="Sort articles"
           value={sortBy}
-          align="right"
+          align="left"
           className="shrink-0"
           options={[
             { value: "date-desc", label: labels.sortDateDesc },
