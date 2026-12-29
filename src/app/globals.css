@@ -2564,3 +2564,177 @@ input[type='range'] {
     min-height: 42px;
   }
 }
+
+/* Unified custom SelectMenu & form controls (replaces raw native browser dropdowns & checkboxes everywhere) */
+.svgdo-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.svgdo-select.is-stretch {
+  display: flex;
+  width: 100%;
+}
+.svgdo-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.svgdo-select.is-stretch .svgdo-select-trigger {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.svgdo-select.is-stretch.is-open .svgdo-select-trigger,
+.svgdo-select.is-stretch .svgdo-select-trigger:focus-visible {
+  border-color: #84b52a;
+  outline: none;
+}
+.svgdo-select-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.svgdo-select-chevron {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+.svgdo-select.is-open .svgdo-select-chevron {
+  transform: rotate(180deg);
+}
+.language-switch-menu .language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 550;
+  transition: background-color 0.16s ease;
+}
+.language-switch-menu.is-open .language-switch,
+.language-switch-menu .svgdo-select-trigger:hover .language-switch {
+  background: var(--soft);
+}
+.svgdo-select-menu {
+  position: absolute;
+  z-index: 60;
+  min-width: 152px;
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(16, 34, 11, 0.14), 0 2px 6px rgba(16, 34, 11, 0.06);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  animation: svgdo-menu-in 0.14s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.svgdo-select-menu.open-down {
+  top: calc(100% + 6px);
+}
+.svgdo-select-menu.open-up {
+  bottom: calc(100% + 6px);
+}
+.svgdo-select-menu.align-left {
+  left: 0;
+}
+.svgdo-select-menu.align-right {
+  right: 0;
+}
+.svgdo-select-menu.align-stretch {
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+.svgdo-select-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.svgdo-select-option:hover,
+.svgdo-select-option:focus-visible {
+  background: var(--soft);
+  outline: none;
+}
+.svgdo-select-option.is-selected {
+  background: color-mix(in srgb, var(--lime) 42%, var(--card));
+  color: var(--pine);
+  font-weight: 600;
+}
+html.dark .svgdo-select-option.is-selected {
+  background: color-mix(in srgb, var(--lime) 22%, var(--card));
+  color: var(--lime);
+}
+.svgdo-select-check {
+  flex: none;
+  color: currentColor;
+}
+@keyframes svgdo-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* Custom unified checkbox matching SVGDO lime/pine theme */
+.kit-check input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  border-radius: 6px;
+  border: 1.5px solid color-mix(in srgb, var(--muted) 45%, var(--line));
+  background: var(--card);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+.kit-check input[type='checkbox']:checked {
+  background: var(--lime);
+  border-color: #8ab32e;
+}
+.kit-check input[type='checkbox']:checked::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: solid var(--pine);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.kit-check input[type='checkbox']:focus-visible {
+  outline: 2px solid #84b52a;
+  outline-offset: 2px;
+}

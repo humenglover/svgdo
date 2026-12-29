@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
+import { SelectMenu } from './ui/SelectMenu'
 import {
   AlignCenter,
   AlignLeft,
@@ -257,18 +258,18 @@ export function TextSettings({ d }: { d: Drawing }) {
           }, 'text' + d.selection)
         }
       />
-      <select
-        className="field"
-        aria-label={word('font')}
+      <SelectMenu
+        ariaLabel={word('font')}
+        align="stretch"
         value={font}
-        onChange={(e) => d.property('font-family', e.target.value)}
-      >
-        {Array.from(new Set([...fonts, font])).map((f) => (
-          <option key={f} style={{ fontFamily: f }} value={f}>
-            {f.split(',')[0]}
-          </option>
-        ))}
-      </select>
+        className="editor-select-field"
+        options={Array.from(new Set([...fonts, font])).map((f) => ({
+          value: f,
+          label: f.split(',')[0],
+          fontFamily: f,
+        }))}
+        onChange={(next) => d.property('font-family', next)}
+      />
       <div className="field-row">
         <NumberBox
           label={word('fontSize')}

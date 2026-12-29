@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Search, ChevronLeft, ChevronRight, ArrowUpDown } from "lucide-react";
+import { SelectMenu } from "@/components/ui/SelectMenu";
 import { cn } from "@/utils";
 import { localizePath, type Locale } from "@/lib/i18n";
 
@@ -87,22 +88,30 @@ export function ResourcesListClient({
           />
         </div>
 
-        <div className="relative shrink-0 flex items-center">
-          <ArrowUpDown
-            size={14}
-            className="absolute left-3.5 text-secondary pointer-events-none"
-          />
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "date-desc" | "date-asc" | "title")}
-            aria-label="Sort articles"
-            className="w-full sm:w-auto pl-9 pr-4 py-2.5 rounded-md bg-bg-subtle text-[13px] font-medium text-primary focus:outline-none cursor-pointer"
-          >
-            <option value="date-desc">{labels.sortDateDesc}</option>
-            <option value="date-asc">{labels.sortDateAsc}</option>
-            <option value="title">{labels.sortTitle}</option>
-          </select>
-        </div>
+        <SelectMenu
+          ariaLabel="Sort articles"
+          value={sortBy}
+          align="right"
+          className="shrink-0"
+          options={[
+            { value: "date-desc", label: labels.sortDateDesc },
+            { value: "date-asc", label: labels.sortDateAsc },
+            { value: "title", label: labels.sortTitle },
+          ]}
+          triggerContent={
+            <span className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-bg-subtle border border-border text-[13px] font-medium text-primary whitespace-nowrap">
+              <ArrowUpDown size={14} className="text-secondary" />
+              <span>
+                {sortBy === "date-desc"
+                  ? labels.sortDateDesc
+                  : sortBy === "date-asc"
+                  ? labels.sortDateAsc
+                  : labels.sortTitle}
+              </span>
+            </span>
+          }
+          onChange={(val) => setSortBy(val)}
+        />
       </div>
 
       {/* Row 2: Single-line horizontally scrollable category strip (never wraps into messy rows) */}

@@ -19,6 +19,7 @@ import {
 import { NavigationProgress } from './NavigationProgress'
 import { SvgdoLogo } from '../SvgdoLogo'
 import { PwaProvider, PwaInstallButton } from '../pwa/PwaSupport'
+import { SelectMenu } from '../ui/SelectMenu'
 import { useTheme } from '@/contexts/ThemeContext'
 import { LOCALES, LOCALE_CONFIG, localizePath, type Locale } from '@/lib/i18n'
 
@@ -60,32 +61,34 @@ export function LanguageSwitch() {
   const { lang, labels, studio } = useContext(Site)!
   const path = usePathname() || '/' + lang
   return (
-    <label className="language-switch" title={labels.language}>
-      <Globe2 />
-      <span>{LOCALE_CONFIG[lang].shortLabel}</span>
-      <ChevronDown size={13} />
-      <select
-        aria-label={labels.language}
-        value={lang}
-        onChange={(event) => {
-          const next = event.target.value
-          try {
-            localStorage.setItem('lang', next)
-          } catch {}
-          const target = '/' + next + path.slice(lang.length + 1) + location.search + location.hash
-          // Localize the open workspace without discarding edits or persisting the drawing.
-          if (studio || Object.hasOwn(toolPages, path.split('/')[2] || ''))
-            window.history.replaceState({ svgdoView: window.history.state?.svgdoView }, '', target)
-          else location.assign(target)
-        }}
-      >
-        {LOCALES.map((code) => (
-          <option key={code} value={code}>
-            {LOCALE_CONFIG[code].label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <SelectMenu
+      ariaLabel={labels.language}
+      value={lang}
+      align="right"
+      className="language-switch-menu"
+      options={LOCALES.map((code) => ({
+        value: code,
+        label: LOCALE_CONFIG[code].label,
+      }))}
+      triggerContent={
+        <span className="language-switch" title={labels.language}>
+          <Globe2 />
+          <span>{LOCALE_CONFIG[lang].shortLabel}</span>
+          <ChevronDown size={13} />
+        </span>
+      }
+      onChange={(next) => {
+        if (next === lang) return
+        try {
+          localStorage.setItem('lang', next)
+        } catch {}
+        const target = '/' + next + path.slice(lang.length + 1) + location.search + location.hash
+        // Localize the open workspace without discarding edits or persisting the drawing.
+        if (studio || Object.hasOwn(toolPages, path.split('/')[2] || ''))
+          window.history.replaceState({ svgdoView: window.history.state?.svgdoView }, '', target)
+        else location.assign(target)
+      }}
+    />
   )
 }
 
