@@ -2081,7 +2081,7 @@ html:has(.kit-dialog[open]) {
   .kit-work .kit-heading {
     flex: none;
     margin: 0;
-    padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
     gap: 0;
     touch-action: none;
   }
@@ -2090,7 +2090,7 @@ html:has(.kit-dialog[open]) {
     width: 100%;
     flex-direction: row;
   }
-  /* Calm neutral secondary import pills so the bottom Download CTA is the single visual anchor */
+  /* Crisp matching neutral secondary import pills so the bottom Download CTA is the single lime anchor */
   .kit-work .kit-heading .kit-btn,
   .kit-work .kit-heading .kit-ctas .primary {
     min-height: 36px;
@@ -2104,15 +2104,13 @@ html:has(.kit-dialog[open]) {
     box-shadow: 0 1px 2px rgba(16, 34, 11, 0.04);
   }
   .kit-work .kit-heading .kit-ctas .primary {
-    background: var(--soft);
-    border-color: transparent;
-    color: var(--ink);
-    font-weight: 600;
+    font-weight: 620;
   }
   .kit-work .kit-heading .kit-btn svg {
     width: 15px;
     height: 15px;
-    color: var(--muted);
+    color: var(--ink);
+    opacity: 0.78;
   }
   .kit-work .kit-grid {
     flex: 1 1 0;
@@ -2126,11 +2124,12 @@ html:has(.kit-dialog[open]) {
   .kit-work.with-icons .kit-display {
     display: contents;
   }
-  /* Frameless breathing preview canvas */
-  .kit-work .kit-preview {
+  /* Frameless breathing preview canvas — width: auto prevents the earlier width: 100% rule from overflowing right margin */
+  .kit-work .kit-grid .kit-preview {
+    width: auto;
     flex: 1 1 0;
     min-height: 156px;
-    margin-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right));
+    margin-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right));
     display: flex;
     flex-direction: column;
     position: relative;
@@ -2195,10 +2194,11 @@ html:has(.kit-dialog[open]) {
     width: 12px;
     height: 12px;
   }
-  .kit-work .kit-icons {
+  .kit-work .kit-grid .kit-icons {
+    width: auto;
     flex: none;
     max-height: 118px;
-    margin: 0 max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    margin: 0 max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
     padding: 8px;
     overflow: hidden;
     display: flex;
@@ -2237,7 +2237,7 @@ html:has(.kit-dialog[open]) {
   .kit-work .kit-config-title {
     flex: none;
     min-height: 40px;
-    padding: 6px max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left));
+    padding: 6px max(14px, env(safe-area-inset-right)) 4px max(14px, env(safe-area-inset-left));
     gap: 8px;
     border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
     touch-action: none;
@@ -2259,7 +2259,7 @@ html:has(.kit-dialog[open]) {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
-    padding: 12px max(16px, env(safe-area-inset-right)) 14px max(16px, env(safe-area-inset-left));
+    padding: 12px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left));
     gap: 10px;
     font-size: 13px;
   }
@@ -2271,6 +2271,7 @@ html:has(.kit-dialog[open]) {
     margin-bottom: -4px;
   }
   .kit-work .kit-form .kit-options {
+    width: 100%;
     padding: 3px;
     gap: 2px;
     border-radius: 10px;
@@ -2331,7 +2332,7 @@ html:has(.kit-dialog[open]) {
     left: 0;
     right: 0;
     margin: 0;
-    padding: 8px max(16px, env(safe-area-inset-right)) calc(10px + var(--safe)) max(16px, env(safe-area-inset-left));
+    padding: 8px max(14px, env(safe-area-inset-right)) calc(10px + var(--safe)) max(14px, env(safe-area-inset-left));
     min-height: calc(60px + var(--safe));
     gap: 8px;
     background: var(--card);
