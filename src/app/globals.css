@@ -2618,21 +2618,42 @@ input[type='range'] {
 .svgdo-select.is-open .svgdo-select-chevron {
   transform: rotate(180deg);
 }
+.language-switch-menu {
+  flex: none;
+}
 .language-switch-menu .language-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
   min-height: 36px;
+  min-width: 36px;
   padding: 0 10px;
   border-radius: 10px;
   color: var(--ink);
   font-size: 13.5px;
   font-weight: 550;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.16s ease;
+}
+.language-switch-menu .language-switch > span {
+  white-space: nowrap;
 }
 .language-switch-menu.is-open .language-switch,
 .language-switch-menu .svgdo-select-trigger:hover .language-switch {
   background: var(--soft);
+}
+@media (max-width: 640px) {
+  .masthead .language-switch-menu .language-switch {
+    padding: 0 8px;
+    min-width: 38px;
+    min-height: 40px;
+  }
+  .masthead .language-switch-menu .language-switch > span,
+  .masthead .language-switch-menu .language-switch > svg:last-of-type {
+    display: none;
+  }
 }
 .svgdo-select-menu {
   position: absolute;

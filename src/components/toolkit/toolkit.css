@@ -1561,11 +1561,15 @@
     border-bottom-color: transparent;
   }
   .site.reading:has(.kit-width) .masthead > .control,
-  .site.reading:has(.kit-width) .masthead > .language-switch {
-    min-width: 42px;
-    min-height: 44px;
+  .site.reading:has(.kit-width) .masthead > .language-switch,
+  .site.reading:has(.kit-width) .masthead > .language-switch-menu {
+    min-width: 38px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
     color: var(--muted);
+    flex: none;
   }
   .kit-app-nav,
   .kit-primary-actions {
@@ -1697,29 +1701,33 @@
     font-size: 20px;
   }
   .masthead.has-utility > a:not(.kit-nav-title),
-  .masthead.has-utility > .language-switch :is(span, svg:last-of-type),
+  .masthead.has-utility .language-switch :is(span, svg:last-of-type),
   .kit-back {
     display: none;
   }
   .kit-nav-title {
     min-width: 0;
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
-    margin-left: -5px;
-    gap: 6px;
-    min-height: 44px;
-    font-size: 17px;
+    margin-left: -4px;
+    gap: 4px;
+    min-height: 40px;
+    font-size: 16px;
+    overflow: hidden;
   }
   .masthead .kit-nav-title svg {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     flex: none;
   }
   .kit-nav-title strong {
-    font-weight: 600;
+    font-weight: 620;
     line-height: 1.25;
-    font-size: clamp(14px, 4.2vw, 17px);
-    text-wrap: balance;
+    font-size: clamp(14.5px, 4.1vw, 16.5px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .kit-work .kit-heading > div:first-child {
     position: absolute;
@@ -1907,7 +1915,7 @@
   .kit-hero {
     padding: 16px 12px 12px;
   }
-  .masthead > .language-switch :is(span, svg:last-of-type) {
+  .masthead .language-switch :is(span, svg:last-of-type) {
     display: none;
   }
 }
