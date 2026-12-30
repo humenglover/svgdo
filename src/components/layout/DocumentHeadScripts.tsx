@@ -1,10 +1,19 @@
+const GA_MEASUREMENT_ID = 'G-BR4Q68KZGR';
+
+const GA_INIT_SCRIPT = `
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');
+`;
+
 const THEME_INIT_SCRIPT = `
 (function(){
   try {
     var s = localStorage.getItem('theme');
     var d = s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme: dark)').matches);
     if (d) document.documentElement.classList.add('dark');
-    var c = d ? '#111410' : '#fafbf6';
+    var c = d ? '#222c28' : '#fafbf6';
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.setAttribute('content', c); });
   } catch(e){}
 })();
@@ -32,8 +41,13 @@ export function DocumentHeadAssets() {
 
       <meta name="google-adsense-account" content="ca-pub-8411665379717170" />
       <meta name="theme-color" content="#fafbf6" media="(prefers-color-scheme: light)" />
-      <meta name="theme-color" content="#111410" media="(prefers-color-scheme: dark)" />
+      <meta name="theme-color" content="#222c28" media="(prefers-color-scheme: dark)" />
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      <script
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+      />
+      <script dangerouslySetInnerHTML={{ __html: GA_INIT_SCRIPT }} />
       <script
         async
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8411665379717170"
